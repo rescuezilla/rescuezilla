@@ -16,6 +16,7 @@ LOG_BASE_PATH="${2:-"$BASEDIR"}"
 
 # Mapping between the ISO image filename and the ISO check
 declare -A expected_version
+expected_version["rescuezilla.amd64.stonking.iso"]="Ubuntu 26.10"
 expected_version["rescuezilla.amd64.plucky.iso"]="Ubuntu 25.04"
 expected_version["rescuezilla.amd64.oracular.iso"]="Ubuntu 24.10"
 expected_version["rescuezilla.amd64.noble.iso"]="Ubuntu 24.04"

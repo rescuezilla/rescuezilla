@@ -1,5 +1,6 @@
 # Rescuezilla v2.7 (unreleased)
 
+* Adds release based on Ubuntu 26.10 (Stonking) for best support of new hardware (circa October 2026 hardware)
 * Fixed `UnicodeDecodeError` aborting backup, clone, restore and image scanning on disks with invalid UTF-8 partition names or EFI boot entries ([#673](https://github.com/rescuezilla/rescuezilla/issues/673), [#402](https://github.com/rescuezilla/rescuezilla/issues/402), [#454](https://github.com/rescuezilla/rescuezilla/issues/454))
 * Backup no longer aborts when `lshw`, `dmidecode`, `lspci` or `efibootmgr` fails
 * Upgraded to latest partclone `0.3.55` (released November 2026) from partclone `0.3.47` (released May 2026)

@@ -89,6 +89,7 @@ jobs:
       matrix:
         variant: [
           {name: "resolute"},
+          {name: "stonking"},
 
           # TODO: Re-enable when test is faster and no longer hits 12-hour GitHub Actions workflow max limit
           #{name: "oracular"},
@@ -133,6 +134,7 @@ jobs:
       matrix:
         iso: [
           {path: "rescuezilla.amd64.resolute.iso", check_match: "Ubuntu 26.04"},
+          {path: "rescuezilla.amd64.stonking.iso", check_match: "Ubuntu 26.10"},
 
           # TODO: Re-enable when test is faster and no longer hits 12-hour GitHub Actions workflow max limit
           #{path: "rescuezilla.amd64.oracular.iso", check_match: "Ubuntu 24.10"},

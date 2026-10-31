@@ -100,12 +100,18 @@ if [ ! -d "$PKG_CACHE_DIRECTORY/$DEBOOTSTRAP_CACHE_DIRECTORY" ] ; then
     #
     # [1] http://old-releases.ubuntu.com/ubuntu
     TARGET_FOLDER=`readlink -f $PKG_CACHE_DIRECTORY/$DEBOOTSTRAP_CACHE_DIRECTORY`
-    # For Ubuntu 25.04 (Questing) and 25.10 (Resolute), exclude Rust coreutils and include GNU coreutils
+    # For Ubuntu 25.10 (Questing), 26.04 (Resolute) and 26.10 (Stonking), exclude Rust coreutils and include GNU coreutils
     # to work around package dependency issues (TODO: add issue reference)
-    if [ "$CODENAME" == "questing" ] || [ "$CODENAME" == "resolute" ]; then
+    if [ "$CODENAME" == "questing" ] || [ "$CODENAME" == "resolute" ] || [ "$CODENAME" == "stonking" ]; then
         EXCLUDE_PACKAGES_OPTS="--exclude=coreutils-from-uutils,rust-coreutils"
         INCLUDE_PACKAGES_OPTS="--include=coreutils-from-gnu,gnu-coreutils"
         NO_RESOLVE_DEPS_OPT="--no-resolve-deps"
+        # With --no-resolve-deps, only Priority required/important packages are fetched. On 26.10 (Stonking), apt
+        # depends on 'sqv', and networkd-dispatcher/libpam-systemd/systemd-resolved depend on
+        # 'default-dbus-system-bus | dbus-system-bus' (provided by 'dbus-broker'), all of which are Priority optional.
+        if [ "$CODENAME" == "stonking" ]; then
+            INCLUDE_PACKAGES_OPTS="$INCLUDE_PACKAGES_OPTS,sqv,dbus-broker"
+        fi
     else
         EXCLUDE_PACKAGES_OPTS=""
         INCLUDE_PACKAGES_OPTS=""
@@ -139,6 +145,17 @@ if [[ $RET -ne 0 ]]; then
     exit 1
 fi
  
+# For Ubuntu 25.10 (Questing), 26.04 (Resolute) and 26.10 (Stonking) the GNU coreutils binaries are shipped as
+# /usr/bin/gnucat, /usr/bin/gnuls etc, with the unprefixed names (/usr/bin/cat etc) being symlinks that are only
+# provided by the 'coreutils-from-gnu' package. That package is not part of debootstrap's first-stage extraction,
+# but the second-stage debootstrap script needs 'cat' before it can unpack anything. Extract the (symlink-only)
+# package up-front so that 'cat' exists. The package is installed properly by dpkg during the second stage.
+if [ "$CODENAME" == "questing" ] || [ "$CODENAME" == "resolute" ] || [ "$CODENAME" == "stonking" ]; then
+    for deb in "$BUILD_DIRECTORY"/chroot/var/cache/apt/archives/coreutils-from-gnu_*.deb; do
+        dpkg-deb --extract "$deb" "$BUILD_DIRECTORY/chroot/"
+    done
+fi
+
 # debootstrap part 2/2: Bootstrap a Debian root filesystem based on cached packages directory (part 2/2)
 chroot $BUILD_DIRECTORY/chroot/ /bin/bash -c "DEBOOTSTRAP_DIR=\"debootstrap\" ./debootstrap/debootstrap --second-stage"
 RET=$?

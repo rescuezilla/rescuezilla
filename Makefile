@@ -6,6 +6,7 @@
 	plucky \
 	questing \
 	resolute \
+	stonking \
 	noble \
 	noble-arm64 \
 	bionic-i386 \
@@ -74,6 +75,12 @@ resolute: ARCH=amd64
 resolute: CODENAME=resolute
 export ARCH CODENAME
 resolute: deb sfdisk.v2.20.1.amd64 partclone-latest partclone-nbd $(buildscripts)
+	BASE_BUILD_DIRECTORY=$(BASE_BUILD_DIRECTORY) /usr/bin/time ./src/scripts/build.sh
+
+stonking: ARCH=amd64
+stonking: CODENAME=stonking
+export ARCH CODENAME
+stonking: deb sfdisk.v2.20.1.amd64 partclone-latest partclone-nbd $(buildscripts)
 	BASE_BUILD_DIRECTORY=$(BASE_BUILD_DIRECTORY) /usr/bin/time ./src/scripts/build.sh
 
 # Note: Ubuntu 24.04 (Long Term Support) won't be released until around April 2024, as per the version string
@@ -162,7 +169,7 @@ partclone-latest:
 	# Since it's a cloned folder of a git repository, it's also needs git safe.directory
 	git config --global --add safe.directory "$(PARTCLONE_LATEST_BUILD_DIR)"
 	cd $(PARTCLONE_LATEST_BUILD_DIR) && autoreconf -i
-	cd $(PARTCLONE_LATEST_BUILD_DIR) && ./configure --enable-ncursesw --enable-static --enable-extfs --enable-reiser4 --enable-ntfs --enable-fat --enable-exfat --enable-hfsp --enable-apfs --enable-btrfs --enable-minix --enable-f2fs --enable-nilfs2
+	cd $(PARTCLONE_LATEST_BUILD_DIR) && ./configure --enable-ncursesw --enable-static --enable-extfs --enable-reiser4 --enable-ntfs --enable-fat --enable-exfat --enable-hfsp --enable-apfs --enable-btrfs --enable-minix --enable-f2fs --enable-nilfs2 --with-bashcompdir=no
 	cd $(PARTCLONE_LATEST_BUILD_DIR) && make
 	# Create deb package from a standard Makefile's `make install` using the checkinstall tool (for cleaner uninstall)
 	cd $(PARTCLONE_LATEST_BUILD_DIR) && checkinstall --install=no --pkgname partclone --pkgversion $(PARTCLONE_PKG_VERSION) --pkgrelease 1 --maintainer 'rescuezilla@gmail.com' -D --default  make install
@@ -323,6 +330,9 @@ docker-questing:
 
 docker-resolute:
 	docker exec --interactive --workdir=/home/rescuezilla/ builder.container make resolute
+
+docker-stonking:
+	docker exec --interactive --workdir=/home/rescuezilla/ builder.container make stonking
 
 docker-noble:
 	docker exec --interactive --workdir=/home/rescuezilla/ builder.container make noble
