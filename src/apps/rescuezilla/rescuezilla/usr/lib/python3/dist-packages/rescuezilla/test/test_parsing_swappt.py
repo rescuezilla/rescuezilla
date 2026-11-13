@@ -46,3 +46,29 @@ LABEL="TEST_LABEL" """
             "label": "TEST_LABEL",
         }
         self.assertDictEqual(expected_swappt_info_dict, swappt_info_dict)
+
+
+class SwapptRegressionTest(unittest.TestCase):
+    # RHEL8 LVM swap volume "sysvg-lv_swapmpo" (underscore) must not raise.
+    def test_underscore_and_dot_in_lvm_names(self):
+        for name in [
+            "sysvg-lv_swapmpo",
+            "vg0-swap.1",
+            "a+b-c_d.e",
+            "nvme0n1p5",
+            "mapper-vg--x-lv--y",
+        ]:
+            got = Swappt.get_short_device_from_swappt_info_filename(
+                "/img/swappt-%s.info" % name
+            )
+            self.assertEqual(name, got)
+
+    def test_bad_filenames_raise(self):
+        for bad in [
+            "/img/swappt-.info",
+            "/img/swappt-sda1.txt",
+            "/img/other-sda1.info",
+            "/img/swappt-sda1xinfo",
+        ]:
+            with self.assertRaises(Exception):
+                Swappt.get_short_device_from_swappt_info_filename(bad)

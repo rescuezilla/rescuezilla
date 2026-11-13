@@ -19,6 +19,7 @@
 * Empty card readers and the drive that Rescuezilla was started from are now hidden by default ([#6](https://github.com/rescuezilla/rescuezilla/issues/6), [#295](https://github.com/rescuezilla/rescuezilla/issues/295), [#465](https://github.com/rescuezilla/rescuezilla/issues/465), [#593](https://github.com/rescuezilla/rescuezilla/issues/593))
 * Shared folder addresses can now be entered as `smb://server/share` or `\\server\share` ([#566](https://github.com/rescuezilla/rescuezilla/issues/566))
 * Fixed backup failing when the disk geometry cannot be read ([#122](https://github.com/rescuezilla/rescuezilla/issues/122))
+* Fixed images not being found when a swap volume name contains a dot ([#291](https://github.com/rescuezilla/rescuezilla/issues/291))
 * Upgraded to latest partclone `0.3.55` (released November 2026) from partclone `0.3.47` (released May 2026)
 * Added fonts for the remaining missing writing systems, including Bengali and Hindi
 * Fixed Arabic, Hebrew, Persian and Telugu text being displayed as boxes by adding fonts
