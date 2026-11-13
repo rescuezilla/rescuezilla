@@ -963,19 +963,15 @@ class BackupManager:
             logger=self.logger,
         )
         if process.returncode != 0:
+            # Clonezilla treats failure to save the (obsolete) CHS geometry as non-fatal, and silently
+            # skips writing the -chs.sf file. Match that rather than aborting an otherwise-working backup.
             self.logger.write(failed_message)
             with self.summary_message_lock:
                 self.summary_message += (
-                    "Failed to retrieve disk geometry for "
+                    "Warning: failed to retrieve disk geometry for "
                     + self.selected_drive_key
-                    + "."
+                    + " (non-fatal, continuing). "
                 )
-            self.ui_manager.completed_operation(
-                callable_fn=self.completed_backup,
-                succeeded=False,
-                message=failed_message,
-            )
-            return False, failed_message
         else:
             geometry_dict = Sfdisk.parse_sfdisk_show_geometry(process.stdout)
             with open(filepath, "w", encoding="utf-8") as filehandle:
