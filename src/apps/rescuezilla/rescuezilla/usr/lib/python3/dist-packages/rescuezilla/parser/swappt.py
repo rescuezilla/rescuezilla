@@ -39,7 +39,9 @@ class Swappt:
         swappt_info_dict = {}
         lines = swappt_info_string.splitlines()
         for line in lines:
-            split = line.split("=")
+            if "=" not in line:
+                continue
+            split = line.split("=", 1)
             key = split[0].strip()
             value = split[1].strip()
             value = value.strip('"')

@@ -72,3 +72,10 @@ class SwapptRegressionTest(unittest.TestCase):
         ]:
             with self.assertRaises(Exception):
                 Swappt.get_short_device_from_swappt_info_filename(bad)
+
+    def test_info_without_equals_is_ignored(self):
+        got = Swappt.parse_swappt_info('UUID="X"\nstray line\n\nLABEL=""')
+        self.assertEqual({"uuid": "X", "label": ""}, got)
+
+    def test_value_containing_equals(self):
+        self.assertEqual({"label": "a=b"}, Swappt.parse_swappt_info('LABEL="a=b"'))
