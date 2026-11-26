@@ -10,8 +10,10 @@ cd /
 # Install other rescuezilla frontend and all dependencies.
 # gdebi installs deb files and resolves dependencies from the apt repositories.
 gdebi --non-interactive /rescuezilla*deb
-if [[ $? -ne 0 ]]; then
-  echo "Error: Failed to install Rescuezilla deb packages."
+RET=$?
+if [[ $RET -ne 0 ]]; then
+  echo "Error: gdebi failed (exit code $RET) to install the Rescuezilla frontend package: $(ls /rescuezilla*deb)"
+  echo "See the gdebi output above for the reason (eg, unresolvable dependency, or a later version already installed)."
   exit 1
 fi
 rm /rescuezilla.*deb
@@ -25,8 +27,18 @@ for f in $DEB_PACKAGES
 do
   # gdebi installs deb files and resolves dependencies from the apt repositories.
   gdebi --non-interactive $f
-  if [[ $? -ne 0 ]]; then
-    echo "Error: Failed to install Rescuezilla deb packages."
+  RET=$?
+  if [[ $RET -ne 0 ]]; then
+    PKG_NAME=$(dpkg-deb --field "$f" Package)
+    PKG_VERSION=$(dpkg-deb --field "$f" Version)
+    echo "Error: gdebi failed (exit code $RET) to install $f (package '$PKG_NAME', version '$PKG_VERSION')."
+    INSTALLED_VERSION=$(dpkg-query --showformat='${Version}' --show "$PKG_NAME" 2>/dev/null)
+    if [[ -n "$INSTALLED_VERSION" ]]; then
+      echo "Note: '$PKG_NAME' version '$INSTALLED_VERSION' is already installed in the chroot (eg, from the Ubuntu archive)."
+      if dpkg --compare-versions "$INSTALLED_VERSION" gt "$PKG_VERSION"; then
+        echo "The installed version is newer, so gdebi refuses to downgrade. Bump the Rescuezilla package version above '$INSTALLED_VERSION'."
+      fi
+    fi
     exit 1
   fi
   dpkg -c $f
