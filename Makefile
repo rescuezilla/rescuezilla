@@ -125,7 +125,9 @@ sfdisk.v2.20.1.amd64:
 	mkdir --parents $(UTIL_LINUX_BUILD_DIR) $(AMD64_BUILD_DIR)/chroot/usr/sbin/
 	cd $(UTIL_LINUX_BUILD_DIR) && $(SRC_DIR)/autogen.sh
 	cd $(UTIL_LINUX_BUILD_DIR) && $(SRC_DIR)/configure --without-ncurses
-	cd $(UTIL_LINUX_BUILD_DIR) && make
+	# Only build sfdisk (and the internal library it links against), not all of util-linux. Unrelated parts of this old
+	# util-linux fail to compile with newer toolchains (eg, sys-utils/dmesg.c on Ubuntu 26.10 Stonking's GCC 15).
+	cd $(UTIL_LINUX_BUILD_DIR) && make -C lib && make -C fdisk sfdisk
 	mv $(UTIL_LINUX_BUILD_DIR)/fdisk/sfdisk $(AMD64_BUILD_DIR)/chroot/usr/sbin/sfdisk.v2.20.1.64bit
 
 partclone.restore.v0.2.43.amd64: SRC_DIR=$(shell pwd)/src/third-party/partclone.v0.2.43
