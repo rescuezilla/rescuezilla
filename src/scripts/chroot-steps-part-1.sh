@@ -571,6 +571,8 @@ common_pkgs=("discover"
              "dosfstools"
              "mtools"
              "ntfs-3g"
+             # Provides libnilfs.so.0, needed by partclone.nilfs2
+             "nilfs-tools"
              "hfsutils"
              "jfsutils"
              "wget"
