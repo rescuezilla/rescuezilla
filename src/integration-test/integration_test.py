@@ -185,6 +185,20 @@ def detach_hds(vm_name, hd_to_detach, replace_with="none"):
             continue
 
 
+def get_vm_uuids(vm_name):
+    """Returns the UUIDs of all registered VirtualBox VMs with the given name (there may be more than one)."""
+    process = subprocess.run(
+        ["VBoxManage", "list", "vms"], capture_output=True, encoding="utf-8"
+    )
+    uuids = []
+    # Each line has the format: "VM name" {uuid}
+    for line in process.stdout.splitlines():
+        name, _, uuid = line.rpartition(" ")
+        if name == '"' + vm_name + '"':
+            uuids.append(uuid.strip("{}"))
+    return uuids
+
+
 def deinitialize_vms(hd_key_list, machine_key_list):
     print(
         "Remove DHCP server associated with host-only interface "
@@ -212,9 +226,15 @@ def deinitialize_vms(hd_key_list, machine_key_list):
         print("Removing " + vm_name)
         detach_hds(vm_name, hd_key_list)
 
-        # Delete VM
-        delete_vm_cmd_list = ["VBoxManage", "unregistervm", vm_name, "--delete"]
-        run_command(delete_vm_cmd_list, encoding="utf-8")
+        # Delete VM. Unregister by UUID, as there may be multiple VMs registered with the same name (eg, leftovers from
+        # a failed init run), in which case unregistering by name only removes one of them.
+        for vm_uuid in get_vm_uuids(vm_name):
+            # Unregistering fails for a running VM, so power off first (ignoring errors if already powered off)
+            run_command(
+                ["VBoxManage", "controlvm", vm_uuid, "poweroff"], encoding="utf-8"
+            )
+            delete_vm_cmd_list = ["VBoxManage", "unregistervm", vm_uuid, "--delete"]
+            run_command(delete_vm_cmd_list, encoding="utf-8")
 
         for hd_prefix in MACHINE_DICT[vm_name]["hd_list"]:
             if hd_prefix not in hd_key_list:
@@ -405,21 +425,15 @@ def create_vm(vm_name, hd_to_attach) -> bool:
         vm_name,
         "--ostype",
         "Windows10_64",
+        # Create the VM directly within the group (and therefore its folder). Previously the VM was created at the top
+        # level then moved into the group with `modifyvm --groups`, but if the move failed (eg, VERR_ALREADY_EXISTS
+        # due to a leftover folder) the VM remained registered at the top level outside the group, and accumulated
+        # duplicate same-named VMs over repeated init runs.
+        "--groups",
+        "/Rescuezilla.Integration.Suite",
         "--register",
     ]
     process = run_command(create_vm_cmd_list, encoding="utf-8")
-    if process.returncode != 0:
-        return False
-
-    # Add to group
-    group_cmd_list = [
-        "VBoxManage",
-        "modifyvm",
-        vm_name,
-        "--groups",
-        "/Rescuezilla.Integration.Suite",
-    ]
-    process = run_command(group_cmd_list, encoding="utf-8")
     if process.returncode != 0:
         return False
 
