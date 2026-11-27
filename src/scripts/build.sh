@@ -384,7 +384,13 @@ mkdir -p image/memtest
 # TODO(#540): Support 64-bit and EFI memtest packages
 if [ "$ARCH" == "amd64" ] || [ "$ARCH" == "i386" ]; then
     mkdir -p image/memtest
-    cp /boot/memtest86+ia32.bin image/memtest/
+    # memtest86+ v8+ (eg, Ubuntu 26.10 Stonking) renamed /boot/memtest86+ia32.bin to /boot/mt86+ia32. Copy whichever
+    # exists to the filename referenced by grub.cfg.
+    MEMTEST_BIN="/boot/memtest86+ia32.bin"
+    if [ ! -f "$MEMTEST_BIN" ] && [ -f "/boot/mt86+ia32" ]; then
+        MEMTEST_BIN="/boot/mt86+ia32"
+    fi
+    cp "$MEMTEST_BIN" image/memtest/memtest86+ia32.bin
     if [[ $? -ne 0 ]]; then
         echo "Error: Failed to copy memtest86+ binary from host system."
         exit 1
