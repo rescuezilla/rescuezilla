@@ -209,7 +209,7 @@ if [[ $RET -ne 0 ]]; then
 fi
 
 # Synchronize apt package manager configuration files
-rsync --archive "$BASEDIR/src/livecd/chroot/etc/apt/" "$BUILD_DIRECTORY/chroot/etc/apt"
+rsync --archive --chown=root:root "$BASEDIR/src/livecd/chroot/etc/apt/" "$BUILD_DIRECTORY/chroot/etc/apt"
 RET=$?
 if [[ $RET -ne 0 ]]; then
     echo "Failed to copy"
@@ -258,12 +258,18 @@ rm "$BUILD_DIRECTORY/chroot/install-linux-query-tcp-server.sh"
 cd "$BASEDIR"
 # Copy the source FHS filesystem tree onto the build's chroot FHS tree, overwriting the base files where conflicts occur.
 # The only exception the apt package manager configuration files which have already been copied above.
-rsync --archive --exclude "chroot/etc/apt" src/livecd/ "$BUILD_DIRECTORY"
+# Force root ownership: the source tree is owned by the developer's (non-root) user, and preserving that ownership
+# leaves eg, /, /etc and /usr owned by uid 1000 in the live environment. sudo-rs (the default sudo since Ubuntu 25.10)
+# refuses to run with "sudo: invalid configuration: /etc must be owned by root".
+rsync --archive --chown=root:root --exclude "chroot/etc/apt" src/livecd/ "$BUILD_DIRECTORY"
 RET=$?
 if [[ $RET -ne 0 ]]; then
     echo "Failed to copy"
     exit 1
 fi
+# The live session user ('ubuntu') is created by casper at boot with uid/gid 1000 (see casper-bottom/25adduser),
+# so its home directory must be owned by 1000:1000, not root.
+chown -R 1000:1000 "$BUILD_DIRECTORY/chroot/home/ubuntu"
 
 cp --archive $BUILD_DIRECTORY/../*.deb "$BUILD_DIRECTORY/chroot/"
 if [[ $? -ne 0 ]]; then
