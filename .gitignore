@@ -7,3 +7,6 @@ pkg.cache/*
 /**/__pycache__
 /**/*.pyc
 .vscode
+
+# Developer SSH public key for integration test ISO builds (see src/integration-test/README.md)
+src/livecd/chroot/home/ubuntu/.ssh/

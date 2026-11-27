@@ -33,7 +33,7 @@ For the Rescuezilla ISO, the SSH server and query server can be enabled by build
 
 ```
 # Authorize your host system's SSH key
-mkdir 700 src/livecd/chroot/home/ubuntu/.ssh/
+mkdir --parents --mode=700 src/livecd/chroot/home/ubuntu/.ssh/
 cp ~/.ssh/id_rsa.pub src/livecd/chroot/home/ubuntu/.ssh/authorized_keys
 # Build Rescuezilla ISO image with an SSH server, and the TCP query server
 IS_INTEGRATION_TEST=true make 
