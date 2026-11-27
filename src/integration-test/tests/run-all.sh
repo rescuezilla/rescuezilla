@@ -33,7 +33,7 @@ execute_all_tests() {
         echo "Run tests. Follow the log files using: tail -f $log_path"
         /usr/bin/time bash -x "$test_script" "$ISO_PATH" "$ISO_CHECK_MATCH" | tee "$log_path"
         exit_code=$?
-        echo "Exit code code for $test_script run with $ISO_PATH was $?"
+        echo "Exit code for $test_script run with $ISO_PATH was $exit_code"
         if [ $exit_code -ne 0 ]; then
             exit $exit_code
         fi
@@ -47,7 +47,7 @@ for iso_filename in "${!expected_version[@]}"; do
     if [ ! -e "$iso_path" ]; then
         echo "Error: File '$iso_path' does not exist. Skipping this ISO"
     else
-        execute_all_tests "$iso_path" "${iso_filename[$key]}"
+        execute_all_tests "$iso_path" "${expected_version[$iso_filename]}"
     fi
 done
 
