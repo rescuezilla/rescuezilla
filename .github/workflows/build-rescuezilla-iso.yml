@@ -80,12 +80,6 @@ jobs:
       - run: df -h /
 
       - run: make docker-status
-      - name: Make Ubuntu 26.10 (Stonking) ISO
-        run: make docker-stonking
-      - run: sudo mv build/rescuezilla.amd64.stonking.iso completed-artifacts/rescuezilla-${{github.ref_name}}-64bit.stonking.iso
-      - run: sudo make clean-all
-
-      - run: make docker-status
       - name: Make Ubuntu 24.04 LTS (Noble) ISO
         run: make docker-noble
       - run: sudo mv build/rescuezilla.amd64.noble.iso completed-artifacts/rescuezilla-${{github.ref_name}}-64bit.noble.iso
@@ -98,6 +92,17 @@ jobs:
       - run: sudo mv build/rescuezilla.amd64.oracular.iso completed-artifacts/rescuezilla-${{github.ref_name}}-64bit.oracular.iso
       - run: sudo make clean-all
       - run: df -h /
+
+      # Ubuntu 26.10 (Stonking) has different shared library sonames (eg, libcrypto.so.4, libntfs-3g.so.90) to the
+      # Noble-based builder container, so custom-compiled binaries such as partclone must be built in a Stonking
+      # container. Built last so the remaining ISOs above use the default (Noble) container.
+      - name: Switch to Ubuntu 26.10 (Stonking) Docker container
+        run: make docker-stop && sleep 1 && make docker-build docker-run docker-add-safe-directory DOCKER_CODENAME=stonking
+      - run: make docker-status
+      - name: Make Ubuntu 26.10 (Stonking) ISO
+        run: make docker-stonking
+      - run: sudo mv build/rescuezilla.amd64.stonking.iso completed-artifacts/rescuezilla-${{github.ref_name}}-64bit.stonking.iso
+      - run: sudo make clean-all
 
       - name: Create checksums for ISO images
         run: cd completed-artifacts && sudo ../src/scripts/create-iso-checksums.sh rescuezilla_${{env.DEB_VERSION}}-1_all.deb  rescuezilla-${{github.ref_name}}-*.iso

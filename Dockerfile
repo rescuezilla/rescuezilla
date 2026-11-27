@@ -58,17 +58,28 @@ RUN apt-get install --yes \
                           devscripts debhelper ccache \
                           # Dependencies for "sfdisk" and "partclone.restore" build.
                           libtool-bin gawk pkg-config comerr-dev docbook-xsl e2fslibs-dev fuse3 \
-                          libaal-dev libblkid-dev libbsd-dev libext2fs-dev libncurses5-dev \
+                          libblkid-dev libbsd-dev libext2fs-dev libncurses5-dev \
                           libncursesw5-dev libreadline-dev libreadline8 \
-                          libreiser4-dev libtinfo-dev libxslt1.1 nilfs-tools ntfs-3g ntfs-3g-dev \
-                          quilt sgml-base uuid-dev vmfs-tools xfslibs-dev xfsprogs xml-core \
-                          xsltproc libssl-dev libxxhash-dev \
+                          libtinfo-dev libxslt1.1 nilfs-tools ntfs-3g ntfs-3g-dev \
+                          quilt sgml-base uuid-dev xfslibs-dev xfsprogs xml-core \
+                          xsltproc libssl-dev libxxhash-dev libzstd-dev \
                           # Select runtime dependencies required for running the unit tests
-                          python3-gi libgtk-3-dev python3-whichcraft python3-babel \
+                          python3-gi libgtk-3-dev python3-babel \
                           # Needed to install Astral's Python tooling
                           curl \
                           # Install optional dependencies for quality-of-life when debugging
                           tmux vim
+
+# Install packages that have been removed from newer Ubuntu releases (eg, Ubuntu 26.10 Stonking dropped reiser4
+# and vmfs-tools), so are installed only when available. partclone's configure script automatically disables
+# reiser4 support when libreiser4-dev/libaal-dev are not installed.
+RUN for pkg in libaal-dev libreiser4-dev vmfs-tools python3-whichcraft; do \
+        if apt-cache show "$pkg" > /dev/null 2>&1; then \
+            apt-get install --yes "$pkg" || exit 1; \
+        else \
+            echo "Note: Package $pkg not available on $CODENAME, skipping"; \
+        fi; \
+    done
 
 # Install key packages that are only available for containers built on amd64.
 RUN RUNNING_CONTAINER_ARCH="${RUNNING_CONTAINER_ARCH:-$(dpkg --print-architecture)}" \

@@ -273,8 +273,13 @@ fix-permissions: clean
 
 ### Helper targets to simplify running in Docker
 
+# The Ubuntu release the builder container is based on. Custom-compiled binaries (eg, partclone) link against the
+# container's shared libraries, so the container should match the ISO's release when their library sonames differ
+# (eg, Ubuntu 26.10 Stonking ships libcrypto.so.4 and libntfs-3g.so.90 rather than Noble's .so.3 and .so.89).
+# Usage: make docker-stop docker-build docker-run DOCKER_CODENAME=stonking
+DOCKER_CODENAME ?= noble
 docker-build:
-	docker build --no-cache=true --tag builder.image .
+	docker build --no-cache=true --build-arg CODENAME=$(DOCKER_CODENAME) --tag builder.image .
 
 docker-run:
 	docker run --rm --detach --privileged --name=builder.container --volume=$(shell pwd):/home/rescuezilla/ builder.image sleep infinity
