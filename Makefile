@@ -194,11 +194,14 @@ partclone-utils:
 # Builds partclone-nbd, a competitor project to partclone-utils that's also able to mount partclone images.
 partclone-nbd: SRC_DIR=$(shell pwd)/src/third-party/partclone-nbd
 partclone-nbd: AMD64_BUILD_DIR=$(BASE_BUILD_DIRECTORY)/$(CODENAME).$(ARCH)
-partclone-nbd: PARTCLONE_NBD_BUILD_DIR=$(BASE_BUILD_DIRECTORY)/partclone-nbd
+# Built per-release, as the binary links against the release's shared libraries
+partclone-nbd: PARTCLONE_NBD_BUILD_DIR=$(AMD64_BUILD_DIR)/partclone-nbd
 partclone-nbd:
 	mkdir --parents $(PARTCLONE_NBD_BUILD_DIR) $(AMD64_BUILD_DIR)/chroot/
 	# Create build scripts with cmake
-	cd $(PARTCLONE_NBD_BUILD_DIR) && cmake ${SRC_DIR}
+	# CMAKE_POLICY_VERSION_MINIMUM is required by CMake 4+ (eg, Ubuntu 26.10 Stonking), which removed compatibility
+	# with partclone-nbd's cmake_minimum_required(VERSION 3.1). It's ignored by older CMake versions.
+	cd $(PARTCLONE_NBD_BUILD_DIR) && cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 ${SRC_DIR}
 	# Compile and package DEB. Override the user-managed /opt target installation directory with /usr/local since
 	# build scripts constitutes the system administrator of the operating system being constructed so /opt is less appropriate
 	cd $(PARTCLONE_NBD_BUILD_DIR) && cpack -D CPACK_PACKAGING_INSTALL_PREFIX="/usr/local" -G DEB
