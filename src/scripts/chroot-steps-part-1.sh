@@ -573,6 +573,9 @@ common_pkgs=("discover"
              "ntfs-3g"
              # Provides libnilfs.so.0, needed by partclone.nilfs2
              "nilfs-tools"
+             # Provides unxz and unlz4, used to decompress xz and lz4 compressed (eg, Clonezilla) images
+             "xz-utils"
+             "lz4"
              "hfsutils"
              "jfsutils"
              "wget"
