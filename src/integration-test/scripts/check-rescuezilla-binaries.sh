@@ -49,10 +49,16 @@ CUSTOM_BINARY_GLOBS=(
 
 declare -A BINARIES_TO_CHECK
 
+# TEMPORARY: Binaries which only produce a warning when missing, rather than failing the check, until ISO images with
+# the xz-utils and lz4 packages installed are in use. Remove entries from this list once no longer needed.
+TEMPORARILY_SKIPPED_BINARIES=(unxz unlz4)
+
 echo "* Checking required binaries are present"
 for name in "${REQUIRED_BINARIES[@]}"; do
     path=$(command -v "$name")
-    if [[ -z "$path" ]]; then
+    if [[ -z "$path" ]] && [[ " ${TEMPORARILY_SKIPPED_BINARIES[*]} " == *" $name "* ]]; then
+        echo "WARN: $name: not found on PATH (temporarily skipped, see TEMPORARILY_SKIPPED_BINARIES)"
+    elif [[ -z "$path" ]]; then
         fail "$name: not found on PATH"
     else
         BINARIES_TO_CHECK["$(readlink -f "$path")"]=1
