@@ -55,11 +55,8 @@ def run_command(command, **kwargs):
 
 def perform_vdi_sync(src, dst):
     """
-    Attempt to sync VDI files using blocksync-fast first, fall back to rsync if it fails.
-    Because if the files are almost the same, it will be much faster.
-
-    But if blocksync-fast is not available
-
+    Attempt to sync VDI files using blocksync-fast first, because if the files are almost the same, it will be much
+    faster. Falls back to rsync if blocksync-fast is not available, or if it fails.
 
     Returns True if successful, False otherwise.
     """
@@ -71,10 +68,10 @@ def perform_vdi_sync(src, dst):
         process = run_command(["blocksync-fast", "--src", src, "--dst", dst, "--force"])
         if process.returncode == 0:
             return True
-    else:
-        process = run_command(["rsync", "-aP", src, dst])
-        if process.returncode == 0:
-            return True
+        print("blocksync-fast failed to sync " + src + " to " + dst + ", falling back to rsync")
+    process = run_command(["rsync", "-aP", src, dst])
+    if process.returncode == 0:
+        return True
     print("Failed to sync " + src + " to " + dst)
     return False
 
