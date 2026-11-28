@@ -40,6 +40,17 @@ execute_all_tests() {
     done
 }
 
+# Confirm every guest OS deploys and boots once up front (this doesn't depend on the ISO), rather than discovering a
+# broken environment partway through the tests
+validate_log_path="$LOG_BASE_PATH/validate-os-boot.sh.log_file.txt"
+echo " --- Validating each guest OS boots. Follow the log file using: tail -f $validate_log_path"
+bash -x "${BASEDIR}/validate-os-boot.sh" | tee "$validate_log_path"
+exit_code=$?
+if [ $exit_code -ne 0 ]; then
+    echo "Guest OS boot validation failed with exit code $exit_code, not running tests"
+    exit $exit_code
+fi
+
 # Loop over the associative array and print key-value pairs
 for iso_filename in "${!expected_version[@]}"; do
     iso_path="$ISO_BASE_PATH/$iso_filename"
