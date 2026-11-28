@@ -10,3 +10,6 @@ pkg.cache/*
 
 # Developer SSH public key for integration test ISO builds (see src/integration-test/README.md)
 src/livecd/chroot/home/ubuntu/.ssh/
+
+# Integration test logs written by src/integration-test/tests/run-all.sh
+src/integration-test/tests/*.log_file.txt
