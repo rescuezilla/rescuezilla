@@ -36,6 +36,9 @@ from constants import (
     VIRTUAL_BOX_HOSTONLYIFS,
     CHECK_SOCKET,
     HOST_SHARED_FOLDER,
+    VIRTUAL_BOX_VM_GROUP,
+    VIRTUAL_BOX_VM_GROUP_FOLDER,
+    VIRTUAL_BOX_VM_DESCRIPTION,
 )
 
 
@@ -199,6 +202,87 @@ def get_vm_uuids(vm_name):
     return uuids
 
 
+def remove_orphaned_vm_folder(vm_name) -> bool:
+    """Deletes the settings folder of one of the test suite's own VMs, when the VM is no longer registered.
+
+    Deletion is deliberately conservative. The folder is only deleted if every check below passes, otherwise it's left
+    alone and the reason is printed. Returns True only if the folder was deleted.
+    """
+    # Only ever consider the test suite's own VMs, with a name that can't be used to escape the group folder.
+    if vm_name not in MACHINE_DICT.keys():
+        print("Not removing folder for " + vm_name + ": not a test suite VM")
+        return False
+    if vm_name in ("", ".", "..") or "/" in vm_name or "\0" in vm_name:
+        print("Not removing folder for " + vm_name + ": unsafe VM name")
+        return False
+
+    group_folder = os.path.realpath(VIRTUAL_BOX_VM_GROUP_FOLDER)
+    vm_folder = os.path.join(VIRTUAL_BOX_VM_GROUP_FOLDER, vm_name)
+    if not os.path.lexists(vm_folder):
+        return False
+    # The folder must be a real directory (not a symlink) located directly within the group folder.
+    if os.path.islink(vm_folder) or not os.path.isdir(vm_folder):
+        print("Not removing " + vm_folder + ": not a regular directory")
+        return False
+    if os.path.dirname(os.path.realpath(vm_folder)) != group_folder:
+        print("Not removing " + vm_folder + ": not directly within " + group_folder)
+        return False
+
+    # Never delete the folder of a VM that's still registered with VirtualBox.
+    if len(get_vm_uuids(vm_name)) > 0:
+        print("Not removing " + vm_folder + ": VM is still registered with VirtualBox")
+        return False
+
+    # The settings file must exist and have been written by this script, as confirmed by the VM's description.
+    vbox_file = os.path.join(vm_folder, vm_name + ".vbox")
+    if os.path.islink(vbox_file) or not os.path.isfile(vbox_file):
+        print("Not removing " + vm_folder + ": missing settings file " + vbox_file)
+        return False
+    with open(vbox_file, encoding="utf-8", errors="replace") as f:
+        if VIRTUAL_BOX_VM_DESCRIPTION not in f.read():
+            print(
+                "Not removing "
+                + vm_folder
+                + ": settings file wasn't created by the integration test suite"
+            )
+            return False
+
+    # The folder must only contain files VirtualBox itself creates for a VM (notably, no disk images or snapshots).
+    allowed_files = {
+        vm_name + ".vbox",
+        vm_name + ".vbox-prev",
+        vm_name + ".vbox-tmp",
+        vm_name + ".nvram",
+    }
+    for entry in os.scandir(vm_folder):
+        if entry.is_symlink():
+            print("Not removing " + vm_folder + ": contains symlink " + entry.path)
+            return False
+        if entry.is_file() and entry.name in allowed_files:
+            continue
+        if entry.is_dir() and entry.name == "Logs":
+            for log_entry in os.scandir(entry.path):
+                if (
+                    log_entry.is_symlink()
+                    or not log_entry.is_file()
+                    or not log_entry.name.startswith("VBox")
+                ):
+                    print(
+                        "Not removing "
+                        + vm_folder
+                        + ": unexpected entry in Logs "
+                        + log_entry.path
+                    )
+                    return False
+            continue
+        print("Not removing " + vm_folder + ": unexpected entry " + entry.path)
+        return False
+
+    print("Removing leftover settings folder of unregistered VM: " + vm_folder)
+    shutil.rmtree(vm_folder)
+    return True
+
+
 def deinitialize_vms(hd_key_list, machine_key_list):
     print(
         "Remove DHCP server associated with host-only interface "
@@ -235,6 +319,10 @@ def deinitialize_vms(hd_key_list, machine_key_list):
             )
             delete_vm_cmd_list = ["VBoxManage", "unregistervm", vm_uuid, "--delete"]
             run_command(delete_vm_cmd_list, encoding="utf-8")
+
+        # A VM's settings folder can outlive its registration (eg, a failed init run), which 'unregistervm' above can't
+        # find. A leftover folder causes the next init's 'createvm' to fail with VERR_ALREADY_EXISTS.
+        remove_orphaned_vm_folder(vm_name)
 
         for hd_prefix in MACHINE_DICT[vm_name]["hd_list"]:
             if hd_prefix not in hd_key_list:
@@ -430,11 +518,19 @@ def create_vm(vm_name, hd_to_attach) -> bool:
         # due to a leftover folder) the VM remained registered at the top level outside the group, and accumulated
         # duplicate same-named VMs over repeated init runs.
         "--groups",
-        "/Rescuezilla.Integration.Suite",
+        "/" + VIRTUAL_BOX_VM_GROUP,
         "--register",
     ]
     process = run_command(create_vm_cmd_list, encoding="utf-8")
     if process.returncode != 0:
+        print(
+            "ERROR: Failed to create virtual machine "
+            + vm_name
+            + ". If the error above is VERR_ALREADY_EXISTS, a leftover settings folder from a previous run likely"
+            " exists in "
+            + VIRTUAL_BOX_VM_GROUP_FOLDER
+            + " (running 'deinit' removes it). Not creating any further VMs."
+        )
         return False
 
     # Set memory and network
@@ -457,7 +553,7 @@ def create_vm(vm_name, hd_to_attach) -> bool:
         "--nic1",
         "nat",
         "--description",
-        "VM created by Rescuezilla's Integration Test Suite script.",
+        VIRTUAL_BOX_VM_DESCRIPTION,
     ]
     process = run_command(memory_network_cmd_list, encoding="utf-8")
     if process.returncode != 0:
