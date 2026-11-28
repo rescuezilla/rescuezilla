@@ -53,6 +53,25 @@ def run_command(command, **kwargs):
     return process
 
 
+def kill_orphaned_dhcp_server():
+    # VBoxSVC launches a VBoxNetDHCP process for the host-only interface. If VBoxSVC loses track of it (eg, the
+    # GitHub Actions runner killing a timed-out step's process tree), 'dhcpserver remove' no longer stops it, and one
+    # leaked process accumulates on the build server per run. Kill any process still serving the interface.
+    print("Killing any leftover DHCP server process on: " + VIRTUAL_BOX_HOSTONLYIFS)
+    # Ignore return code as it's OK if there's no such process
+    run_command(
+        [
+            "pkill",
+            "--full",
+            "--exact",
+            "^/usr/lib/virtualbox/VBoxNetDHCP --comment HostInterfaceNetworking-"
+            + VIRTUAL_BOX_HOSTONLYIFS
+            + " .*",
+        ],
+        encoding="utf-8",
+    )
+
+
 def perform_vdi_sync(src, dst):
     """
     Attempt to sync VDI files using blocksync-fast first, because if the files are almost the same, it will be much
@@ -82,6 +101,8 @@ def initialize_vms(hd_key_list, machine_key_list):
         print("Cannot find: " + HOST_SHARED_FOLDER)
         print("First create it with: sudo mkdir " + HOST_SHARED_FOLDER)
         exit()
+
+    kill_orphaned_dhcp_server()
 
     print("Removing host-only interface: " + VIRTUAL_BOX_HOSTONLYIFS)
     remove_hostonlyif_cmd_list = [
@@ -294,6 +315,7 @@ def deinitialize_vms(hd_key_list, machine_key_list):
         VIRTUAL_BOX_HOSTONLYIFS,
     ]
     run_command(remove_dhcpserver_cmd_list, encoding="utf-8")
+    kill_orphaned_dhcp_server()
 
     print("Remove host-only interface: " + VIRTUAL_BOX_HOSTONLYIFS)
     remove_hostonlyif_cmd_list = [
