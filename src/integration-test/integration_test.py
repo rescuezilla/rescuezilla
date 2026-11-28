@@ -767,12 +767,18 @@ def stop_vms(machine_key_list) -> bool:
         run_command(shutdown_vm_cmd_list, encoding="utf-8")
         has_shutdown = False
         # Number of 1 second ticks waiting for the ACPI shutdown to take effect before hard poweroff.
-        timeout_ticks = 60
+        timeout_ticks = 180
+        # Windows ignores the ACPI power button until it has finished booting, which can be long after its query
+        # server responds to 'check' (as that's a service started early during boot). So repeat the power button
+        # press periodically rather than hard powering off a VM that only missed a press sent too early. The
+        # interval is long enough to avoid being interpreted as rapid repeated presses.
+        resend_interval_ticks = 15
         print(
             "Waiting for ACPI shutdown to complete. Will forcing VM to power off in: ",
             end="",
         )
         sys.stdout.flush()
+        elapsed_ticks = 0
         while timeout_ticks > 0:
             print(str(timeout_ticks) + " ", end="")
             sys.stdout.flush()
@@ -781,7 +787,16 @@ def stop_vms(machine_key_list) -> bool:
                 break
             else:
                 timeout_ticks = timeout_ticks - 1
+                elapsed_ticks = elapsed_ticks + 1
                 sleep(1)
+                if elapsed_ticks % resend_interval_ticks == 0 and timeout_ticks > 0:
+                    print("(resending ACPI shutdown) ", end="")
+                    sys.stdout.flush()
+                    subprocess.run(
+                        shutdown_vm_cmd_list,
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL,
+                    )
         print()
         if not has_shutdown:
             print("\nSending poweroff to " + vm_name + "\n")
