@@ -198,12 +198,18 @@ restore_with_clonezilla_cli() {
     _print_summary $? "$VM_INFO" "Restore attempt of $IMAGE_NAME using Clonezilla CLI" $EXIT_ON_FAILURE
 }
 
+# Looks up the VM and boot check string of a guest defined in GUEST_DICT (constants.py), exiting if unknown
+_lookup_guest() {
+    GUEST="$1"
+    VM_NAME=`./integration_test.py guest --name "$GUEST" --field vm` || exit 1
+    PRIMARY_OS_CHECK_MATCH=`./integration_test.py guest --name "$GUEST" --field boot_check` || exit 1
+}
+
 backup_restore_test() {
     TEST_PREFIX="$1"
-    VM_NAME="$2"
-    ISO_PATH="$3"
-    ISO_CHECK_MATCH="$4"
-    PRIMARY_OS_CHECK_MATCH="$5"
+    ISO_PATH="$2"
+    ISO_CHECK_MATCH="$3"
+    _lookup_guest "$TEST_PREFIX"
 
     RESCUEZILLA_IMAGE_NAME="Rescuezilla.$TEST_PREFIX.Image"
     CLONEZILLA_IMAGE_NAME="Clonezilla.$TEST_PREFIX.Image"

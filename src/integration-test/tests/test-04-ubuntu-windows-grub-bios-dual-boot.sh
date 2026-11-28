@@ -8,5 +8,5 @@
 ISO_PATH="${1:-$INTEGRATION_TEST_FOLDER/../../build/rescuezilla.amd64.jammy.iso}"
 ISO_CHECK_MATCH="${2:-Ubuntu 22.04}"
 
-backup_restore_test "Ubuntu.Windows.Dualboot.MBR" "Rescuezilla.2tb.Secondary.BIOS" "$ISO_PATH" "$ISO_CHECK_MATCH" "Ubuntu 20.04.2 LTS"
+backup_restore_test "Ubuntu.Windows.Dualboot.MBR" "$ISO_PATH" "$ISO_CHECK_MATCH"
 

@@ -39,6 +39,7 @@ from constants import (
     VIRTUAL_BOX_VM_GROUP,
     VIRTUAL_BOX_VM_GROUP_FOLDER,
     VIRTUAL_BOX_VM_DESCRIPTION,
+    GUEST_DICT,
 )
 
 
@@ -936,6 +937,15 @@ def handle_command(args):
     elif args.command == "listip":
         for vm_key in machine_key_list:
             print(MACHINE_DICT[vm_key]["ip"])
+    elif args.command == "listguest":
+        for guest_key in GUEST_DICT.keys():
+            print(guest_key)
+    elif args.command == "guest":
+        if args.name not in GUEST_DICT.keys():
+            print("Unknown guest: " + args.name, file=sys.stderr)
+            print("Known guests: " + ", ".join(GUEST_DICT.keys()), file=sys.stderr)
+            _exit(False)
+        print(GUEST_DICT[args.name][args.field])
     elif args.command == "deinit":
         deinitialize_vms(hd_key_list, machine_key_list)
     elif args.command == "reset":
@@ -1023,6 +1033,12 @@ def main():
             "help": "List IP addresses configured for VirtualBox HDs",
             "vm_help": "List IP addresses associated with specific machine(s)",
         },
+        "listguest": {
+            "help": "List the guest operating systems (pre-configured OS VDI images) that the tests boot, backup and restore",
+        },
+        "guest": {
+            "help": "Print a property of a guest operating system listed by 'listguest'",
+        },
         "init": {
             "help": "Create a large number of VirtualBox VMs and blank drives. Note: this replaces network interface vboxnet0",
             "vm_help": "Initialize specific machine(s)",
@@ -1102,6 +1118,18 @@ def main():
                 help=command_dict[command_key]["hd_help"],
                 default="all",
             )
+    parser_dict["guest"].add_argument(
+        "--name",
+        help="Guest name, as listed by 'listguest'",
+        type=str,
+        required=True,
+    )
+    parser_dict["guest"].add_argument(
+        "--field",
+        help="Property to print: the VM the guest runs on, or the string its query server returns once booted",
+        choices=["vm", "boot_check"],
+        required=True,
+    )
     parser_dict["commit"].add_argument(
         "--force",
         help="Confirm overwrite the pre-configured OS VDI image(s)",

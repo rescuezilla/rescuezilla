@@ -156,3 +156,30 @@ DEPLOY_DICT = {
     "2tb.secondary": "2tb.MBR.Windows.Ubuntu.DualBoot.vdi",
     "1.9tb": "1tb.MBR.compressed.BTRFS.Fedora.Workstation.36.vdi",
 }
+
+# Guest operating systems the tests boot, backup and restore. Each is a pre-configured OS VDI image (see DEPLOY_DICT)
+# deployed onto the drive of the VM it runs on. The key is used to name the backup images. 'boot_check' is a string
+# contained in the response of the query server installed on the guest, used to confirm the guest booted.
+# Not included: the 8gb Debian image (encrypted, so it waits for a passphrase while booting) and the 1.9tb Fedora image.
+GUEST_DICT = {
+    "CentOS.MBR": {
+        "vm": "Rescuezilla.16gb.BIOS",
+        "boot_check": "CentOS Linux 8 (Core)",
+    },
+    "Windows.10.EFI": {
+        "vm": "Rescuezilla.50gb.EFI",
+        "boot_check": "Windows 10",
+    },
+    "Windows.10.BIOS": {
+        "vm": "Rescuezilla.2tb.Primary.BIOS",
+        "boot_check": "Windows 10",
+    },
+    "Ubuntu.Windows.Dualboot.MBR": {
+        "vm": "Rescuezilla.2tb.Secondary.BIOS",
+        "boot_check": "Ubuntu 20.04.2 LTS",
+    },
+}
+for _guest in GUEST_DICT.values():
+    # Each guest runs on a single-drive VM, whose drive has a pre-configured OS VDI image to deploy
+    assert len(MACHINE_DICT[_guest["vm"]]["hd_list"]) == 1
+    assert MACHINE_DICT[_guest["vm"]]["hd_list"][0] in DEPLOY_DICT
