@@ -207,7 +207,8 @@ class RedoBackupLegacyImage:
                 # eg, "20200901_part2_partclone.log", so the dot character before the asterisk is important. It prevents
                 # the underscore from matching.
                 image_match_string = os.path.join(
-                    dirname, prefix + "_part" + str(partition_number) + ".*"
+                    glob.escape(dirname),
+                    prefix + "_part" + str(partition_number) + ".*",
                 )
             # Get absolute path partition images. Eg, [/path/to/20200813_part3.000, /path/to/20200813_part3.001 etc]
             abs_partclone_image_list = glob.glob(image_match_string)

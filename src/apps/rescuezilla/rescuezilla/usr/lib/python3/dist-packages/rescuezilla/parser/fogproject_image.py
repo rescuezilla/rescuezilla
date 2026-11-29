@@ -201,7 +201,9 @@ class FogProjectImage:
             # Split:    d1p3.img     (may or may not be compressed)
             # No split: d1p3.img.001 (may or may not be compressed)
             image_match_string = prefix + "p" + str(partition_number) + ".img*"
-            image_match_path_string = os.path.join(dirname, image_match_string)
+            image_match_path_string = os.path.join(
+                glob.escape(dirname), image_match_string
+            )
             print(image_match_path_string)
             # Get absolute path partition images. Eg, [/path/to/dlp3.img.001, /path/to/dlp3.img.002 etc]
             abs_image_list = glob.glob(image_match_path_string)

@@ -68,7 +68,7 @@ class ApartGtkImage:
 
         # Gather all the Apart GTK partclone images in the current folder
         self._apart_gtk_metadata_dict_dict = {}
-        image_absolute_path_list = glob.glob(os.path.join(dir, "*.apt.*"))
+        image_absolute_path_list = glob.glob(os.path.join(glob.escape(dir), "*.apt.*"))
         max_timestamp = datetime.min
         estimated_num_byte = 0
         for image_absolute_path in image_absolute_path_list:

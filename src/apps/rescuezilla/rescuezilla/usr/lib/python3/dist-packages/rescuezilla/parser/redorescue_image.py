@@ -123,7 +123,8 @@ class RedoRescueImage:
                 short_device_node
             )
             image_match_string = os.path.join(
-                dirname, self.redo_dict["id"] + "_" + short_device_node + "_" + "*.img"
+                glob.escape(dirname),
+                self.redo_dict["id"] + "_" + short_device_node + "_" + "*.img",
             )
             print(image_match_string)
             # Get absolute path partition images. Eg, [/path/to/20200813_part3.000, /path/to/20200813_part3.001 etc]

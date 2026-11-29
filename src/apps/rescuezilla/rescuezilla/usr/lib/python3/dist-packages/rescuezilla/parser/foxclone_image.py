@@ -127,7 +127,9 @@ class FoxcloneImage:
                 # The split filenames goes 88, 89, 9000, 9001 etc. It looks like partclone does this, perhaps to
                 # prevent any issue around lexical ordering. This is good, because lexical ordering is used here.
                 image_match_string += ".*"
-            image_match_path_string = os.path.join(dirname, image_match_string)
+            image_match_path_string = os.path.join(
+                glob.escape(dirname), image_match_string
+            )
             print(image_match_path_string)
             # Get absolute path partition images. Eg, [/path/to/20200813_part3.000, /path/to/20200813_part3.001 etc]
             abs_partclone_image_list = glob.glob(image_match_path_string)

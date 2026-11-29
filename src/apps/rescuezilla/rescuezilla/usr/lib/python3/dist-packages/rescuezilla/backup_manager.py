@@ -1604,7 +1604,9 @@ class BackupManager:
                     summary_message=partition_summary + extra_info
                 )
                 # Delete failed partclone files
-                failed_partclone_img_path_list = glob.glob(filepath + "*")
+                # Escape the path: a destination folder containing glob characters such as "[2024]" would otherwise
+                # match (and delete) files of a different backup.
+                failed_partclone_img_path_list = glob.glob(glob.escape(filepath) + "*")
                 for file_path in failed_partclone_img_path_list:
                     try:
                         os.remove(file_path)

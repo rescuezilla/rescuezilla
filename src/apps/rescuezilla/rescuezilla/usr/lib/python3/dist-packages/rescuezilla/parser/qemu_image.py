@@ -67,10 +67,14 @@ class QemuImage(MetadataOnlyImage):
             return False
         else:
             fog_project_glob = glob.glob(
-                os.path.join(candidate_qemu_folder, "*.partitions")
+                os.path.join(glob.escape(candidate_qemu_folder), "*.partitions")
             )
-            foxclone_glob = glob.glob(os.path.join(candidate_qemu_folder, "*.backup"))
-            redo_glob = glob.glob(os.path.join(candidate_qemu_folder, "*.redo"))
+            foxclone_glob = glob.glob(
+                os.path.join(glob.escape(candidate_qemu_folder), "*.backup")
+            )
+            redo_glob = glob.glob(
+                os.path.join(glob.escape(candidate_qemu_folder), "*.redo")
+            )
             if (
                 len(fog_project_glob) != 0
                 or len(foxclone_glob) != 0
