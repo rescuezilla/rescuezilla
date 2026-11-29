@@ -1133,9 +1133,16 @@ class RestoreManager:
                         message=_("User requested operation to stop."),
                     )
 
-                filesystem_restore_message = _(
-                    "Restoring {description} to {destination_partition} ({destination_description})"
-                ).format(
+                # Say "Cloning" when cloning; a new translatable string, so untranslated languages show English.
+                if self.is_cloning:
+                    filesystem_restore_template = _(
+                        "Cloning {description} to {destination_partition} ({destination_description})"
+                    )
+                else:
+                    filesystem_restore_template = _(
+                        "Restoring {description} to {destination_partition} ({destination_description})"
+                    )
+                filesystem_restore_message = filesystem_restore_template.format(
                     description=dest_part["description"],
                     destination_partition=dest_part["dest_key"],
                     destination_description=dest_part["dest_description"],
