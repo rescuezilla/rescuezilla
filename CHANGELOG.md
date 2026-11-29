@@ -24,6 +24,7 @@
 * Removed low battery notifications, which kept appearing on desktop computers ([#302](https://github.com/rescuezilla/rescuezilla/issues/302), [#386](https://github.com/rescuezilla/rescuezilla/issues/386))
 * Fixed "Failed to start MokManager" error on some computers with Secure Boot ([#304](https://github.com/rescuezilla/rescuezilla/issues/304))
 * Fixed Windows showing the wrong time after using Rescuezilla v2.6.2 due to hardware clock being written with UTC time ([#693](https://github.com/rescuezilla/rescuezilla/issues/693))
+* Added support for Thunderbolt and USB4 drives which need authorization ([#594](https://github.com/rescuezilla/rescuezilla/issues/594), [#639](https://github.com/rescuezilla/rescuezilla/issues/639))
 * Upgraded to latest partclone `0.3.55` (released November 2026) from partclone `0.3.47` (released May 2026)
 * Added fonts for the remaining missing writing systems, including Bengali and Hindi
 * Fixed Arabic, Hebrew, Persian and Telugu text being displayed as boxes by adding fonts

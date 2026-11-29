@@ -554,6 +554,9 @@ common_pkgs=("discover"
              "smartmontools"
              # For the backup's Info-dmi.txt. Explicitly installed, as on ARM64 no other package pulls it in
              "dmidecode"
+             # Thunderbolt device authorization: without boltd some Thunderbolt/USB4 enclosures are never authorized
+             # so the drive does not appear
+             "bolt"
              "gnome-disk-utility"
              "policykit-1-gnome"
              "policykit-desktop-privileges"
