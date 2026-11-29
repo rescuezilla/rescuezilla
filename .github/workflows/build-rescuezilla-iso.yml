@@ -1,18 +1,62 @@
-# On push [1]
+# On push [1]. Builds the DEB package and every ISO image variant (one job each, in parallel, via the reusable
+# build-iso.yml), then on a tag push creates the GitHub release from them. Linting and unit tests are in checks.yml.
+#
 # [1] https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows
 on: [push]
 jobs:
-  rescuezilla-iso-build:
-    # The build bot OS environment does not really matter, as the docker image
-    # provides the primary host environment for the build. However, a more recent
-    # OS provides a more recent Docker release, which means additional Docker
-    # functionality.
-    # Launches Docker container to act as 'host system'. See BUILD.ISO.IMAGE.md for more information.
+  deb:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          lfs: true
+          fetch-depth: 0
+      # Get deb package version using same command from its build scripts
+      - run: echo "DEB_VERSION=$(git describe --tags  --match='[0-9].[0-9]*' --abbrev=0)" >> $GITHUB_ENV
+      - name: Build Docker image
+        run: make docker-build
+      - name: Launch Docker container
+        run: make docker-run
+      - name: Trust the git folder
+        run: make docker-add-safe-directory
+      - name: Make DEB package
+        run: make docker-deb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rescuezilla_${{env.DEB_VERSION}}-1_all.deb
+          path: build/rescuezilla_${{env.DEB_VERSION}}-1_all.deb
+
+  iso:
+    strategy:
+      # One variant failing shouldn't cancel the others
+      fail-fast: false
+      matrix:
+        include:
+          - { variant: questing, arch: amd64, runs-on: ubuntu-latest }
+          - { variant: resolute, arch: amd64, runs-on: ubuntu-latest }
+          - { variant: noble, arch: amd64, runs-on: ubuntu-latest }
+          - { variant: oracular, arch: amd64, runs-on: ubuntu-latest }
+          - { variant: stonking, arch: amd64, runs-on: ubuntu-latest }
+          # Native ARM64 build on GitHub's ARM64 runner. Not yet released (see the release job).
+          - { variant: stonking-arm64, arch: arm64, runs-on: ubuntu-24.04-arm }
+    uses: ./.github/workflows/build-iso.yml
+    with:
+      variant: ${{ matrix.variant }}
+      # The Makefile's ISO image filename is rescuezilla.<arch>.<codename>.iso
+      iso-filename: rescuezilla.${{ matrix.arch }}.${{ matrix.arch == 'arm64' && 'stonking' || matrix.variant }}.iso
+      # Release asset names: "64bit" for AMD64 (as before), "arm64" for ARM64
+      artifact-name: rescuezilla-${{ github.ref_name }}-${{ matrix.arch == 'arm64' && 'arm64' || '64bit' }}.${{ matrix.arch == 'arm64' && 'stonking' || matrix.variant }}.iso
+      runs-on: ${{ matrix.runs-on }}
+
+  release:
+    needs: [deb, iso]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      # The hosted runner has too little free disk to keep every ISO built in
+      # The hosted runner has too little free disk to gather every ISO in
       # this job, so delete large preinstalled toolchains the build never uses.
       - name: Free disk space
         run: |
@@ -23,16 +67,27 @@ jobs:
           df -h /
 
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
-          submodules: recursive
-          lfs: true
           fetch-depth: 0
 
       # Extract human-readable version string from the most recent CHANGELOG entry
       - run: echo "RESCUEZILLA_RELEASE_NAME=\"$(git grep -h -E -o '[a-zA-Z].*)' CHANGELOG | head -1)\"" >> $GITHUB_ENV
       # Get deb package version using same command from its build scripts
       - run: echo "DEB_VERSION=$(git describe --tags  --match='[0-9].[0-9]*' --abbrev=0)" >> $GITHUB_ENV
+
+      - name: Download the DEB package and ISO images
+        uses: actions/download-artifact@v4
+        with:
+          path: completed-artifacts/
+          merge-multiple: true
+
+      # The ARM64 ISO image isn't released yet, so leave it out of the checksums and release assets (it remains
+      # downloadable as a workflow artifact)
+      - run: mkdir unreleased-artifacts/ && mv completed-artifacts/rescuezilla-*-arm64.*.iso unreleased-artifacts/ && ls -la completed-artifacts/ unreleased-artifacts/
+
+      - name: Create checksums for ISO images
+        run: cd completed-artifacts && sudo ../src/scripts/create-iso-checksums.sh rescuezilla_${{env.DEB_VERSION}}-1_all.deb  rescuezilla-${{github.ref_name}}-*.iso
 
       - name: Generate release notes (and set default release in notes)
         if: github.event_name == 'push' && contains(github.ref, 'refs/tags/')
@@ -41,69 +96,6 @@ jobs:
           chmod +x generate-release-notes.sh
           ./generate-release-notes.sh ${{github.ref_name}} "oracular" > /tmp/release-notes.md
           echo "RELEASE_DATE=$(date '+%Y-%m-%d')" >> $GITHUB_ENV
-
-      - name: Build Docker image
-        run: make docker-build
-
-      - name: Launch Docker container
-        run: make docker-run
-
-      - name: Trust the git folder
-        run: make docker-add-safe-directory
-
-      - name: Run linting within the Docker container
-        run: make docker-check
-
-      - name: Run unit tests within the Docker container
-        run: make docker-test
-
-      - name: Create completed artifacts folder
-        run: mkdir completed-artifacts/
-
-      - run: make docker-status
-      - name: Make DEB package
-        run: make docker-deb
-      - run: sudo mv build/rescuezilla_${{env.DEB_VERSION}}-1_all.deb completed-artifacts/rescuezilla_${{env.DEB_VERSION}}-1_all.deb
-
-      - run: make docker-status
-      - name: Make Ubuntu 25.10 (Questing) ISO
-        run: make docker-questing
-      - run: sudo mv build/rescuezilla.amd64.questing.iso completed-artifacts/rescuezilla-${{github.ref_name}}-64bit.questing.iso
-      - run: sudo make clean-all
-      - run: df -h /
-
-      - run: make docker-status
-      - name: Make Ubuntu 26.04 LTS (Resolute) ISO
-        run: make docker-resolute
-      - run: sudo mv build/rescuezilla.amd64.resolute.iso completed-artifacts/rescuezilla-${{github.ref_name}}-64bit.resolute.iso
-      - run: sudo make clean-all
-      - run: df -h /
-
-      - run: make docker-status
-      - name: Make Ubuntu 24.04 LTS (Noble) ISO
-        run: make docker-noble
-      - run: sudo mv build/rescuezilla.amd64.noble.iso completed-artifacts/rescuezilla-${{github.ref_name}}-64bit.noble.iso
-      - run: sudo make clean-all
-      - run: df -h /
-
-      - run: make docker-status
-      - name: Make Ubuntu 24.10 (Oracular) ISO
-        run: make docker-oracular
-      - run: sudo mv build/rescuezilla.amd64.oracular.iso completed-artifacts/rescuezilla-${{github.ref_name}}-64bit.oracular.iso
-      - run: sudo make clean-all
-      - run: df -h /
-
-      # Ubuntu 26.10 (Stonking) has different shared library sonames (eg, libcrypto.so.4, libntfs-3g.so.90) to the
-      # Noble-based builder container, so the 'stonking' target compiles partclone etc within a Stonking build chroot
-      # (see src/scripts/build-chroot.sh) rather than the container.
-      - run: make docker-status
-      - name: Make Ubuntu 26.10 (Stonking) ISO
-        run: make docker-stonking
-      - run: sudo mv build/rescuezilla.amd64.stonking.iso completed-artifacts/rescuezilla-${{github.ref_name}}-64bit.stonking.iso
-      - run: sudo make clean-all
-
-      - name: Create checksums for ISO images
-        run: cd completed-artifacts && sudo ../src/scripts/create-iso-checksums.sh rescuezilla_${{env.DEB_VERSION}}-1_all.deb  rescuezilla-${{github.ref_name}}-*.iso
 
       - name: Upload release assets (on tag push)
         uses: softprops/action-gh-release@v1
@@ -118,9 +110,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # Upload GitHub Action workflow *artifacts*. Note "artifacts" are a different concept to GitHub release rssets. The former is available on each GitHub Actions
-      # workflow run. The latter is associated with only a pushed tag.
-
+      # Upload GitHub Action workflow *artifacts*. Note "artifacts" are a different concept to GitHub release assets. The
+      # former is available on each GitHub Actions workflow run. The latter is associated with only a pushed tag.
       - uses: actions/upload-artifact@v4
         with:
           name: SHA256SUM
@@ -135,34 +126,3 @@ jobs:
         with:
           name: SHA1SUM
           path: completed-artifacts/SHA1SUM
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: rescuezilla_${{env.DEB_VERSION}}-1_all.deb
-          path: completed-artifacts/rescuezilla_${{env.DEB_VERSION}}-1_all.deb
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: rescuezilla-${{github.ref_name}}-64bit.oracular.iso
-          path: completed-artifacts/rescuezilla-${{github.ref_name}}-64bit.oracular.iso
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: rescuezilla-${{github.ref_name}}-64bit.questing.iso
-          path: completed-artifacts/rescuezilla-${{github.ref_name}}-64bit.questing.iso
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: rescuezilla-${{github.ref_name}}-64bit.resolute.iso
-          path: completed-artifacts/rescuezilla-${{github.ref_name}}-64bit.resolute.iso
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: rescuezilla-${{github.ref_name}}-64bit.stonking.iso
-          path: completed-artifacts/rescuezilla-${{github.ref_name}}-64bit.stonking.iso
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: rescuezilla-${{github.ref_name}}-64bit.noble.iso
-          path: completed-artifacts/rescuezilla-${{github.ref_name}}-64bit.noble.iso
-

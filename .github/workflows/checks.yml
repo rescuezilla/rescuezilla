@@ -1,0 +1,24 @@
+# Linting and unit tests, within the builder Docker container. Kept separate from the ISO image builds so a lint or
+# unit test failure is reported quickly, and doesn't stop the ISO images from being built.
+on: [push]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: make docker-build
+
+      - name: Launch Docker container
+        run: make docker-run
+
+      - name: Trust the git folder
+        run: make docker-add-safe-directory
+
+      - name: Run linting within the Docker container
+        run: make docker-check
+
+      - name: Run unit tests within the Docker container
+        run: make docker-test

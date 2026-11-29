@@ -1,0 +1,19 @@
+# Sanity check of the EMULATED ARM64 build: the ARM64 build chroot runs on an AMD64 runner via QEMU user-mode
+# emulation, as on a developer's AMD64 machine. This is much slower than the native ARM64 build (see
+# build-rescuezilla-iso.yml), so only runs weekly or on demand. Its ISO image is never released.
+on:
+  schedule:
+    # Sundays 03:00 UTC
+    - cron: "0 3 * * 0"
+  workflow_dispatch:
+jobs:
+  stonking-arm64-emulated:
+    uses: ./.github/workflows/build-iso.yml
+    with:
+      variant: stonking-arm64
+      iso-filename: rescuezilla.arm64.stonking.iso
+      artifact-name: rescuezilla-${{ github.ref_name }}-arm64.stonking.emulated.iso
+      runs-on: ubuntu-latest
+      install-qemu-user-static: true
+      # GitHub-hosted runners allow up to 6 hours per job
+      timeout-minutes: 355

@@ -372,6 +372,9 @@ docker-resolute:
 docker-stonking:
 	docker exec --interactive --workdir=/home/rescuezilla/ builder.container make stonking
 
+docker-stonking-arm64:
+	docker exec --interactive --workdir=/home/rescuezilla/ builder.container make stonking-arm64
+
 docker-noble:
 	docker exec --interactive --workdir=/home/rescuezilla/ builder.container make noble
 

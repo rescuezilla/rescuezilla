@@ -1,0 +1,87 @@
+# Builds ONE Rescuezilla ISO image variant (eg, 'stonking', 'stonking-arm64') and uploads it as a workflow artifact.
+# Called by build-rescuezilla-iso.yml (one job per variant) and build-arm64-emulated.yml.
+on:
+  workflow_call:
+    inputs:
+      variant:
+        description: "Makefile target of the ISO image variant (eg, 'stonking'). The 'docker-<variant>' target builds it."
+        required: true
+        type: string
+      iso-filename:
+        description: "Filename the build creates within build/ (eg, 'rescuezilla.amd64.stonking.iso')"
+        required: true
+        type: string
+      artifact-name:
+        description: "Filename of the uploaded artifact (eg, 'rescuezilla-2.6.2-64bit.stonking.iso')"
+        required: true
+        type: string
+      runs-on:
+        description: "GitHub-hosted runner label (eg, 'ubuntu-latest', or 'ubuntu-24.04-arm' for a native ARM64 build)"
+        required: false
+        default: ubuntu-latest
+        type: string
+      install-qemu-user-static:
+        description: "Install qemu-user-static on the runner, so an ARM64 build chroot can run on an AMD64 runner (emulated)"
+        required: false
+        default: false
+        type: boolean
+      timeout-minutes:
+        required: false
+        default: 120
+        type: number
+jobs:
+  build-iso:
+    # The build bot OS environment does not really matter, as the docker image provides the primary host environment for
+    # the build, and the third-party software is compiled within a build chroot of the ISO image's own release (for the
+    # variants that use one). See BUILD.ISO.IMAGE.md for more information.
+    runs-on: ${{ inputs.runs-on }}
+    timeout-minutes: ${{ inputs.timeout-minutes }}
+    steps:
+      # The hosted runner has too little free disk for a build chroot and an
+      # ISO, so delete large preinstalled toolchains the build never uses.
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+            /usr/local/.ghcup /opt/hostedtoolcache /usr/local/share/boost \
+            /usr/share/swift /usr/local/julia* /opt/microsoft /opt/google
+          df -h /
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          lfs: true
+          fetch-depth: 0
+
+      # Registers the host kernel's binfmt_misc handlers (with the 'F' flag), which the build chroot then uses even
+      # within the Docker container. Ubuntu's own package, rather than a third-party container image.
+      - name: Install QEMU user-mode emulation (emulated builds only)
+        if: inputs.install-qemu-user-static
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends qemu-user-static
+          cat /proc/sys/fs/binfmt_misc/qemu-aarch64
+
+      - name: Build Docker image
+        run: make docker-build
+
+      - name: Launch Docker container
+        run: make docker-run
+
+      - name: Trust the git folder
+        run: make docker-add-safe-directory
+
+      - run: make docker-status
+
+      - name: Make ${{ inputs.variant }} ISO
+        run: make docker-${{ inputs.variant }}
+
+      - run: mkdir completed-artifacts/ && sudo mv build/${{ inputs.iso-filename }} completed-artifacts/${{ inputs.artifact-name }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.artifact-name }}
+          path: completed-artifacts/${{ inputs.artifact-name }}
+          # The ISO image is already compressed (squashfs)
+          compression-level: 0
