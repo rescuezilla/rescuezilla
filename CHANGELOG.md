@@ -16,6 +16,7 @@
 * Fixed growing btrfs, XFS and NILFS2 filesystems being reported as failed ([#496](https://github.com/rescuezilla/rescuezilla/issues/496))
 * Fixed connecting to SSH network folders using an identity file
 * Every button on the welcome page can now be reached with the Tab key ([#322](https://github.com/rescuezilla/rescuezilla/issues/322), [#470](https://github.com/rescuezilla/rescuezilla/issues/470))
+* Empty card readers and the drive that Rescuezilla was started from are now hidden by default ([#6](https://github.com/rescuezilla/rescuezilla/issues/6), [#295](https://github.com/rescuezilla/rescuezilla/issues/295), [#465](https://github.com/rescuezilla/rescuezilla/issues/465), [#593](https://github.com/rescuezilla/rescuezilla/issues/593))
 * Upgraded to latest partclone `0.3.55` (released November 2026) from partclone `0.3.47` (released May 2026)
 * Added fonts for the remaining missing writing systems, including Bengali and Hindi
 * Fixed Arabic, Hebrew, Persian and Telugu text being displayed as boxes by adding fonts

@@ -114,6 +114,8 @@ class DriveQuery:
                             )
                             or drive["has_raid_member_filesystem"]
                             or "nbd" in drive_key
+                            # 0-byte drives, eg empty card-reader slots. Still shown with "show hidden".
+                            or drive.get("capacity") == 0
                         ):
                             # Hiding LVMs, loop devices, empty drives etc from initial drive selection list. This
                             # should greatly reduce the risk a user accidentally picks a logical volume (of their
