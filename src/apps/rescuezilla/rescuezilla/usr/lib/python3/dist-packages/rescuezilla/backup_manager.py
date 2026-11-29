@@ -149,7 +149,7 @@ class BackupManager:
         # by handler.py based on user-selection, with data flowing through the Gtk ListStore table.
         # This is confusing, and needs refactoring.
         to_return = collections.OrderedDict()
-        partitions = self.drive_state[self.selected_drive_key]["partitions"]
+        partitions = self.drive_state[self.selected_drive_key].get("partitions", {})
         for partition_key in partitions:
             to_return[partition_key] = partitions[partition_key]
             to_return[partition_key]["description"] = (

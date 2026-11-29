@@ -167,9 +167,16 @@ class MetadataOnlyImage:
         pp.pprint(self.drive_state)
 
         self.image_format_dict_dict = collections.OrderedDict([])
-        drive_state_partitions_dict = self.drive_state[self.long_device_node][
-            "partitions"
-        ]
+        # A drive with a partition table but no partitions the kernel knows about (eg, an empty GPT, or a table the
+        # kernel couldn't read) has no "partitions" key. Previously this raised KeyError: 'partitions' when the drive
+        # was chosen as a clone source.
+        drive_state_partitions_dict = self.drive_state[self.long_device_node].get(
+            "partitions", collections.OrderedDict()
+        )
+        if len(drive_state_partitions_dict) == 0:
+            self.warning_dict[self.long_device_node] = (
+                "No partitions were detected on this drive."
+            )
         for partition_long_device_node in drive_state_partitions_dict:
             if (
                 "type" in drive_state_partitions_dict[partition_long_device_node].keys()
