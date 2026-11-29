@@ -15,6 +15,13 @@ fi
 # set bg color
 xsetroot -solid "#333333"
 
+# Never blank the screen or put the monitor into DPMS standby. Backups and restores run for hours unattended, and many
+# users report the monitor not waking up again mid-operation (some had to hard reset, interrupting a restore). Safe by
+# default rather than a setting the user has to find.
+xset s off
+xset s noblank
+xset -dpms
+
 # turns NumLock on
 # numlockx on
 
