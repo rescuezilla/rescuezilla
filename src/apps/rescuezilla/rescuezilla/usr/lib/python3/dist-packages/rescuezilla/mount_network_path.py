@@ -29,6 +29,17 @@ from gi.repository import GLib  # noqa: E402
 
 
 class MountNetworkPath:
+    @staticmethod
+    def build_ssh_command(ssh_port, ssh_idfile):
+        """The ssh command given to sshfs's ssh_command option.
+
+        Each ssh option needs its own -o: the previous 'StrictHostKeyChecking=no,IdentityFile=...,BatchMode=yes' was
+        rejected by ssh ('unsupported option'), so logging in with an SSH identity file never worked."""
+        ssh_cmd = f"ssh -p {ssh_port} -o StrictHostKeyChecking=no"
+        if ssh_idfile != "":
+            ssh_cmd += " -o IdentityFile=" + ssh_idfile + " -o BatchMode=yes"
+        return ssh_cmd
+
     def __init__(self, builder, callback, mode, network_widget_dict, destination_path):
         settings = {
             "server": network_widget_dict["network_server"][mode].get_text().strip(),
@@ -253,9 +264,9 @@ class MountNetworkPath:
             if settings["port"] != "":
                 ssh_port = settings["port"]
 
-            ssh_cmd += f"ssh -p {ssh_port} -o StrictHostKeyChecking=no"
-            if settings["ssh_idfile"] != "":
-                ssh_cmd += ",IdentityFile=" + settings["ssh_idfile"] + ",BatchMode=yes"
+            ssh_cmd += MountNetworkPath.build_ssh_command(
+                ssh_port, settings["ssh_idfile"]
+            )
             mount_cmd_list.append("-o")
             # In the Python subprocess.run() cmd_list, the ssh_cmd variable cannot be surrounded by quotes
             mount_cmd_list.append("ssh_command=" + ssh_cmd)

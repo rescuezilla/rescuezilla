@@ -14,6 +14,7 @@
 * Fixed crash when selecting a drive with an empty partition table ([#282](https://github.com/rescuezilla/rescuezilla/issues/282), [#500](https://github.com/rescuezilla/rescuezilla/issues/500))
 * Fixed images not being found in folders with names containing `[`, `]`, `*` or `?` ([#376](https://github.com/rescuezilla/rescuezilla/issues/376), [#426](https://github.com/rescuezilla/rescuezilla/issues/426))
 * Fixed growing btrfs, XFS and NILFS2 filesystems being reported as failed ([#496](https://github.com/rescuezilla/rescuezilla/issues/496))
+* Fixed connecting to SSH network folders using an identity file
 * Upgraded to latest partclone `0.3.55` (released November 2026) from partclone `0.3.47` (released May 2026)
 * Added fonts for the remaining missing writing systems, including Bengali and Hindi
 * Fixed Arabic, Hebrew, Persian and Telugu text being displayed as boxes by adding fonts
