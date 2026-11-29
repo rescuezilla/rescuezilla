@@ -1,0 +1,51 @@
+# Packages installed into the Ubuntu 26.10 (Stonking) build chroot, to compile sfdisk (util-linux v2.20.1), partclone
+# and partclone-nbd. See src/scripts/build-chroot.sh.
+#
+# Adapted from the compiler and library packages in the Dockerfile. Differences on Stonking: e2fslibs-dev,
+# libncurses5-dev, libncursesw5-dev and libtinfo-dev are transitional names (replaced by libext2fs-dev and
+# libncurses-dev), and libaal-dev, libreiser4-dev and vmfs-tools no longer exist (partclone's configure script disables
+# reiser4 support without them).
+
+# Toolchain and build tools
+build-essential
+autoconf
+automake
+libtool
+libtool-bin
+gawk
+gettext
+# Required by util-linux's autogen.sh. A separate package from gettext on Ubuntu (the Docker container only has it as a
+# dependency of devscripts)
+autopoint
+pkg-config
+make
+cmake
+git
+rsync
+checkinstall
+
+# Libraries and headers
+comerr-dev
+docbook-xsl
+libext2fs-dev
+fuse3
+libblkid-dev
+libbsd-dev
+libncurses-dev
+libreadline-dev
+libxslt1.1
+nilfs-tools
+ntfs-3g
+ntfs-3g-dev
+quilt
+sgml-base
+uuid-dev
+xfslibs-dev
+xfsprogs
+xml-core
+xsltproc
+libssl-dev
+libxxhash-dev
+libzstd-dev
+# Required by partclone (the Docker container only has it as a dependency of other packages)
+zlib1g-dev

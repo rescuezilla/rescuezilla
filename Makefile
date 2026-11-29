@@ -16,6 +16,7 @@
 	partclone-latest \
 	partclone-utils \
 	partclone-nbd \
+	build-chroot-compile \
 	install \
 	test integration-test \
 	clean-build-dir \
@@ -80,8 +81,15 @@ resolute: deb sfdisk.v2.20.1.amd64 partclone-latest partclone-nbd $(buildscripts
 stonking: ARCH=amd64
 stonking: CODENAME=stonking
 export ARCH CODENAME
-stonking: deb sfdisk.v2.20.1.amd64 partclone-latest partclone-nbd $(buildscripts)
+# Compiles sfdisk, partclone and partclone-nbd within a build chroot of Ubuntu 26.10 (Stonking) itself rather than the
+# Docker container, so they link against Stonking's shared libraries (#150). See src/scripts/build-chroot.sh.
+stonking: deb build-chroot-compile $(buildscripts)
 	BASE_BUILD_DIRECTORY=$(BASE_BUILD_DIRECTORY) /usr/bin/time ./src/scripts/build.sh
+
+# Runs the third-party compile targets within a build chroot of the ISO image's Ubuntu release and CPU architecture
+# (CODENAME and ARCH are set by the ISO image's target, eg 'stonking')
+build-chroot-compile:
+	BASE_BUILD_DIRECTORY=$(BASE_BUILD_DIRECTORY) ./src/scripts/build-chroot.sh sfdisk.v2.20.1.amd64 partclone-latest partclone-nbd
 
 # Note: Ubuntu 24.04 (Long Term Support) won't be released until around April 2024, as per the version string
 # Kept here as the unreleased version can be built and used as a kind of pre-alpha release
@@ -216,6 +224,12 @@ clean-build-dir:
           umount $$dir/chroot/sys/    || true ; \
         done
 	$(info * Deleting $(BASE_BUILD_DIRECTORY)/ directory)
+	# Never delete the build directory while anything is still mounted within it, as 'rm' would delete through the mount
+	if findmnt --raw --noheadings --output TARGET | grep --quiet "^$(abspath $(BASE_BUILD_DIRECTORY))/"; then \
+          echo "Error: Still mounted within $(BASE_BUILD_DIRECTORY), not deleting it:" ; \
+          findmnt --raw --noheadings --output TARGET | grep "^$(abspath $(BASE_BUILD_DIRECTORY))/" ; \
+          exit 1 ; \
+        fi
 	rm -rf "$(BASE_BUILD_DIRECTORY)"
 
 # Print git status for all git submodules, to help debug when the working directory is non-pristine.

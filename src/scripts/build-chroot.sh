@@ -1,0 +1,142 @@
+#!/bin/bash
+#
+# Compiles third-party software (eg, sfdisk, partclone, partclone-nbd) within a "build chroot": a minimal root
+# filesystem of the same Ubuntu release and CPU architecture as the ISO image being built, rather than within the
+# build host (eg, the Docker container). The compiled binaries then link against exactly the shared libraries the ISO
+# image provides (task #150). For example, binaries compiled within an Ubuntu 24.04 (Noble) container link against
+# libntfs-3g.so.89, which Ubuntu 26.10 (Stonking) doesn't provide (it has libntfs-3g.so.90).
+#
+# The build chroot is created once (debootstrap plus the packages listed in src/scripts/build-chroot-deps/$CODENAME)
+# and reused by later builds, until the build directory is deleted (eg, 'make clean-build-dir').
+#
+# Usage (as root, normally via the Makefile): CODENAME=stonking ARCH=amd64 build-chroot.sh <make target>...
+#
+# The given Makefile targets are run within the build chroot, and the files they produce in the ISO image's chroot
+# folder (eg, partclone_*.deb) are copied into the real ISO image's chroot folder.
+
+set -x
+
+CODENAME="${CODENAME:-INVALID}"
+ARCH="${ARCH:-INVALID}"
+URL="INVALID"
+MAKE_TARGETS=("$@")
+
+BASEDIR="$(git rev-parse --show-toplevel)"
+BASE_BUILD_DIRECTORY=$(readlink -f "${BASE_BUILD_DIRECTORY:-$BASEDIR/build}")
+BUILD_CHROOT_DIRECTORY="$BASE_BUILD_DIRECTORY/$CODENAME.$ARCH.build-chroot"
+# Named 'chroot' so that 'make clean-build-dir' unmounts its bind mounts, as it does for the ISO image's chroot
+BUILD_CHROOT="$BUILD_CHROOT_DIRECTORY/chroot"
+ISO_CHROOT="$BASE_BUILD_DIRECTORY/$CODENAME.$ARCH/chroot"
+DEPS_FILE="$BASEDIR/src/scripts/build-chroot-deps/$CODENAME"
+# Folder within the build chroot the sources are copied into
+CHROOT_SRC_DIR="/rescuezilla"
+
+# Same package cache as build.sh, so the build chroot reuses the ISO image's cached debootstrap packages
+PKG_CACHE_DIRECTORY=${PKG_CACHE_DIRECTORY:-pkg.cache}
+DEBOOTSTRAP_SCRIPT_DIRECTORY=${BASEDIR}/src/third-party/debootstrap
+DEBOOTSTRAP_CACHE_DIRECTORY=debootstrap.$CODENAME.$ARCH
+
+if [[ $EUID -ne 0 ]]; then
+   echo "This script must be run as root. Please consult build instructions."
+   exit 1
+fi
+if [[ ${#MAKE_TARGETS[@]} -eq 0 ]]; then
+   echo "Usage: CODENAME=<codename> ARCH=<arch> $0 <make target>..."
+   exit 1
+fi
+if [ ! -f "$DEPS_FILE" ]; then
+   echo "Missing build chroot package list: $DEPS_FILE"
+   exit 1
+fi
+
+source "$BASEDIR/src/scripts/lib.sh"
+identify_sources_url_old_release_or_port
+
+# Run from the repository root, as build.sh does, since PKG_CACHE_DIRECTORY is a relative path
+cd "$BASEDIR"
+
+function unmount_build_chroot() {
+    for mount_point in dev/pts dev proc sys; do
+        if mountpoint --quiet "$BUILD_CHROOT/$mount_point"; then
+            umount "$BUILD_CHROOT/$mount_point"
+        fi
+    done
+}
+
+function mount_build_chroot() {
+    mount --bind /dev "$BUILD_CHROOT/dev"
+    mount --bind /dev/pts "$BUILD_CHROOT/dev/pts"
+    mount -t proc proc "$BUILD_CHROOT/proc"
+    mount -t sysfs sysfs "$BUILD_CHROOT/sys"
+}
+trap unmount_build_chroot EXIT
+
+# Create the build chroot, unless a previous build already completed it
+if [ ! -f "$BUILD_CHROOT_DIRECTORY/complete" ]; then
+    unmount_build_chroot
+    # Never delete anything while something is still mounted within the folder
+    if findmnt --raw --noheadings --output TARGET | grep --quiet "^$BUILD_CHROOT_DIRECTORY/"; then
+        echo "Error: $BUILD_CHROOT_DIRECTORY still has mounts within it, not deleting it."
+        exit 1
+    fi
+    rm -rf "$BUILD_CHROOT_DIRECTORY"
+    mkdir -p "$BUILD_CHROOT"
+
+    debootstrap_rootfs "$BUILD_CHROOT"
+    chmod 1777 "$BUILD_CHROOT/tmp/"
+
+    # Apt sources: the same as the ISO image's, without backports and proposed (only stable packages are needed)
+    grep -v -E 'backports|proposed' "$BASEDIR/src/livecd/chroot/etc/apt/sources.list" \
+        | sed -e "s/CODENAME_SUBSTITUTE/$CODENAME/g" -e "s|URL_SUBSTITUTE|$URL|g" > "$BUILD_CHROOT/etc/apt/sources.list"
+    touch "$BUILD_CHROOT_DIRECTORY/complete"
+fi
+
+# Install the build chroot's packages, again whenever the package list has changed since they were last installed
+INSTALLED_DEPS_FILE="$BUILD_CHROOT_DIRECTORY/installed-packages"
+if ! cmp --silent "$DEPS_FILE" "$INSTALLED_DEPS_FILE"; then
+    cp /etc/resolv.conf "$BUILD_CHROOT/etc/resolv.conf"
+    mount_build_chroot
+    PACKAGES=$(grep -v -E '^\s*(#|$)' "$DEPS_FILE" | tr '\n' ' ')
+    chroot "$BUILD_CHROOT" /bin/bash -c "apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install --yes --no-install-recommends $PACKAGES"
+    if [[ $? -ne 0 ]]; then
+        echo "Error: Failed to install the build chroot's packages."
+        exit 1
+    fi
+    unmount_build_chroot
+    cp "$DEPS_FILE" "$INSTALLED_DEPS_FILE"
+fi
+
+# Copy (rather than bind-mount) the sources into the build chroot, so that deleting the build directory can never
+# delete the repository itself through a leftover bind mount. The sources are small (tens of MB).
+rm -rf "${BUILD_CHROOT:?}${CHROOT_SRC_DIR}"
+mkdir -p "$BUILD_CHROOT$CHROOT_SRC_DIR/src/scripts/mk" "$BUILD_CHROOT$CHROOT_SRC_DIR/src/third-party"
+cp "$BASEDIR/Makefile" "$BUILD_CHROOT$CHROOT_SRC_DIR/"
+cp "$BASEDIR"/src/scripts/mk/*.mk "$BUILD_CHROOT$CHROOT_SRC_DIR/src/scripts/mk/"
+for source in util-linux partclone-latest partclone-nbd; do
+    rsync --archive --exclude=.git "$BASEDIR/src/third-party/$source" "$BUILD_CHROOT$CHROOT_SRC_DIR/src/third-party/"
+    if [[ $? -ne 0 ]]; then
+        echo "Error: Failed to copy $source into the build chroot."
+        exit 1
+    fi
+done
+# util-linux derives its version string from git, which isn't copied, so record the version the same way it would.
+(cd "$BASEDIR/src/third-party/util-linux" && ./tools/git-version-gen .tarball-version) \
+    > "$BUILD_CHROOT$CHROOT_SRC_DIR/src/third-party/util-linux/.tarball-version"
+
+mount_build_chroot
+chroot "$BUILD_CHROOT" /bin/bash -c "cd $CHROOT_SRC_DIR && make ${MAKE_TARGETS[*]} CODENAME=$CODENAME ARCH=$ARCH BASE_BUILD_DIRECTORY=$CHROOT_SRC_DIR/build"
+if [[ $? -ne 0 ]]; then
+    echo "Error: Failed to compile ${MAKE_TARGETS[*]} within the build chroot."
+    exit 1
+fi
+unmount_build_chroot
+
+# Copy what the targets produced for the ISO image's chroot (eg, partclone_*.deb, sfdisk) into the real one
+mkdir -p "$ISO_CHROOT"
+rsync --archive "$BUILD_CHROOT$CHROOT_SRC_DIR/build/$CODENAME.$ARCH/chroot/" "$ISO_CHROOT/"
+if [[ $? -ne 0 ]]; then
+    echo "Error: Failed to copy the compiled files into $ISO_CHROOT."
+    exit 1
+fi
+echo "Compiled within the $CODENAME build chroot:"
+find "$BUILD_CHROOT$CHROOT_SRC_DIR/build/$CODENAME.$ARCH/chroot/" -type f

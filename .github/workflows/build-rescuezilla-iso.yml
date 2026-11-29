@@ -94,10 +94,8 @@ jobs:
       - run: df -h /
 
       # Ubuntu 26.10 (Stonking) has different shared library sonames (eg, libcrypto.so.4, libntfs-3g.so.90) to the
-      # Noble-based builder container, so custom-compiled binaries such as partclone must be built in a Stonking
-      # container. Built last so the remaining ISOs above use the default (Noble) container.
-      - name: Switch to Ubuntu 26.10 (Stonking) Docker container
-        run: make docker-stop && sleep 1 && make docker-build docker-run docker-add-safe-directory DOCKER_CODENAME=stonking
+      # Noble-based builder container, so the 'stonking' target compiles partclone etc within a Stonking build chroot
+      # (see src/scripts/build-chroot.sh) rather than the container.
       - run: make docker-status
       - name: Make Ubuntu 26.10 (Stonking) ISO
         run: make docker-stonking
