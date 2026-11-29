@@ -50,6 +50,11 @@ class VerifyManager:
         # proc dictionary
         self.proc = collections.OrderedDict()
         self.requested_stop = False
+        # Also set in do_verify(). Set here so a cancel or error before do_verify() creates them doesn't raise
+        # AttributeError while reporting.
+        self.logger = None
+        self.summary_message_lock = threading.Lock()
+        self.summary_message = ""
 
     def is_verify_in_progress(self):
         with self.verify_in_progress_lock:
@@ -577,14 +582,16 @@ class VerifyManager:
                 + "\n"
             )
         self.populate_summary_page()
-        self.logger.close()
+        if self.logger is not None:
+            self.logger.close()
         self.completed_callback(succeeded)
 
     def populate_summary_page(self):
         with self.summary_message_lock:
-            self.logger.write(
-                "Populating summary page with:\n\n" + self.summary_message
-            )
+            if self.logger is not None:
+                self.logger.write(
+                    "Populating summary page with:\n\n" + self.summary_message
+                )
             text_to_display = _("""<b>{heading}</b>
 
 {message}""").format(
