@@ -42,6 +42,7 @@ from parser.lvm import Lvm
 from parser.partclone import Partclone
 from parser.proc_partitions import ProcPartitions
 from utility import Utility, _
+import pipeline_stages
 
 # Signals should automatically propagate to processes called with subprocess.run().
 
@@ -1413,18 +1414,22 @@ class RestoreManager:
                                     restore_command_list,
                                 ],
                             )
+                        cat_stderr_file = pipeline_stages.new_stderr_file()
                         self.proc["cat_" + image_key] = subprocess.Popen(
                             cat_cmd_list,
                             stdout=subprocess.PIPE,
+                            stderr=cat_stderr_file,
                             env=env,
                             encoding="utf-8",
                             errors="replace",
                         )
                         restore_stdin_proc_key = "decompression_" + image_key
+                        decompression_stderr_file = pipeline_stages.new_stderr_file()
                         self.proc[restore_stdin_proc_key] = subprocess.Popen(
                             decompression_cmd_list,
                             stdin=self.proc["cat_" + image_key].stdout,
                             stdout=subprocess.PIPE,
+                            stderr=decompression_stderr_file,
                             env=env,
                             encoding="utf-8",
                             errors="replace",
@@ -1544,7 +1549,27 @@ class RestoreManager:
                         + "stderr "
                         + str(proc_stderr)
                     )
-                    if self.proc[image_type + "_restore_" + image_key].returncode != 0:
+                    # The restore command's own exit status isn't enough: cat or the decompressor can fail after the
+                    # restore command accepted the data (eg, a CRC error or truncated stream at the end of a gzip
+                    # image). dd/ntfsclone/partimage images carry no checksums of their own, so this is the only check.
+                    upstream_failures = []
+                    if not self.is_cloning:
+                        upstream_results = pipeline_stages.wait_for_stages(
+                            [
+                                ("cat", self.proc["cat_" + image_key], cat_stderr_file),
+                                (
+                                    decompression_cmd_list[0],
+                                    self.proc["decompression_" + image_key],
+                                    decompression_stderr_file,
+                                ),
+                            ]
+                        )
+                        upstream_failures = pipeline_stages.failed_stages(
+                            upstream_results, final_stage_succeeded=rc == 0
+                        )
+                        for result in upstream_results:
+                            self.logger.write(result.describe() + "\n")
+                    if rc != 0 or len(upstream_failures) > 0:
                         partition_summary = (
                             _(
                                 "Error restoring partition {image_key} to {destination_partition}."
@@ -1563,18 +1588,9 @@ class RestoreManager:
                             + "\n\n"
                             + str(proc_stderr)
                         )
-                        decompression_stderr = self.proc[
-                            "decompression_" + image_key
-                        ].stderr
-                        if (
-                            decompression_stderr is not None
-                            and decompression_stderr != ""
-                        ):
-                            extra_info += (
-                                "\n\n"
-                                + decompression_cmd_list[0]
-                                + " stderr: "
-                                + decompression_stderr
+                        if len(upstream_failures) > 0:
+                            extra_info += "\n\n" + pipeline_stages.describe_failures(
+                                upstream_failures
                             )
                         self.ui_manager.display_error_message(
                             summary_message=partition_summary + extra_info

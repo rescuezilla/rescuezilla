@@ -30,6 +30,7 @@ from logger import Logger
 from parser.partclone import Partclone
 from parser.fsarchiver_image import FsArchiverImage
 from utility import Utility, _
+import pipeline_stages
 
 
 # Signals should automatically propagate to processes called with subprocess.run().
@@ -343,9 +344,11 @@ class VerifyManager:
                         [cat_cmd_list, decompression_cmd_list, verify_command_list],
                     )
                     verify_cat_proc_key = "cat_" + partition_key
+                    cat_stderr_file = pipeline_stages.new_stderr_file()
                     self.proc[verify_cat_proc_key] = subprocess.Popen(
                         cat_cmd_list,
                         stdout=subprocess.PIPE,
+                        stderr=cat_stderr_file,
                         env=env,
                         encoding="utf-8",
                         errors="replace",
@@ -353,10 +356,12 @@ class VerifyManager:
                     verify_decompression_proc_key = (
                         "decompression_" + image.absolute_path + "_" + partition_key
                     )
+                    decompression_stderr_file = pipeline_stages.new_stderr_file()
                     self.proc[verify_decompression_proc_key] = subprocess.Popen(
                         decompression_cmd_list,
                         stdin=self.proc[verify_cat_proc_key].stdout,
                         stdout=subprocess.PIPE,
+                        stderr=decompression_stderr_file,
                         env=env,
                         encoding="utf-8",
                         errors="replace",
@@ -451,7 +456,24 @@ class VerifyManager:
                         + "stderr "
                         + str(proc_stderr)
                     )
-                    if self.proc[verify_chkimg_proc_key].returncode != 0:
+                    # A verification is only meaningful if every stage read the whole image: a decompressor
+                    # failure (CRC error, truncated stream) means the image is damaged even if the checker exited 0.
+                    upstream_results = pipeline_stages.wait_for_stages(
+                        [
+                            ("cat", self.proc[verify_cat_proc_key], cat_stderr_file),
+                            (
+                                decompression_cmd_list[0],
+                                self.proc[verify_decompression_proc_key],
+                                decompression_stderr_file,
+                            ),
+                        ]
+                    )
+                    upstream_failures = pipeline_stages.failed_stages(
+                        upstream_results, final_stage_succeeded=rc == 0
+                    )
+                    for result in upstream_results:
+                        self.logger.write(result.describe() + "\n")
+                    if rc != 0 or len(upstream_failures) > 0:
                         partition_summary = (
                             _("❌")
                             + " "
@@ -471,18 +493,9 @@ class VerifyManager:
                             + "\n\n"
                             + str(proc_stderr)
                         )
-                        decompression_stderr = self.proc[
-                            verify_decompression_proc_key
-                        ].stderr
-                        if (
-                            decompression_stderr is not None
-                            and decompression_stderr != ""
-                        ):
-                            extra_info += (
-                                "\n\n"
-                                + decompression_cmd_list[0]
-                                + " stderr: "
-                                + decompression_stderr
+                        if len(upstream_failures) > 0:
+                            extra_info += "\n\n" + pipeline_stages.describe_failures(
+                                upstream_failures
                             )
                         self.ui_manager.display_error_message(
                             summary_message=partition_summary + extra_info

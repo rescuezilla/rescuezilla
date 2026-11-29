@@ -39,6 +39,7 @@ from parser.proc_mdstat import ProcMdstat
 from parser.sfdisk import Sfdisk
 from parser.swappt import Swappt
 from utility import Utility, _
+import pipeline_stages
 
 
 # Signals should automatically propagate to processes called with subprocess.run().
@@ -1471,19 +1472,23 @@ class BackupManager:
                 errors="replace",
             )
 
+            compression_stderr_file = pipeline_stages.new_stderr_file()
             self.proc["compression_" + partition_key] = subprocess.Popen(
                 compression_cmd_list,
                 stdin=self.proc["partclone_backup_" + partition_key].stdout,
                 stdout=subprocess.PIPE,
+                stderr=compression_stderr_file,
                 env=env,
                 encoding="utf-8",
                 errors="replace",
             )
 
+            split_stderr_file = pipeline_stages.new_stderr_file()
             self.proc["split_" + partition_key] = subprocess.Popen(
                 split_cmd_list,
                 stdin=self.proc["compression_" + partition_key].stdout,
                 stdout=subprocess.PIPE,
+                stderr=split_stderr_file,
                 env=env,
                 encoding="utf-8",
                 errors="replace",
@@ -1550,7 +1555,29 @@ class BackupManager:
                 # Workaround for Python3.7 process communicate() in while loop bug [1]
                 # [1] https://bugs.python.org/issue35182
                 self.logger.write("Exception during communicate:" + str(e))
-            if self.proc["partclone_backup_" + partition_key].returncode != 0:
+            # partclone has finished, so the compressor and split end once they have written everything. Their exit
+            # status matters: if either fails (eg, "No space left on device" while writing the final chunk), the image
+            # is truncated even though partclone succeeded.
+            downstream_results = pipeline_stages.wait_for_stages(
+                [
+                    (
+                        compression_cmd_list[0],
+                        self.proc["compression_" + partition_key],
+                        compression_stderr_file,
+                    ),
+                    ("split", self.proc["split_" + partition_key], split_stderr_file),
+                ]
+            )
+            downstream_failures = pipeline_stages.failed_stages(
+                downstream_results,
+                final_stage_succeeded=downstream_results[-1].returncode == 0,
+            )
+            for result in downstream_results:
+                self.logger.write(result.describe() + "\n")
+            if (
+                self.proc["partclone_backup_" + partition_key].returncode != 0
+                or len(downstream_failures) > 0
+            ):
                 partition_summary = (
                     _("<b>Failed to backup partition</b> {partition_name}").format(
                         partition_name=partition_key
@@ -1569,13 +1596,9 @@ class BackupManager:
                     + "The output of the command was: "
                     + partclone_stderr
                 )
-                compression_stderr = self.proc["compression_" + partition_key].stderr
-                if compression_stderr is not None and compression_stderr != "":
-                    extra_info += (
-                        "\n\n"
-                        + str(compression_cmd_list)
-                        + " stderr: "
-                        + compression_stderr
+                if len(downstream_failures) > 0:
+                    extra_info += "\n\n" + pipeline_stages.describe_failures(
+                        downstream_failures
                     )
 
                 # TODO: Try to backup again, but using partclone.dd
