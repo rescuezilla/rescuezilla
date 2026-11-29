@@ -1493,6 +1493,10 @@ class BackupManager:
                 encoding="utf-8",
                 errors="replace",
             )
+            # Close this process's copies of the pipe read ends now that the next stage has inherited them, so
+            # partclone and the compressor get SIGPIPE if a later stage exits, eg split when the destination is full.
+            self.proc["partclone_backup_" + partition_key].stdout.close()
+            self.proc["compression_" + partition_key].stdout.close()
 
             partclone_stderr = ""
             # Process partclone output. Partclone outputs an update every 3 seconds, so processing the data
@@ -1540,12 +1544,6 @@ class BackupManager:
                         )
             _rc = self.proc["partclone_backup_" + partition_key].poll()
 
-            self.proc[
-                "partclone_backup_" + partition_key
-            ].stdout.close()  # Allow p1 to receive a SIGPIPE if p2 exits.
-            self.proc[
-                "compression_" + partition_key
-            ].stdout.close()  # Allow p2 to receive a SIGPIPE if p3 exits.
             try:
                 output, err = self.proc[
                     "partclone_backup_" + partition_key

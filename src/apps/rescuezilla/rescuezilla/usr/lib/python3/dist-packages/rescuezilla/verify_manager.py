@@ -383,6 +383,10 @@ class VerifyManager:
                         encoding="utf-8",
                         errors="replace",
                     )
+                    # Close this process's copies of the pipe read ends now that the next stage has inherited them, so
+                    # earlier stages get SIGPIPE instead of blocking if a later stage exits early.
+                    self.proc[verify_cat_proc_key].stdout.close()
+                    self.proc[verify_decompression_proc_key].stdout.close()
 
                     # Process partclone output. Partclone outputs an update every 3 seconds, so processing the data
                     # on the current thread, for simplicity.

@@ -9,6 +9,7 @@
 * Changed the web browser from Firefox to Firefox ESR, for longer security support ([#692](https://github.com/rescuezilla/rescuezilla/pull/692))
 * Fixed restoring images from recent versions of Clonezilla, which no longer splits images by default: the partitions were skipped, but the restore was reported as successful ([#567](https://github.com/rescuezilla/rescuezilla/issues/567))
 * Tightened definition of success for backup, restore and verify to fix reporting success when the compression or writing the image files failed ([#253](https://github.com/rescuezilla/rescuezilla/issues/253), [#433](https://github.com/rescuezilla/rescuezilla/issues/433), [#442](https://github.com/rescuezilla/rescuezilla/issues/442), [#447](https://github.com/rescuezilla/rescuezilla/issues/447), [#451](https://github.com/rescuezilla/rescuezilla/issues/451))
+* Fixed backup hanging forever when the destination drive is full
 * Upgraded to latest partclone `0.3.55` (released November 2026) from partclone `0.3.47` (released May 2026)
 * Added fonts for the remaining missing writing systems, including Bengali and Hindi
 * Fixed Arabic, Hebrew, Persian and Telugu text being displayed as boxes by adding fonts
