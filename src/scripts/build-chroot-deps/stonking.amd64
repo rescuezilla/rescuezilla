@@ -1,0 +1,11 @@
+# AMD64-only packages for the Ubuntu 26.10 (Stonking) build chroot (in addition to src/scripts/build-chroot-deps/stonking)
+
+# Boot loader files copied into the ISO image (#59), by build.sh via BOOTLOADER_ROOT. grub-common provides
+# grub-mkimage (run within the build chroot) and unicode.pf2. memtest86+ is x86 only.
+grub-common
+grub-pc-bin
+grub-efi-amd64-bin
+grub-efi-amd64-signed
+grub-efi-ia32-bin
+shim-signed
+memtest86+

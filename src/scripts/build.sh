@@ -43,6 +43,28 @@ PKG_CACHE_DIRECTORY=${PKG_CACHE_DIRECTORY:-pkg.cache}
 # Use a recent version of debootstrap from git
 DEBOOTSTRAP_SCRIPT_DIRECTORY=${BASEDIR}/src/third-party/debootstrap
 DEBOOTSTRAP_CACHE_DIRECTORY=debootstrap.$CODENAME.$ARCH
+# Root filesystem that the boot loader files (GRUB, shim, memtest86+) come from (#59). By default it's the build host
+# (eg, the Docker container), but a build chroot of the ISO image's own release can be given instead (see
+# src/scripts/build-chroot.sh), so that the ISO image boots with its own release's GRUB and shim.
+BOOTLOADER_ROOT=${BOOTLOADER_ROOT:-}
+if [ -n "$BOOTLOADER_ROOT" ]; then
+    BOOTLOADER_ROOT=$( readlink -f "$BOOTLOADER_ROOT" )
+    if [ ! -d "$BOOTLOADER_ROOT/usr/lib/grub" ]; then
+        echo "Error: BOOTLOADER_ROOT=$BOOTLOADER_ROOT has no /usr/lib/grub folder."
+        exit 1
+    fi
+fi
+
+# Prints the path of the given boot loader file within BOOTLOADER_ROOT. Symlinks are resolved within BOOTLOADER_ROOT
+# itself: for example /usr/lib/shim/shimx64.efi.signed is an absolute symlink to /etc/alternatives/shimx64.efi.signed,
+# which 'cp' would otherwise resolve against the build host, silently copying the build host's shim.
+function bootloader_file() {
+    if [ -n "$BOOTLOADER_ROOT" ]; then
+        echo "$BOOTLOADER_ROOT$(chroot "$BOOTLOADER_ROOT" readlink --canonicalize-existing "$1")"
+    else
+        echo "$1"
+    fi
+}
 APT_PKG_CACHE_DIRECTORY=var.cache.apt.archives.$CODENAME.$ARCH
 APT_INDEX_CACHE_DIRECTORY=var.lib.apt.lists.$CODENAME.$ARCH
 
@@ -283,19 +305,19 @@ if [[ $? -ne 0 ]]; then
 fi
 
 mkdir -p image/memtest
-# The memtest binaries are copied in from the host system (ie, the Docker build container)
+# The memtest binaries are copied in from BOOTLOADER_ROOT (by default the build host, ie the Docker build container)
 # TODO(#540): Support 64-bit and EFI memtest packages
 if [ "$ARCH" == "amd64" ] || [ "$ARCH" == "i386" ]; then
     mkdir -p image/memtest
     # memtest86+ v8+ (eg, Ubuntu 26.10 Stonking) renamed /boot/memtest86+ia32.bin to /boot/mt86+ia32. Copy whichever
     # exists to the filename referenced by grub.cfg.
-    MEMTEST_BIN="/boot/memtest86+ia32.bin"
-    if [ ! -f "$MEMTEST_BIN" ] && [ -f "/boot/mt86+ia32" ]; then
-        MEMTEST_BIN="/boot/mt86+ia32"
+    MEMTEST_BIN="$(bootloader_file /boot/memtest86+ia32.bin)"
+    if [ ! -f "$MEMTEST_BIN" ]; then
+        MEMTEST_BIN="$(bootloader_file /boot/mt86+ia32)"
     fi
     cp "$MEMTEST_BIN" image/memtest/memtest86+ia32.bin
     if [[ $? -ne 0 ]]; then
-        echo "Error: Failed to copy memtest86+ binary from host system."
+        echo "Error: Failed to copy memtest86+ binary from $MEMTEST_BIN."
         exit 1
     fi
 fi
@@ -362,20 +384,20 @@ mkdir --parents "$BUILD_DIRECTORY/image/EFI/BOOT/"
 # so is automatically launched when the UEFI firmware launches this device. Given the target Linux kernel is Canonical-signed, for Secure Boot
 # to work the shim needs to be from Ubuntu's `shim-signed` package (which trusts Canonical keys), see below.
 if [ "$ARCH" == "amd64" ] || [ "$ARCH" == "i386" ]; then
-    cp /usr/lib/shim/shimx64.efi.signed "$BUILD_DIRECTORY/image/EFI/BOOT/BOOTx64.EFI"
+    cp "$(bootloader_file /usr/lib/shim/shimx64.efi.signed)" "$BUILD_DIRECTORY/image/EFI/BOOT/BOOTx64.EFI"
     # Add the Canonical-signed GRUB EFI loader executable for AMD64 to the ESP. This is a small EFI executable which is launched by the shim. It reads
     # the nearby grub.cfg and uses it to access the squashfs-compressed filesystem to read another grub.cfg access other GRUB modules etc.
     #
     # Given the target Linux kernel is Canonical-signed, for Secure Boot to work the shim needs to be from Ubuntu's `grub-efi-amd64-signed package`
     # (which trusts Canonical keys), it will not verify with Debian's `grub-efi-amd64-signed` package (as it trusts Debian's keys, so cannot verify
     # a Canonical-signed kernel)
-    cp /usr/lib/grub/x86_64-efi-signed/grubx64.efi.signed "$BUILD_DIRECTORY/image/EFI/BOOT/grubx64.efi"
+    cp "$(bootloader_file /usr/lib/grub/x86_64-efi-signed/grubx64.efi.signed)" "$BUILD_DIRECTORY/image/EFI/BOOT/grubx64.efi"
     # Deploy the GRUB AMD64 support files, including loadable modules
-    cp -r /usr/lib/grub/x86_64-efi "$BUILD_DIRECTORY/image/boot/grub/"
+    cp -r "$BOOTLOADER_ROOT"/usr/lib/grub/x86_64-efi "$BUILD_DIRECTORY/image/boot/grub/"
 elif [[ "$ARCH" == "arm64" ]]; then
-    cp /usr/lib/shim/shimaa64.efi.signed "$BUILD_DIRECTORY/image/EFI/BOOT/BOOTAA64.EFI"
-    cp /usr/lib/grub/arm64-efi-signed/grubaa64.efi.signed "$BUILD_DIRECTORY/image/EFI/BOOT/grubaa64.efi"
-    cp -r /usr/lib/grub/arm64-efi "$BUILD_DIRECTORY/image/boot/grub/"
+    cp "$(bootloader_file /usr/lib/shim/shimaa64.efi.signed)" "$BUILD_DIRECTORY/image/EFI/BOOT/BOOTAA64.EFI"
+    cp "$(bootloader_file /usr/lib/grub/arm64-efi-signed/grubaa64.efi.signed)" "$BUILD_DIRECTORY/image/EFI/BOOT/grubaa64.efi"
+    cp -r "$BOOTLOADER_ROOT"/usr/lib/grub/arm64-efi "$BUILD_DIRECTORY/image/boot/grub/"
 else
     echo "Unsupported ARCH for EFI bootloader packaging: $ARCH"
     exit 1
@@ -383,17 +405,17 @@ fi
 
 mkdir "$BUILD_DIRECTORY/image/boot/grub/fonts"
 # Deploy unicode font
-cp /usr/share/grub/unicode.pf2 "$BUILD_DIRECTORY/image/boot/grub/fonts"
+cp "$(bootloader_file /usr/share/grub/unicode.pf2)" "$BUILD_DIRECTORY/image/boot/grub/fonts"
 
 # Copy the GRUB EFI loader executable for i386 (there is no signed GRUB EFI versions available for i386). Multiple EFI bootloaders for different
 # CPU architectures can safely co-exist (given the different filenames), with the EFI firmware launching the correctly named executable.
 # Also, Bay Trail Intel Atom CPUs apparently have 64-bit CPUs with 32-bit UEFI, so having both i386 and amd64 executable on an amd64 ISO seems good.
 if [[ "$ARCH" == "amd64" ]]; then
-    cp /usr/lib/grub/i386-efi/monolithic/grubia32.efi "$BUILD_DIRECTORY/image/EFI/BOOT/BOOTIA32.EFI"
+    cp "$(bootloader_file /usr/lib/grub/i386-efi/monolithic/grubia32.efi)" "$BUILD_DIRECTORY/image/EFI/BOOT/BOOTIA32.EFI"
     # Deploy i386 GRUB EFI support files, including loadable modules
-    cp -r /usr/lib/grub/i386-efi "$BUILD_DIRECTORY/image/boot/grub/"
+    cp -r "$BOOTLOADER_ROOT"/usr/lib/grub/i386-efi "$BUILD_DIRECTORY/image/boot/grub/"
     # Deploy i386 GRUB non-EFI support files to support El Torito optical disk boot on both i386 and amd64 systems using either ISO architecture variant
-    cp -r /usr/lib/grub/i386-pc "$BUILD_DIRECTORY/image/boot/grub/"
+    cp -r "$BOOTLOADER_ROOT"/usr/lib/grub/i386-pc "$BUILD_DIRECTORY/image/boot/grub/"
 fi
 
 # Create an EFI System Partition (ESP), by first creating a small blank file then formatting a file as a FAT16 filesystem.
@@ -438,8 +460,21 @@ fi
 # Generate the i386 CD-ROM/USB drive El Torito boot image (used for both AMD64/i386 CD-ROM boot) and save it in the ISO image filesystem
 # TODO: Reduce number of GRUB modules to the absolute bare minimum.
 if [ "$ARCH" == "amd64" ] || [ "$ARCH" == "i386" ]; then
-    grub-mkimage --format i386-pc-eltorito --output "$BUILD_DIRECTORY/image/boot/grub/grub.eltorito.bootstrap.img" --compression auto --prefix /boot/grub boot linux search normal configfile part_gpt fat iso9660 biosdisk test keystatus gfxmenu regexp probe efiemu all_video gfxterm font echo read ls cat png jpeg halt reboot part_msdos biosdisk
-    if [[ $? -ne 0 ]]; then
+    # Run within BOOTLOADER_ROOT (when given), so the grub-mkimage tool is the same GRUB version as the modules it reads
+    if [ -n "$BOOTLOADER_ROOT" ]; then
+        GRUB_MKIMAGE=(chroot "$BOOTLOADER_ROOT" grub-mkimage)
+        ELTORITO_IMG_OUTPUT="/tmp/grub.eltorito.bootstrap.img"
+    else
+        GRUB_MKIMAGE=(grub-mkimage)
+        ELTORITO_IMG_OUTPUT="$BUILD_DIRECTORY/image/boot/grub/grub.eltorito.bootstrap.img"
+    fi
+    "${GRUB_MKIMAGE[@]}" --format i386-pc-eltorito --output "$ELTORITO_IMG_OUTPUT" --compression auto --prefix /boot/grub boot linux search normal configfile part_gpt fat iso9660 biosdisk test keystatus gfxmenu regexp probe efiemu all_video gfxterm font echo read ls cat png jpeg halt reboot part_msdos biosdisk
+    RET=$?
+    if [[ $RET -eq 0 ]] && [ -n "$BOOTLOADER_ROOT" ]; then
+        mv "$BOOTLOADER_ROOT$ELTORITO_IMG_OUTPUT" "$BUILD_DIRECTORY/image/boot/grub/grub.eltorito.bootstrap.img"
+        RET=$?
+    fi
+    if [[ $RET -ne 0 ]]; then
         echo "Error: Failed to create the GRUB bootstrap image required for El Torito CD-ROM boot."
         exit 1
     fi
@@ -491,7 +526,7 @@ if [ "$ARCH" == "amd64" ] || [ "$ARCH" == "i386" ]; then
     xorrisofs_args+=(
                      # Installs GRUB2 into the Master Boot Record (MBR) present within the ISO9660 "System Area", in order to support for disk boot
                      # via legacy BIOS (eg, bootable USB sticks), while maintaining CD-ROM boot
-                     --grub2-mbr /usr/lib/grub/i386-pc/boot_hybrid.img
+                     --grub2-mbr "$(bootloader_file /usr/lib/grub/i386-pc/boot_hybrid.img)"
                      # Specifies a boot image (using path relative to the ISO filesystem root) in the current entry of the El Torito catalog, and mark it
                      # as bootable on legacy BIOS. This executable is 32-bit, but can load 64-bit systems.
                      -eltorito-boot boot/grub/grub.eltorito.bootstrap.img

@@ -6,8 +6,9 @@
 # image provides (task #150). For example, binaries compiled within an Ubuntu 24.04 (Noble) container link against
 # libntfs-3g.so.89, which Ubuntu 26.10 (Stonking) doesn't provide (it has libntfs-3g.so.90).
 #
-# The build chroot is created once (debootstrap plus the packages listed in src/scripts/build-chroot-deps/$CODENAME)
-# and reused by later builds, until the build directory is deleted (eg, 'make clean-build-dir').
+# The build chroot is created once (debootstrap plus the packages listed in src/scripts/build-chroot-deps/$CODENAME,
+# and in src/scripts/build-chroot-deps/$CODENAME.$ARCH if it exists) and reused by later builds, until the build
+# directory is deleted (eg, 'make clean-build-dir').
 #
 # Usage (as root, normally via the Makefile): CODENAME=stonking ARCH=amd64 build-chroot.sh <make target>...
 #
@@ -28,6 +29,8 @@ BUILD_CHROOT_DIRECTORY="$BASE_BUILD_DIRECTORY/$CODENAME.$ARCH.build-chroot"
 BUILD_CHROOT="$BUILD_CHROOT_DIRECTORY/chroot"
 ISO_CHROOT="$BASE_BUILD_DIRECTORY/$CODENAME.$ARCH/chroot"
 DEPS_FILE="$BASEDIR/src/scripts/build-chroot-deps/$CODENAME"
+# Optional CPU architecture specific packages (eg, boot loader packages)
+ARCH_DEPS_FILE="$BASEDIR/src/scripts/build-chroot-deps/$CODENAME.$ARCH"
 # Folder within the build chroot the sources are copied into
 CHROOT_SRC_DIR="/rescuezilla"
 
@@ -48,6 +51,14 @@ if [ ! -f "$DEPS_FILE" ]; then
    echo "Missing build chroot package list: $DEPS_FILE"
    exit 1
 fi
+
+# The full package list: the release's packages, plus the architecture-specific ones if any
+function list_packages() {
+    cat "$DEPS_FILE"
+    if [ -f "$ARCH_DEPS_FILE" ]; then
+        cat "$ARCH_DEPS_FILE"
+    fi
+}
 
 source "$BASEDIR/src/scripts/lib.sh"
 identify_sources_url_old_release_or_port
@@ -93,17 +104,17 @@ fi
 
 # Install the build chroot's packages, again whenever the package list has changed since they were last installed
 INSTALLED_DEPS_FILE="$BUILD_CHROOT_DIRECTORY/installed-packages"
-if ! cmp --silent "$DEPS_FILE" "$INSTALLED_DEPS_FILE"; then
+if ! list_packages | cmp --silent - "$INSTALLED_DEPS_FILE"; then
     cp /etc/resolv.conf "$BUILD_CHROOT/etc/resolv.conf"
     mount_build_chroot
-    PACKAGES=$(grep -v -E '^\s*(#|$)' "$DEPS_FILE" | tr '\n' ' ')
+    PACKAGES=$(list_packages | grep -v -E '^\s*(#|$)' | tr '\n' ' ')
     chroot "$BUILD_CHROOT" /bin/bash -c "apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install --yes --no-install-recommends $PACKAGES"
     if [[ $? -ne 0 ]]; then
         echo "Error: Failed to install the build chroot's packages."
         exit 1
     fi
     unmount_build_chroot
-    cp "$DEPS_FILE" "$INSTALLED_DEPS_FILE"
+    list_packages > "$INSTALLED_DEPS_FILE"
 fi
 
 # Copy (rather than bind-mount) the sources into the build chroot, so that deleting the build directory can never

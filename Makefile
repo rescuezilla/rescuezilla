@@ -83,8 +83,9 @@ stonking: CODENAME=stonking
 export ARCH CODENAME
 # Compiles sfdisk, partclone and partclone-nbd within a build chroot of Ubuntu 26.10 (Stonking) itself rather than the
 # Docker container, so they link against Stonking's shared libraries (#150). See src/scripts/build-chroot.sh.
+# Also copies the boot loader files (GRUB, shim, memtest86+) from that build chroot rather than the Docker container (#59)
 stonking: deb build-chroot-compile $(buildscripts)
-	BASE_BUILD_DIRECTORY=$(BASE_BUILD_DIRECTORY) /usr/bin/time ./src/scripts/build.sh
+	BASE_BUILD_DIRECTORY=$(BASE_BUILD_DIRECTORY) BOOTLOADER_ROOT=$(abspath $(BASE_BUILD_DIRECTORY))/$(CODENAME).$(ARCH).build-chroot/chroot /usr/bin/time ./src/scripts/build.sh
 
 # Runs the third-party compile targets within a build chroot of the ISO image's Ubuntu release and CPU architecture
 # (CODENAME and ARCH are set by the ISO image's target, eg 'stonking')
