@@ -1,4 +1,4 @@
-.PHONY: all embed-version deb install
+.PHONY: all embed-version deb install check-translations
 # Makefile to create deb packages for Rescuezilla app suite.
 #
 # From another Makefile, set the below variables then include this file and call a target.
@@ -32,13 +32,21 @@ PACKING_DIR=$(abspath $(DEB_BUILD_DIR)/$(APP_NAME)-$(LAST_TAGGED_VERSION))
 all:	embed-version deb
 
 # To avoid polluting the source tree with modifications, first copy to a working directory
-copy: clean
+copy: clean check-translations
 	mkdir --parents $(WORKING_DIR) || true
 	cp --archive ./debian ./$(APP_NAME) $(WORKING_DIR)/
 	# Copy this Makefile into the working directory
 	cp --archive ../common.app.mk $(WORKING_DIR)/$(APP_NAME)/Makefile
 	# Include the AI-drafted translations
 	../../scripts/manage-translations/include-ai-translations.sh "$(WORKING_DIR)/$(APP_NAME)"
+
+# Fail the build on a translation that would crash str.format() at runtime, eg a renamed {placeholder}.
+check-translations:
+	if command -v python3 >/dev/null; then \
+	  python3 ../../scripts/manage-translations/check-placeholders.py $$(find ./$(APP_NAME) -name '*.po'); \
+	else \
+	  echo "Warning: python3 not found, skipping translation placeholder check"; \
+	fi
 
 embed-version: copy
 	# Substitute version into file
