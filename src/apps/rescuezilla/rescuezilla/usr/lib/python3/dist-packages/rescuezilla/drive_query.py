@@ -28,6 +28,7 @@ from typing import Optional, Callable
 from image_explorer_manager import ImageExplorerManager
 from parser.blkid import Blkid
 from parser.combined_drive_state import CombinedDriveState
+from parser.lsblk import Lsblk
 from parser.os_prober import OsProber
 from parser.parted import Parted
 from parser.sfdisk import Sfdisk
@@ -55,6 +56,8 @@ class DriveQuery:
         self.win = self.builder.get_object("main_window")
         self._is_displaying_advanced_information_lock = threading.Lock()
         self._is_displaying_advanced_information = False
+        # Drives and partitions holding the running Rescuezilla boot medium, hidden unless "show hidden devices" is on.
+        self.live_boot_medium_nodes = set()
 
     def cancel_query(self):
         with self.requested_stop_lock:
@@ -116,6 +119,8 @@ class DriveQuery:
                             or "nbd" in drive_key
                             # 0-byte drives, eg empty card-reader slots. Still shown with "show hidden".
                             or drive.get("capacity") == 0
+                            # The Rescuezilla USB stick or Ventoy drive itself.
+                            or drive_key in self.live_boot_medium_nodes
                         ):
                             # Hiding LVMs, loop devices, empty drives etc from initial drive selection list. This
                             # should greatly reduce the risk a user accidentally picks a logical volume (of their
@@ -213,6 +218,8 @@ class DriveQuery:
                                 or self.drive_state[drive_key][
                                     "has_raid_member_filesystem"
                                 ]
+                                # The boot medium's ISO9660 partition (or /dev/mapper/ventoy) at /cdrom.
+                                or partition_key in self.live_boot_medium_nodes
                             ):
                                 # Don't display certain non-block device if user has chosen to hide them.
                                 # TODO: Evaluate other partition types to be hidden.
@@ -264,6 +271,7 @@ class DriveQuery:
             )
             drive_query = DriveQueryInternal(ui_manager=ui_manager)
             self.drive_state = drive_query._do_drive_query()
+            self.live_boot_medium_nodes = drive_query.live_boot_medium_nodes
             GLib.idle_add(self.populate_drive_selection_table)
         except Exception:
             tb = traceback.format_exc()
@@ -328,6 +336,7 @@ class CliDriveQuery(GtkDriveQuery):
 class DriveQueryInternal:
     def __init__(self, ui_manager: GtkDriveQuery):
         self.ui_manager = ui_manager
+        self.live_boot_medium_nodes = set()
 
     def _do_drive_query(self):
         drive_query_start_time = datetime.now()
@@ -406,6 +415,8 @@ class DriveQueryInternal:
             "lsblk", lsblk_cmd_list, use_c_locale=True
         )
         lsblk_json_dict = json.loads(process.stdout)
+        self.live_boot_medium_nodes = Lsblk.find_live_boot_medium_nodes(lsblk_json_dict)
+        print("Live boot medium nodes: " + str(self.live_boot_medium_nodes))
 
         if self.ui_manager.is_stop_requested():
             self.ui_manager.error_message_handler(

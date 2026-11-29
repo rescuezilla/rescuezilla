@@ -20,7 +20,37 @@ import json
 import math
 
 
+# Where the live boot medium is mounted: casper (/cdrom), live-boot (/run/live/medium, older /lib/live/mount/medium),
+# and ISO loopback via GRUB or Ventoy (/isodevice).
+LIVE_BOOT_MEDIUM_MOUNTPOINTS = frozenset(
+    ["/cdrom", "/run/live/medium", "/lib/live/mount/medium", "/isodevice"]
+)
+
+
 class Lsblk:
+    @staticmethod
+    def find_live_boot_medium_nodes(lsblk_json_dict):
+        """Return the device names (drives and partitions) that are, or contain, the mounted live boot medium.
+
+        A node is included when it or any lsblk descendant is mounted at a live-medium path. So for a Ventoy stick
+        (/dev/mapper/ventoy on /dev/sdb1 mounted at /cdrom), /dev/sdb, /dev/sdb1 and /dev/mapper/ventoy are all
+        returned.
+        """
+        found = set()
+
+        def visit(device):
+            is_medium = device.get("mountpoint") in LIVE_BOOT_MEDIUM_MOUNTPOINTS
+            for child in device.get("children", []) or []:
+                if visit(child):
+                    is_medium = True
+            if is_medium:
+                found.add(device["name"])
+            return is_medium
+
+        for block_device in lsblk_json_dict.get("blockdevices", []):
+            visit(block_device)
+        return found
+
     @staticmethod
     def parse_lsblk_json_output(lsblk_json_output):
         unnested_lsblk_dict = collections.OrderedDict([])

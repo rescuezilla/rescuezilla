@@ -289,3 +289,66 @@ sr0   sr0    764.4M rom  iso9660     /cdrom     VBOX_CD-ROM"""
         )
 
         self.assertDictEqual(expected_lsblk_dict, lsblk_dict)
+
+
+class LiveBootMediumTest(unittest.TestCase):
+    def test_ventoy_and_plain_usb(self):
+        # Trimmed `lsblk -o KNAME,NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT,MODEL,SERIAL --paths --bytes --json` shapes.
+        lsblk = {
+            "blockdevices": [
+                {
+                    "name": "/dev/sda",
+                    "type": "disk",
+                    "mountpoint": None,
+                    "children": [
+                        {"name": "/dev/sda1", "type": "part", "mountpoint": None},
+                    ],
+                },
+                # Ventoy: the ISO is mapped by device-mapper on top of the exFAT partition.
+                {
+                    "name": "/dev/sdb",
+                    "type": "disk",
+                    "mountpoint": None,
+                    "children": [
+                        {
+                            "name": "/dev/sdb1",
+                            "type": "part",
+                            "mountpoint": None,
+                            "children": [
+                                {
+                                    "name": "/dev/mapper/ventoy",
+                                    "type": "dm",
+                                    "mountpoint": "/cdrom",
+                                },
+                            ],
+                        },
+                        {"name": "/dev/sdb2", "type": "part", "mountpoint": None},
+                    ],
+                },
+                # dd'd Rescuezilla ISO on USB (isohybrid), booted with live-boot.
+                {
+                    "name": "/dev/sdc",
+                    "type": "disk",
+                    "mountpoint": None,
+                    "children": [
+                        {
+                            "name": "/dev/sdc1",
+                            "type": "part",
+                            "mountpoint": "/run/live/medium",
+                        },
+                        {"name": "/dev/sdc2", "type": "part", "mountpoint": None},
+                    ],
+                },
+                {"name": "/dev/loop0", "type": "loop", "mountpoint": "/rofs"},
+            ]
+        }
+        self.assertEqual(
+            Lsblk.find_live_boot_medium_nodes(lsblk),
+            {"/dev/sdb", "/dev/sdb1", "/dev/mapper/ventoy", "/dev/sdc", "/dev/sdc1"},
+        )
+
+    def test_toram_nothing_mounted(self):
+        lsblk = {
+            "blockdevices": [{"name": "/dev/sda", "type": "disk", "mountpoint": None}]
+        }
+        self.assertEqual(Lsblk.find_live_boot_medium_nodes(lsblk), set())
