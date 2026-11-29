@@ -1839,6 +1839,9 @@ class BackupManager:
             self.logger.close()
 
         if not self.is_cloning:
+            # Flush the image and the log to the destination before the lazy umount, without relying on the sync in
+            # umount_warn_on_busy().
+            Utility.run("Sync drives", ["sync"], use_c_locale=False)
             is_unmounted, umount_message = Utility.umount_warn_on_busy(
                 "/mnt/backup", is_lazy_umount=True
             )
