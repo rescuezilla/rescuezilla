@@ -455,8 +455,11 @@ class ImageFolderQuery:
                     subdir_list = []
                     try:
                         subdir_list = os.listdir(abs_base_scan_path)
+                    except PermissionError:
+                        # Folders such as lost+found, "System Volume Information" or a NAS recycle bin
+                        # are often unreadable and never hold images. Log it, but don't show a popup.
+                        print("Skipping unreadable folder " + abs_base_scan_path)
                     except Exception:
-                        # Typically Permission denied error
                         exception_tracebacks[abs_base_scan_path] = (
                             traceback.format_exc()
                         )
