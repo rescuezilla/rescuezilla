@@ -1158,7 +1158,20 @@ class BackupManager:
                                 logger=self.logger,
                             )
                         )
-                        if vgcfgbackup_process.returncode != 0:
+                        is_vg_config_empty = vgcfgbackup_process.returncode == 0 and (
+                            not os.path.isfile(lvm_vgname_filepath)
+                            or os.path.getsize(lvm_vgname_filepath) == 0
+                        )
+                        if is_vg_config_empty:
+                            # vgcfgbackup has been seen to exit 0 yet leave an empty file (eg, a file lock issue on
+                            # network destinations). Without the VG config the LVM layout can't be re-created, so
+                            # the backup would look successful but be unrestorable (SF support/ea4cdec5b9).
+                            failed_message = (
+                                "vgcfgbackup reported success but wrote no LVM volume group configuration to "
+                                + lvm_vgname_filepath
+                                + ". The backup cannot be restored without it."
+                            )
+                        if vgcfgbackup_process.returncode != 0 or is_vg_config_empty:
                             with self.summary_message_lock:
                                 self.summary_message += failed_message
                             self.ui_manager.completed_operation(
