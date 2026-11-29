@@ -356,7 +356,7 @@
                                           <object class="GtkButton" id="welcome_button_backup">
                                             <property name="label" translatable="yes">Backup</property>
                                             <property name="visible">True</property>
-                                            <property name="can-focus">False</property>
+                                            <property name="can-focus">True</property>
                                             <property name="focus-on-click">False</property>
                                             <property name="receives-default">False</property>
                                             <property name="image">backup_mode_button</property>
@@ -373,7 +373,7 @@
                                           <object class="GtkButton" id="welcome_button_restore">
                                             <property name="label" translatable="yes">Restore</property>
                                             <property name="visible">True</property>
-                                            <property name="can-focus">False</property>
+                                            <property name="can-focus">True</property>
                                             <property name="focus-on-click">False</property>
                                             <property name="receives-default">False</property>
                                             <property name="image">restore_mode_button</property>
@@ -438,7 +438,7 @@
                                             <property name="label" translatable="yes">Image Explorer
       (beta)</property>
                                             <property name="visible">True</property>
-                                            <property name="can-focus">False</property>
+                                            <property name="can-focus">True</property>
                                             <property name="focus-on-click">False</property>
                                             <property name="receives-default">False</property>
                                             <property name="image">image_explorer_mode_button</property>
