@@ -574,6 +574,25 @@ class ClonezillaImage:
         return glob_list
 
     @staticmethod
+    def _get_unsplit_image(dir, prefix):
+        """Returns ("partclone"|"dd"|"ntfsclone", absolute_path) for an image saved without splitting, else None."""
+        partclone_regex = re.compile(
+            r"^" + re.escape(prefix) + r"[.][a-zA-Z0-9+]+-ptcl-img[.][a-zA-Z0-9]+$"
+        )
+        for path in sorted(
+            glob.glob(
+                os.path.join(glob.escape(dir), glob.escape(prefix) + ".*-ptcl-img.*")
+            )
+        ):
+            if partclone_regex.match(os.path.basename(path)) and os.path.isfile(path):
+                return "partclone", path
+        for kind, suffix in [("dd", ".dd-img"), ("ntfsclone", ".ntfs-img")]:
+            path = os.path.join(dir, prefix + suffix)
+            if os.path.isfile(path):
+                return kind, path
+        return None
+
+    @staticmethod
     def scan_backup_image(dir, prefix, is_needs_decryption):
         image_format_dict = {}
         dd_image_abs_path_glob_list = ClonezillaImage._get_glob_list_of_split_images(
@@ -600,6 +619,25 @@ class ClonezillaImage:
             os.path.join(dir, "swappt-" + prefix + ".info")
         )
 
+        # Images saved without splitting (Clonezilla's "-i 0", VOL_LIMIT_DEFAULT="0" in current Clonezilla releases)
+        # have no ".aa" suffix, eg "sda1.ext4-ptcl-img.gz" or "sda1.dd-img". They were not matched by the globs above,
+        # so the partition was reported "missing" and silently skipped during restore. Clonezilla's own restore
+        # accepts both forms (ocs-functions: "New format with image not split").
+        if (
+            len(dd_image_abs_path_glob_list) == 0
+            and len(ntfsclone_image_abs_path_glob_list) == 0
+            and len(partclone_image_abs_path_glob_list) == 0
+        ):
+            unsplit = ClonezillaImage._get_unsplit_image(dir, prefix)
+            if unsplit is not None:
+                kind, path = unsplit
+                if kind == "dd":
+                    dd_image_abs_path_glob_list = [path]
+                elif kind == "ntfsclone":
+                    ntfsclone_image_abs_path_glob_list = [path]
+                else:
+                    partclone_image_abs_path_glob_list = [path]
+
         if len(dd_image_abs_path_glob_list) > 0:
             image_format_dict = {
                 "type": "dd",
@@ -625,9 +663,11 @@ class ClonezillaImage:
             m = utility.REMatcher(
                 os.path.basename(partclone_image_abs_path_glob_list[0])
             )
-            # sdf1.btrfs-ptcl-img.gz.aa
+            # sdf1.btrfs-ptcl-img.gz.aa (split) or sdf1.btrfs-ptcl-img.gz (not split)
             if m.match(
-                r"" + prefix + "[.]([a-zA-Z0-9+]+)-ptcl-img[.][a-zA-Z0-9]+[.]aa"
+                r""
+                + re.escape(prefix)
+                + "[.]([a-zA-Z0-9+]+)-ptcl-img[.][a-zA-Z0-9]+([.]aa|$)"
             ):
                 # Clonezilla's image has to be detected. The filename only contains the compression for partclone images, but not
                 # for the other formats.
