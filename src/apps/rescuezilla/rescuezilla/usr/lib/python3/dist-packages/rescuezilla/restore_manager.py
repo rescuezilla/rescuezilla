@@ -1166,6 +1166,15 @@ class RestoreManager:
                                 + self.image.image_format_dict_dict[image_key]["uuid"]
                             )
                         swap_cmd_list.append(dest_part["dest_key"])
+                        # The destination may be an active swap device (swapoff --all only runs once at boot), and
+                        # then mkswap fails with "is mounted". Deactivate it first; a non-zero exit
+                        # just means it wasn't active.
+                        Utility.run(
+                            "Deactivate swap on destination (if active)",
+                            ["swapoff", dest_part["dest_key"]],
+                            use_c_locale=True,
+                            logger=self.logger,
+                        )
                         # Restore swap. Clonezilla reads from sfdisk for MBR and from parted for GPT.
                         process, flat_command_string, failed_message = Utility.run(
                             "Recreate swap partition",
