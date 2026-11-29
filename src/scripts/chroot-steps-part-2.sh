@@ -100,6 +100,13 @@ apt-get clean
 # [1] https://github.com/rescuezilla/rescuezilla/issues/107
 rm /etc/systemd/system/systemd-timesyncd.service
 ln -s /dev/null /etc/systemd/system/systemd-timesyncd.service
+# Ubuntu 25.10+ (questing, resolute, stonking) ships chrony instead, and its default config has "rtcsync", which makes
+# the kernel write the system time (UTC) to the hardware clock every 11 minutes. On a PC whose RTC holds local time
+# (Windows' default) the Windows clock is then hours off after using Rescuezilla.
+# Without rtcsync chrony still keeps the system time correct but never touches the hardware clock.
+if [ -f /etc/chrony/chrony.conf ]; then
+  sed --in-place 's/^rtcsync/# Disabled by Rescuezilla: rtcsync/' /etc/chrony/chrony.conf
+fi
 
 # Replace host system's resolv.conf with Google DNS
 cat << EOF > /etc/resolv.conf
