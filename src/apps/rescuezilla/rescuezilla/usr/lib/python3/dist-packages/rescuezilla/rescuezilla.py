@@ -254,7 +254,8 @@ def launch_gui(human_readable_version: str):
     process, flat_command_string, fail_description = Utility.run(
         "Querying for NBD module", ["lsmod"], use_c_locale=True
     )
-    if "nbd" not in process.stdout:
+    # /sys/module/nbd exists whether nbd is a loaded module or built into the kernel (lsmod lists only modules)
+    if "nbd" not in process.stdout and not os.path.isdir("/sys/module/nbd"):
         GLib.idle_add(
             ErrorMessageModalPopup.display_nonfatal_warning_message,
             builder,
