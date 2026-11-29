@@ -44,5 +44,20 @@ class SshCommandTest(unittest.TestCase):
         self.assertIn("port 2222", out.stdout)
 
 
+class SmbServerNormalizeTest(unittest.TestCase):
+    def test_forms_users_paste(self):
+        for given, expected in [
+            ("//nas/share", "//nas/share"),
+            ("smb://nas/share", "//nas/share"),
+            ("SMB://nas/share/", "//nas/share"),
+            ("\\\\nas\\share\\sub", "//nas/share/sub"),
+            ("nas/share", "//nas/share"),
+            (" smb://192.168.1.5/backup ", "//192.168.1.5/backup"),
+        ]:
+            self.assertEqual(
+                expected, MountNetworkPath.normalize_smb_server(given), given
+            )
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -30,6 +30,21 @@ from gi.repository import GLib  # noqa: E402
 
 class MountNetworkPath:
     @staticmethod
+    def normalize_smb_server(server):
+        """Convert "smb://host/share", "\\\\host\\share" or "host/share" into the "//host/share" form mount.cifs
+        expects. Previously these were passed to mount.cifs unchanged and the mount failed."""
+        s = server.strip()
+        if s.lower().startswith("smb://"):
+            s = s[len("smb://") :]
+        elif s.lower().startswith("cifs://"):
+            s = s[len("cifs://") :]
+        s = s.replace("\\", "/")
+        s = s.lstrip("/")
+        if s == "":
+            return server
+        return "//" + s.rstrip("/")
+
+    @staticmethod
     def build_ssh_command(ssh_port, ssh_idfile):
         """The ssh command given to sshfs's ssh_command option.
 
@@ -129,6 +144,10 @@ class MountNetworkPath:
                 GLib.idle_add(self.callback, False, _("Operation cancelled by user."))
                 return
 
+            # Accept the forms users copy from file managers and Windows.
+            settings["server"] = MountNetworkPath.normalize_smb_server(
+                settings["server"]
+            )
             smb_arguments = ""
             credentials_string = ""
 
