@@ -270,12 +270,29 @@ class VerifyManager:
                 if "type" in image.image_format_dict_dict[partition_key].keys():
                     image_type = image.image_format_dict_dict[partition_key]["type"]
                     if image_type == "swap":
-                        self.summary_message += (
-                            _("⚠")
-                            + " "
-                            + partition_key
-                            + ": verifying swap partition images not yet supported.\n"
+                        # A swap partition isn't imaged: only its UUID and label are saved, and restore recreates
+                        # it with mkswap. Check that record instead of warning.
+                        swap_uuid = image.image_format_dict_dict[partition_key].get(
+                            "uuid", ""
                         )
+                        if swap_uuid != "":
+                            self.summary_message += (
+                                _("✔")
+                                + " "
+                                + _(
+                                    "{partition}: swap partition (no data to verify, UUID {uuid} is recorded)"
+                                ).format(partition=partition_key, uuid=swap_uuid)
+                                + "\n"
+                            )
+                        else:
+                            self.summary_message += (
+                                _("⚠")
+                                + " "
+                                + _(
+                                    "{partition}: swap partition info has no UUID. Restore will create a new swap partition with a new UUID."
+                                ).format(partition=partition_key)
+                                + "\n"
+                            )
                         cumulative_bytes += partition_estimated_size_bytes
                         continue
                     if image_type == "missing":
@@ -289,11 +306,16 @@ class VerifyManager:
                         or image.image_format_dict_dict[partition_key]["binary"]
                         == "partclone.dd"
                     ):
+                        # Raw copies are made for partitions without a supported filesystem: BitLocker or other
+                        # encrypted partitions, the Microsoft Reserved partition, unknown filesystems. They have no
+                        # filesystem structure to check, which is expected and not a fault.
                         self.summary_message += (
-                            _("⚠")
+                            "ℹ"
                             + " "
-                            + partition_key
-                            + ": verifying raw dd images not yet supported.\n"
+                            + _(
+                                "{partition}: raw copy (no filesystem to check, eg encrypted or Microsoft Reserved partition). Not verified."
+                            ).format(partition=partition_key)
+                            + "\n"
                         )
                         cumulative_bytes += partition_estimated_size_bytes
                         continue
