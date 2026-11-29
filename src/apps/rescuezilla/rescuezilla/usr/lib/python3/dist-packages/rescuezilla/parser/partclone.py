@@ -44,10 +44,12 @@ class Partclone:
             return temp_dict
         # Processing: Elapsed: 00:01:38, Remaining: 00:00:28, Completed:  77.58%,   2.57MB/min,
         elif m.match(
-            r"\s*Elapsed:\s*([0-9]*:[0-9]*:[0-9]*),\s*Remaining:\s*([0-9]*:[0-9]*:[0-9]*),\s*Completed:\s*([0-9]*\.[0-9]*)%,\s*[Rate:]*\s*([0-9]*\.[0-9]\w*/min).*"
+            # Past 24 hours partclone prints " > 25 hrs" instead of H:M:S for elapsed and/or remaining (progress.c).
+            # Without accepting that form the progress bar silently stopped updating on long or slow jobs.
+            r"\s*Elapsed:\s*([0-9]*:[0-9]*:[0-9]*|>\s*[0-9]+\s*hrs),\s*Remaining:\s*([0-9]*:[0-9]*:[0-9]*|>\s*[0-9]+\s*hrs),\s*Completed:\s*([0-9]*\.[0-9]*)%,\s*[Rate:]*\s*([0-9]*\.[0-9]\w*/min).*"
         ):
-            temp_dict["elapsed"] = m.group(1)
-            temp_dict["remaining"] = m.group(2)
+            temp_dict["elapsed"] = m.group(1).strip()
+            temp_dict["remaining"] = m.group(2).strip()
             temp_dict["completed"] = float(m.group(3))
             temp_dict["rate"] = m.group(4)
             return temp_dict

@@ -123,6 +123,18 @@ Cloned successfully.
             if len(partclone_dict) != 0:
                 print(partclone_dict)
 
+    def test_progress_line_past_24_hours(self):
+        # partclone prints " > NN hrs" once elapsed or remaining exceeds a day (progress.c).
+        line = "Elapsed: 23:59:50, Remaining:  >  31 hrs, Completed:  43.10%,   1.20GB/min,"
+        d = Partclone.parse_partclone_output(line)
+        self.assertEqual(43.10, d["completed"])
+        self.assertEqual(">  31 hrs", d["remaining"])
+        d = Partclone.parse_partclone_output(
+            "Elapsed:  >  24 hrs, Remaining: 01:02:03, Completed:  93.10%,   1.20GB/min,"
+        )
+        self.assertEqual(93.10, d["completed"])
+        self.assertEqual("01:02:03", d["remaining"])
+
     def test_partclone_info_parsing(self):
         partclone_info_output = """Partclone v0.3.13 http://partclone.org
 Showing info of image (-)
