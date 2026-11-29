@@ -10,6 +10,13 @@
 # and in src/scripts/build-chroot-deps/$CODENAME.$ARCH if it exists) and reused by later builds, until the build
 # directory is deleted (eg, 'make clean-build-dir').
 #
+# The build chroot's CPU architecture may differ from the build host's (eg, ARCH=arm64 on an AMD64 host). The host
+# kernel then runs the build chroot's executables through QEMU user-mode emulation, which requires a binfmt_misc
+# handler registered with the 'F' (fix binary) flag, so the emulator works within the chroot without being copied in.
+# On Debian/Ubuntu hosts, the 'qemu-user-static' package registers it. A recent QEMU is needed: QEMU 7.2 (Debian 12
+# Bookworm) cannot run Ubuntu 26.10 (Stonking)'s ARM64 'tar' ("Cannot open: Function not implemented"), whereas QEMU
+# 10.0 (Debian 13 Trixie, or bookworm-backports) works.
+#
 # Usage (as root, normally via the Makefile): CODENAME=stonking ARCH=amd64 build-chroot.sh <make target>...
 #
 # The given Makefile targets are run within the build chroot, and the files they produce in the ISO image's chroot
@@ -59,6 +66,28 @@ function list_packages() {
         cat "$ARCH_DEPS_FILE"
     fi
 }
+
+# A build chroot of a different CPU architecture can only run if the host kernel can run its executables
+HOST_ARCH=$(dpkg --print-architecture)
+if [ "$ARCH" != "$HOST_ARCH" ] && ! { [ "$ARCH" == "i386" ] && [ "$HOST_ARCH" == "amd64" ]; }; then
+    QEMU_ARCH="$ARCH"
+    if [ "$ARCH" == "arm64" ]; then
+        QEMU_ARCH="aarch64"
+    fi
+    BINFMT_HANDLER="/proc/sys/fs/binfmt_misc/qemu-$QEMU_ARCH"
+    # Within a Docker container the binfmt_misc filesystem usually isn't mounted, although the kernel still uses the
+    # host's handlers. Mount it (read-only use: only to check the handler) so the check below sees them.
+    if ! mountpoint --quiet /proc/sys/fs/binfmt_misc; then
+        mount -t binfmt_misc binfmt_misc /proc/sys/fs/binfmt_misc
+    fi
+    if [ ! -f "$BINFMT_HANDLER" ] || ! grep --quiet "^enabled" "$BINFMT_HANDLER" || ! grep --quiet "^flags:.*F" "$BINFMT_HANDLER"; then
+        echo "Error: Building an $ARCH build chroot on this $HOST_ARCH host requires an enabled binfmt_misc handler"
+        echo "($BINFMT_HANDLER) with the F flag, so the kernel runs $ARCH executables through QEMU user-mode emulation."
+        echo "On a Debian/Ubuntu host, install the 'qemu-user-static' package (on the host, not within a container)."
+        exit 1
+    fi
+    echo "Building an $ARCH build chroot on a $HOST_ARCH host, using QEMU user-mode emulation ($BINFMT_HANDLER)"
+fi
 
 source "$BASEDIR/src/scripts/lib.sh"
 identify_sources_url_old_release_or_port

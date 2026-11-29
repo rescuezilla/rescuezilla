@@ -9,6 +9,7 @@
 	stonking \
 	noble \
 	noble-arm64 \
+	stonking-arm64 \
 	bionic-i386 \
 	deb \
 	sfdisk.v2.20.1.amd64 \
@@ -80,6 +81,7 @@ resolute: deb sfdisk.v2.20.1.amd64 partclone-latest partclone-nbd $(buildscripts
 
 stonking: ARCH=amd64
 stonking: CODENAME=stonking
+stonking: BUILD_CHROOT_TARGETS=sfdisk.v2.20.1.amd64 partclone-latest partclone-nbd
 export ARCH CODENAME
 # Compiles sfdisk, partclone and partclone-nbd within a build chroot of Ubuntu 26.10 (Stonking) itself rather than the
 # Docker container, so they link against Stonking's shared libraries (#150). See src/scripts/build-chroot.sh.
@@ -87,10 +89,21 @@ export ARCH CODENAME
 stonking: deb build-chroot-compile $(buildscripts)
 	BASE_BUILD_DIRECTORY=$(BASE_BUILD_DIRECTORY) BOOTLOADER_ROOT=$(abspath $(BASE_BUILD_DIRECTORY))/$(CODENAME).$(ARCH).build-chroot/chroot /usr/bin/time ./src/scripts/build.sh
 
-# Runs the third-party compile targets within a build chroot of the ISO image's Ubuntu release and CPU architecture
-# (CODENAME and ARCH are set by the ISO image's target, eg 'stonking')
+# Ubuntu 26.10 (Stonking) for ARM64, also compiled within (and taking its boot loader files from) a Stonking build chroot,
+# but of ARM64. On an AMD64 build host, the ARM64 build chroot needs the host kernel to run ARM64 executables through
+# QEMU user-mode emulation (eg, Debian/Ubuntu's 'qemu-user-static' package registers the binfmt_misc handler). The
+# old sfdisk v2.20.1 is AMD64 only, as for noble-arm64.
+stonking-arm64: ARCH=arm64
+stonking-arm64: CODENAME=stonking
+stonking-arm64: BUILD_CHROOT_TARGETS=partclone-latest partclone-nbd
+export ARCH CODENAME
+stonking-arm64: deb build-chroot-compile $(buildscripts)
+	BASE_BUILD_DIRECTORY=$(BASE_BUILD_DIRECTORY) BOOTLOADER_ROOT=$(abspath $(BASE_BUILD_DIRECTORY))/$(CODENAME).$(ARCH).build-chroot/chroot /usr/bin/time ./src/scripts/build.sh
+
+# Runs the third-party compile targets (BUILD_CHROOT_TARGETS) within a build chroot of the ISO image's Ubuntu release
+# and CPU architecture (CODENAME, ARCH and BUILD_CHROOT_TARGETS are set by the ISO image's target, eg 'stonking')
 build-chroot-compile:
-	BASE_BUILD_DIRECTORY=$(BASE_BUILD_DIRECTORY) ./src/scripts/build-chroot.sh sfdisk.v2.20.1.amd64 partclone-latest partclone-nbd
+	BASE_BUILD_DIRECTORY=$(BASE_BUILD_DIRECTORY) ./src/scripts/build-chroot.sh $(BUILD_CHROOT_TARGETS)
 
 # Note: Ubuntu 24.04 (Long Term Support) won't be released until around April 2024, as per the version string
 # Kept here as the unreleased version can be built and used as a kind of pre-alpha release

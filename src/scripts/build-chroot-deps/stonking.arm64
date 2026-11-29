@@ -1,0 +1,8 @@
+# ARM64-only packages for the Ubuntu 26.10 (Stonking) build chroot (in addition to src/scripts/build-chroot-deps/stonking)
+
+# Boot loader files copied into the ISO image (#59), by build.sh via BOOTLOADER_ROOT. grub-common provides
+# unicode.pf2.
+grub-common
+grub-efi-arm64-bin
+grub-efi-arm64-signed
+shim-signed

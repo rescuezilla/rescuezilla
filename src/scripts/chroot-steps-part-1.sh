@@ -646,6 +646,21 @@ else
   exit 1
 fi
 
+# The release package lists above (other than noble's ARM64 list) are for x86, so drop the x86-only packages from them
+# when building for ARM64 (eg, 'make stonking-arm64')
+if [ "$ARCH" == "arm64" ]; then
+  x86_only_pkgs=("grub-efi-amd64-signed" "grub-efi-amd64-bin" "grub-efi-ia32-bin" "grub-pc-bin" "xserver-xorg-video-intel")
+  arm64_pkg_list=()
+  for pkg in "${apt_pkg_list[@]}"; do
+    if [[ " ${x86_only_pkgs[*]} " == *" $pkg "* ]]; then
+      echo "Not installing x86-only package $pkg on $ARCH"
+    else
+      arm64_pkg_list+=("$pkg")
+    fi
+  done
+  apt_pkg_list=("${arm64_pkg_list[@]}")
+fi
+
 apt-get install --yes --no-install-recommends "${apt_pkg_list[@]}"
 if [[ $? -ne 0 ]]; then
     echo "Error: Failed to install packages."
