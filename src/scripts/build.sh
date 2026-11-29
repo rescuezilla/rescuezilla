@@ -457,6 +457,9 @@ mkdir --parents "$BUILD_DIRECTORY/image/EFI/BOOT/"
 # to work the shim needs to be from Ubuntu's `shim-signed` package (which trusts Canonical keys), see below.
 if [ "$ARCH" == "amd64" ] || [ "$ARCH" == "i386" ]; then
     copy_bootloader_file /usr/lib/shim/shimx64.efi.signed "$BUILD_DIRECTORY/image/EFI/BOOT/BOOTx64.EFI"
+    # The shim starts MokManager from its own folder when a machine owner key is waiting to be enrolled, or a signature
+    # check fails. Without it, some firmware stops with "Failed to start MokManager".
+    copy_bootloader_file /usr/lib/shim/mmx64.efi "$BUILD_DIRECTORY/image/EFI/BOOT/mmx64.efi"
     # Add the Canonical-signed GRUB EFI loader executable for AMD64 to the ESP. This is a small EFI executable which is launched by the shim. It reads
     # the nearby grub.cfg and uses it to access the squashfs-compressed filesystem to read another grub.cfg access other GRUB modules etc.
     #
@@ -468,6 +471,7 @@ if [ "$ARCH" == "amd64" ] || [ "$ARCH" == "i386" ]; then
     copy_bootloader_file /usr/lib/grub/x86_64-efi "$BUILD_DIRECTORY/image/boot/grub/"
 elif [[ "$ARCH" == "arm64" ]]; then
     copy_bootloader_file /usr/lib/shim/shimaa64.efi.signed "$BUILD_DIRECTORY/image/EFI/BOOT/BOOTAA64.EFI"
+    copy_bootloader_file /usr/lib/shim/mmaa64.efi "$BUILD_DIRECTORY/image/EFI/BOOT/mmaa64.efi"
     copy_bootloader_file /usr/lib/grub/arm64-efi-signed/grubaa64.efi.signed "$BUILD_DIRECTORY/image/EFI/BOOT/grubaa64.efi"
     copy_bootloader_file /usr/lib/grub/arm64-efi "$BUILD_DIRECTORY/image/boot/grub/"
 else
@@ -501,8 +505,8 @@ fi
 # [1] https://www.rodsbooks.com/efi-bootloaders/index.html
 ESP_FAT_IMAGE="$BUILD_DIRECTORY/image/boot/esp.img"
 rm "$ESP_FAT_IMAGE"
-# Create an zeroed 6MiB file
-dd if=/dev/zero of="$ESP_FAT_IMAGE" count=6 bs=1M
+# Create a zeroed 8MiB file
+dd if=/dev/zero of="$ESP_FAT_IMAGE" count=8 bs=1M
 if [[ $? -ne 0 ]]; then
     echo "Error: Failed to create blank file for EFI System Partition."
     exit 1
