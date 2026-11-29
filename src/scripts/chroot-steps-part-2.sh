@@ -114,6 +114,16 @@ nameserver 8.8.8.8
 nameserver 8.8.4.4
 EOF
 
+# Mark /etc and /var as up to date with /usr. Without /etc/.updated and /var/.updated, systemd's
+# ConditionNeedsUpdate= is true on every boot of the read-only live image, so ldconfig.service and
+# systemd-update-done.service run each time (and ldconfig.service can hang at boot).
+# Must run after the last change to /usr.
+if [ -x /usr/lib/systemd/systemd-update-done ]; then
+  /usr/lib/systemd/systemd-update-done || touch /etc/.updated /var/.updated
+else
+  touch /etc/.updated /var/.updated
+fi
+
 rm -rf /tmp/*
 rm -rf /var/lib/apt/lists/????????*
 umount -lf /proc
