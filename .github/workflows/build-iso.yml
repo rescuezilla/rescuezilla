@@ -29,6 +29,14 @@ on:
         required: false
         default: 120
         type: number
+      integration-test:
+        description: >-
+          Build an integration test ISO image (IS_INTEGRATION_TEST=true: an SSH server, the port 9999 query server and the
+          fastest squashfs compression) that authorizes the SSH public key in the INTEGRATION_TEST_SSH_PUBKEY repository
+          variable. Never released: give it a distinct artifact-name.
+        required: false
+        default: false
+        type: boolean
 jobs:
   build-iso:
     # The build bot OS environment does not really matter, as the docker image provides the primary host environment for
@@ -74,8 +82,28 @@ jobs:
 
       - run: make docker-status
 
+      # The public key (not a secret) of the machine that controls the integration test, eg the Raspberry Pi
+      # hardware test's self-hosted runner. Production builds don't have openssh-server or an authorized key.
+      - name: Deploy integration test SSH public key (integration test builds only)
+        if: inputs.integration-test
+        env:
+          INTEGRATION_TEST_SSH_PUBKEY: ${{ vars.INTEGRATION_TEST_SSH_PUBKEY }}
+        run: |
+          if [ -z "$INTEGRATION_TEST_SSH_PUBKEY" ]; then
+            echo "::error::The INTEGRATION_TEST_SSH_PUBKEY repository variable is empty or unset"
+            exit 1
+          fi
+          rm -rf src/livecd/chroot/home/ubuntu/.ssh/
+          mkdir -p src/livecd/chroot/home/ubuntu/.ssh/
+          printf '%s\n' "$INTEGRATION_TEST_SSH_PUBKEY" > src/livecd/chroot/home/ubuntu/.ssh/authorized_keys
+
       - name: Make ${{ inputs.variant }} ISO
+        if: ${{ !inputs.integration-test }}
         run: make docker-${{ inputs.variant }}
+
+      - name: Make ${{ inputs.variant }} integration test ISO
+        if: inputs.integration-test
+        run: docker exec --interactive --workdir=/home/rescuezilla/ builder.container bash -c "IS_INTEGRATION_TEST=true make ${{ inputs.variant }}"
 
       - run: mkdir completed-artifacts/ && sudo mv build/${{ inputs.iso-filename }} completed-artifacts/${{ inputs.artifact-name }}
 
