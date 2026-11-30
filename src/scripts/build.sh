@@ -304,22 +304,55 @@ rm chroot/root/.bash_history
 rm chroot/chroot-steps-part-1.sh chroot/chroot-steps-part-2.sh
 
 mkdir -p image/casper
-# The vmlinuz is a symlink to the exact kernel version, so no need to use the versioned glob.
-cp chroot/boot/vmlinuz image/casper/vmlinuz
+# Copy the generic kernel by its exact version. The /boot/vmlinuz and /boot/initrd.img symlinks point to the newest
+# kernel installed, which isn't the generic kernel when ARM64 also has the Raspberry Pi kernel: dpkg orders
+# 7.3.0-1003-raspi as newer than 7.3.0-11-generic.
+GENERIC_KERNEL_VERSION=$(ls chroot/boot/ | sed -n 's/^vmlinuz-\(.*-generic\)$/\1/p' | sort --version-sort | tail -1)
+if [ -z "$GENERIC_KERNEL_VERSION" ]; then
+    echo "Error: Failed to find the generic kernel in chroot/boot/."
+    exit 1
+fi
+echo "Using generic kernel $GENERIC_KERNEL_VERSION for /casper/vmlinuz"
+cp "chroot/boot/vmlinuz-$GENERIC_KERNEL_VERSION" image/casper/vmlinuz
 if [[ $? -ne 0 ]]; then
     echo "Error: Failed to copy vmlinuz image."
     exit 1
 fi
 chmod 644 image/casper/vmlinuz
 
-# The initrd.img is a symlink to the exact initrd version, so no need to use the versioned glob.
-cp chroot/boot/initrd.img image/casper/initrd.lz
+cp "chroot/boot/initrd.img-$GENERIC_KERNEL_VERSION" image/casper/initrd.lz
 if [[ $? -ne 0 ]]; then
     echo "Error: Failed to copy initrd image."
     exit 1
 fi
 
-mkdir -p image/memtest
+# On ARM64, export the Raspberry Pi kernel, its initrd, its device trees (and overlays) and the Raspberry Pi boot
+# firmware to /casper/raspi/, laid out as a Raspberry Pi boot partition, so that the directory can be used to boot a
+# Raspberry Pi directly (eg, served over TFTP for a Raspberry Pi 4 network boot)
+RASPI_KERNEL_VERSION=$(ls chroot/boot/ | sed -n 's/^vmlinuz-\(.*-raspi\)$/\1/p' | sort --version-sort | tail -1)
+if [ "$ARCH" == "arm64" ]; then
+    if [ -z "$RASPI_KERNEL_VERSION" ] || [ ! -d chroot/var/tmp/raspi-boot-firmware ]; then
+        echo "Error: Failed to find the Raspberry Pi kernel or boot firmware in the chroot."
+        exit 1
+    fi
+    echo "Exporting Raspberry Pi kernel $RASPI_KERNEL_VERSION to /casper/raspi/"
+    RASPI_DIR=image/casper/raspi
+    RASPI_DEVICE_TREE_DIR="chroot/usr/lib/firmware/$RASPI_KERNEL_VERSION/device-tree"
+    mkdir -p "$RASPI_DIR" \
+      && cp "chroot/boot/vmlinuz-$RASPI_KERNEL_VERSION" "$RASPI_DIR/vmlinuz" \
+      && cp "chroot/boot/initrd.img-$RASPI_KERNEL_VERSION" "$RASPI_DIR/initrd.lz" \
+      && cp "$RASPI_DEVICE_TREE_DIR"/broadcom/*.dtb "$RASPI_DIR/" \
+      && cp -r "$RASPI_DEVICE_TREE_DIR/overlays" "$RASPI_DIR/" \
+      && cp chroot/var/tmp/raspi-boot-firmware/* "$RASPI_DIR/" \
+      && chmod -R u=rwX,go=rX "$RASPI_DIR"
+    if [[ $? -ne 0 ]]; then
+        echo "Error: Failed to export the Raspberry Pi boot files."
+        exit 1
+    fi
+fi
+# The boot firmware was extracted only to be exported above, so keep it out of the squashfs
+rm -rf chroot/var/tmp/raspi-boot-firmware
+
 # The memtest binaries are copied in from BOOTLOADER_ROOT (by default the build host, ie the Docker build container)
 # TODO(#540): Support 64-bit and EFI memtest packages
 if [ "$ARCH" == "amd64" ] || [ "$ARCH" == "i386" ]; then

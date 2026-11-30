@@ -69,7 +69,9 @@ update-alternatives --set x-terminal-emulator /usr/bin/xfce4-terminal
 update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth /usr/share/plymouth/themes/rescuezilla-logo/rescuezilla-logo.plymouth 100
 update-alternatives --set default.plymouth /usr/share/plymouth/themes/rescuezilla-logo/rescuezilla-logo.plymouth
 
-update-initramfs -u
+# Update the initramfs of every installed kernel, not only the newest, as ARM64 has both the generic and the Raspberry Pi
+# kernel (and dpkg orders 7.3.0-1003-raspi as newer than 7.3.0-11-generic)
+update-initramfs -u -k all
 
 # Remove unused packages (such as old linux kernels, if present)
 # 

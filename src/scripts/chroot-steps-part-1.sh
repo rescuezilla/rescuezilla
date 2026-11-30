@@ -658,6 +658,12 @@ if [ "$ARCH" == "arm64" ]; then
       arm64_pkg_list+=("$pkg")
     fi
   done
+  # Also install the Raspberry Pi kernel alongside linux-generic: the generic kernel lacks the Raspberry Pi 4's SD card
+  # and PCIe drivers (sdhci-iproc, pcie-brcmstb), which the Raspberry Pi kernel has built in. The ISO image still boots
+  # the generic kernel through UEFI, and build.sh exports the Raspberry Pi kernel, its initrd and device trees to
+  # /casper/raspi/ in the ISO image, for booting a Raspberry Pi directly (eg, network booting it over TFTP).
+  # The linux-image-raspi metapackage rather than linux-raspi, to avoid pulling in the kernel headers.
+  arm64_pkg_list+=("linux-image-raspi")
   apt_pkg_list=("${arm64_pkg_list[@]}")
 fi
 
@@ -665,6 +671,30 @@ apt-get install --yes --no-install-recommends "${apt_pkg_list[@]}"
 if [[ $? -ne 0 ]]; then
     echo "Error: Failed to install packages."
     exit 1
+fi
+
+if [ "$ARCH" == "arm64" ]; then
+  # Extract the Raspberry Pi boot firmware (start4.elf, fixup4.dat, etc) for build.sh to copy to /casper/raspi/ in the
+  # ISO image. The linux-firmware-raspi package isn't installed, because 15 of its Wi-Fi firmware files are also in
+  # linux-firmware-broadcom-wireless (and neither package declares Replaces on the other).
+  # The package is in the 'restricted' component, which the ISO image's apt sources don't enable, so download it using
+  # a temporary apt sources list and package lists (apt still verifies the archive's signature).
+  mkdir -p /var/tmp/linux-firmware-raspi.deb/lists/partial
+  pushd /var/tmp/linux-firmware-raspi.deb
+  MIRROR_URL=$(grep --max-count=1 "^deb " /etc/apt/sources.list | awk '{print $2}')
+  echo "deb $MIRROR_URL $CODENAME restricted" > restricted.list
+  echo "deb $MIRROR_URL $CODENAME-updates restricted" >> restricted.list
+  RESTRICTED_APT_OPTS=(-o Dir::Etc::SourceList=/var/tmp/linux-firmware-raspi.deb/restricted.list -o Dir::Etc::SourceParts=/dev/null -o Dir::State::Lists=/var/tmp/linux-firmware-raspi.deb/lists)
+  apt-get "${RESTRICTED_APT_OPTS[@]}" update \
+    && apt-get "${RESTRICTED_APT_OPTS[@]}" download linux-firmware-raspi \
+    && dpkg-deb --extract linux-firmware-raspi_*.deb extracted
+  if [[ $? -ne 0 ]]; then
+      echo "Error: Failed to download and extract linux-firmware-raspi."
+      exit 1
+  fi
+  popd
+  mv /var/tmp/linux-firmware-raspi.deb/extracted/usr/lib/linux-firmware-raspi /var/tmp/raspi-boot-firmware
+  rm -rf /var/tmp/linux-firmware-raspi.deb
 fi
 
 if  [ "$CODENAME" == "bionic" ]; then
