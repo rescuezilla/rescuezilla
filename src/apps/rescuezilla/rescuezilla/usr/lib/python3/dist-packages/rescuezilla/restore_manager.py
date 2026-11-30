@@ -1434,7 +1434,7 @@ class RestoreManager:
                                                    [cat_cmd_list, restore_command_list])
                         self.proc['cat_' + image_key] = subprocess.Popen(cat_cmd_list, stdout=subprocess.PIPE,
                                                                          env=env,
-                                                                         encoding='utf-8')
+                                                                         encoding="utf-8", errors="replace")
                         restore_stdin_proc_key = 'cat_' + image_key"""
                     if self.is_cloning:
                         flat_command_string = Utility.print_cli_friendly(
