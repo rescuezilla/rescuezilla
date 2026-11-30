@@ -1232,6 +1232,7 @@ class RestoreManager:
                         )
                         with self.summary_message_lock:
                             self.summary_message += partition_summary
+                        self.failed_partition_list.append(image_key)
                         self.ui_manager.display_error_message(
                             summary_message=partition_summary
                         )
