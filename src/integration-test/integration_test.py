@@ -1047,8 +1047,11 @@ def handle_command(args):
 
 
 def main():
-    Path(VIRTUAL_BOX_FOLDER).mkdir(parents=True, exist_ok=True)
-    os.chdir(VIRTUAL_BOX_FOLDER)
+    # INTEGRATION_TEST_BACKEND=qemu runs the same commands against QEMU VMs instead (see qemu_backend.py)
+    use_qemu = os.environ.get("INTEGRATION_TEST_BACKEND", "virtualbox") == "qemu"
+    if not use_qemu:
+        Path(VIRTUAL_BOX_FOLDER).mkdir(parents=True, exist_ok=True)
+        os.chdir(VIRTUAL_BOX_FOLDER)
 
     parser = argparse.ArgumentParser(
         prog="test_suite.py", description="Rescuezilla's Integration Test Suite"
@@ -1191,6 +1194,10 @@ def main():
     )
 
     args = parser.parse_args()
+    if use_qemu and hasattr(args, "func"):
+        import qemu_backend
+
+        args.func = qemu_backend.handle_command
     if hasattr(args, "func"):
         args.func(args)
 

@@ -12,12 +12,18 @@ run_cmd_in_rescuezilla_vm() {
 
     SSH_SERVER="ubuntu@$TARGET_IP"
     ssh-keygen -R $TARGET_IP
-    # Copy a script to detect if the machine is a VirtualBox VM, and also to mount the VirtualBox shared folder
-    scp -o "CheckHostIP=no" -o "StrictHostKeyChecking=no" "scripts/configure-virtualbox-vm.sh" $SSH_SERVER:/tmp/
+    # Copy a script to detect if the machine is a test suite VM, and also to mount the shared folder
+    # (VirtualBox by default; QEMU with INTEGRATION_TEST_BACKEND=qemu, see qemu_backend.py)
+    if [ "${INTEGRATION_TEST_BACKEND:-virtualbox}" = "qemu" ]; then
+        CONFIGURE_VM_SCRIPT=configure-qemu-vm.sh
+    else
+        CONFIGURE_VM_SCRIPT=configure-virtualbox-vm.sh
+    fi
+    scp -o "CheckHostIP=no" -o "StrictHostKeyChecking=no" "scripts/$CONFIGURE_VM_SCRIPT" $SSH_SERVER:/tmp/
     # DANGER: Run a command within the VM. The command could be eg, restoring a backup on to /dev/sda, which can be very dangerous.
     # Notice there are two key protections against accidentally overwriting the wrong SSH server: it is connecting as the ubuntu user
     # with a pretrusted SSH key, and the careful syntax which first checks for whether the machine the command is being run on is a VM.
-    ssh -o "CheckHostIP=no" -o "StrictHostKeyChecking=no" -t $SSH_SERVER "/tmp/configure-virtualbox-vm.sh && sudo $RUN_CMD_IN_VM"
+    ssh -o "CheckHostIP=no" -o "StrictHostKeyChecking=no" -t $SSH_SERVER "/tmp/$CONFIGURE_VM_SCRIPT && sudo $RUN_CMD_IN_VM"
     if [ $? -ne 0 ]; then
         echo "** Test failed"
         exit 1
