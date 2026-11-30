@@ -818,7 +818,11 @@ class Utility:
             "File compression detection ", [cat_cmd_list, file_cmd_list]
         )
         cat_image_process = subprocess.Popen(
-            cat_cmd_list, stdout=subprocess.PIPE, env=env, encoding="utf-8"
+            cat_cmd_list,
+            stdout=subprocess.PIPE,
+            env=env,
+            encoding="utf-8",
+            errors="replace",
         )
         file_utility_process = subprocess.Popen(
             file_cmd_list,

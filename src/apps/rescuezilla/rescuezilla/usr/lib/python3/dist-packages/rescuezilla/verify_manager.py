@@ -344,7 +344,11 @@ class VerifyManager:
                     )
                     verify_cat_proc_key = "cat_" + partition_key
                     self.proc[verify_cat_proc_key] = subprocess.Popen(
-                        cat_cmd_list, stdout=subprocess.PIPE, env=env, encoding="utf-8"
+                        cat_cmd_list,
+                        stdout=subprocess.PIPE,
+                        env=env,
+                        encoding="utf-8",
+                        errors="replace",
                     )
                     verify_decompression_proc_key = (
                         "decompression_" + image.absolute_path + "_" + partition_key
@@ -355,6 +359,7 @@ class VerifyManager:
                         stdout=subprocess.PIPE,
                         env=env,
                         encoding="utf-8",
+                        errors="replace",
                     )
 
                     verify_chkimg_proc_key = (

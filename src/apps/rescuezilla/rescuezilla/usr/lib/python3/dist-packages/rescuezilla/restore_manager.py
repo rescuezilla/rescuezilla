@@ -604,7 +604,11 @@ class RestoreManager:
                         "sfdisk ", [cat_cmd_list, sfdisk_cmd_list]
                     )
                     self.proc["cat_sfdisk"] = subprocess.Popen(
-                        cat_cmd_list, stdout=subprocess.PIPE, env=env, encoding="utf-8"
+                        cat_cmd_list,
+                        stdout=subprocess.PIPE,
+                        env=env,
+                        encoding="utf-8",
+                        errors="replace",
                     )
                     self.proc["sfdisk"] = subprocess.Popen(
                         sfdisk_cmd_list,
@@ -1414,6 +1418,7 @@ class RestoreManager:
                             stdout=subprocess.PIPE,
                             env=env,
                             encoding="utf-8",
+                            errors="replace",
                         )
                         restore_stdin_proc_key = "decompression_" + image_key
                         self.proc[restore_stdin_proc_key] = subprocess.Popen(
@@ -1422,6 +1427,7 @@ class RestoreManager:
                             stdout=subprocess.PIPE,
                             env=env,
                             encoding="utf-8",
+                            errors="replace",
                         )
                     """else:
                         flat_command_string = Utility.print_cli_friendly(image_type + " command ",

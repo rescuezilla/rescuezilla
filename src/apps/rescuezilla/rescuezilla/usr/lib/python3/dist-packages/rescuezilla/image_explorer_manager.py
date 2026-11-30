@@ -651,6 +651,7 @@ class ImageExplorerManager:
                     stdout=subprocess.PIPE,
                     env=env,
                     encoding="utf-8",
+                    errors="replace",
                 )
                 print(
                     "Adding join process with pid "
@@ -768,6 +769,7 @@ class ImageExplorerManager:
                     stdout=subprocess.PIPE,
                     env=env,
                     encoding="utf-8",
+                    errors="replace",
                 )
 
                 if self._check_stop_and_cleanup(

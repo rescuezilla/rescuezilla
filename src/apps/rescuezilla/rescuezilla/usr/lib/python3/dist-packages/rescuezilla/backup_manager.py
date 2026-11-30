@@ -1468,6 +1468,7 @@ class BackupManager:
                 stdout=subprocess.PIPE,
                 env=env,
                 encoding="utf-8",
+                errors="replace",
             )
 
             self.proc["split_" + partition_key] = subprocess.Popen(
@@ -1476,6 +1477,7 @@ class BackupManager:
                 stdout=subprocess.PIPE,
                 env=env,
                 encoding="utf-8",
+                errors="replace",
             )
 
             partclone_stderr = ""

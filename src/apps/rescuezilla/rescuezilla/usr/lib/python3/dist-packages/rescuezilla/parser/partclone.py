@@ -151,7 +151,11 @@ class Partclone:
             [cat_cmd_list, decompression_cmd_list, partclone_info_cmd_list],
         )
         proc["cat_partclone" + image_key] = subprocess.Popen(
-            cat_cmd_list, stdout=subprocess.PIPE, env=env, encoding="utf-8"
+            cat_cmd_list,
+            stdout=subprocess.PIPE,
+            env=env,
+            encoding="utf-8",
+            errors="replace",
         )
         proc["decompression" + image_key] = subprocess.Popen(
             decompression_cmd_list,
@@ -159,6 +163,7 @@ class Partclone:
             stdout=subprocess.PIPE,
             env=env,
             encoding="utf-8",
+            errors="replace",
         )
         proc["partclone_info" + image_key] = subprocess.Popen(
             partclone_info_cmd_list,
