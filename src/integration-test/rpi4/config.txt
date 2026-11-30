@@ -1,0 +1,10 @@
+# Pi 4 netboot of Rescuezilla (raspi kernel from the ISO's /casper/raspi/)
+[pi4]
+arm_64bit=1
+kernel=vmlinuz
+initramfs initrd.lz followkernel
+dtoverlay=vc4-kms-v3d
+disable_overscan=1
+# Early boot output on GPIO14/15 if a USB-serial adapter is ever attached
+enable_uart=1
+uart_2ndstage=1

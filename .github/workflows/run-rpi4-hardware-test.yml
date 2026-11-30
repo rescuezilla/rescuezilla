@@ -1,0 +1,80 @@
+# Raspberry Pi 4 hardware integration test for the arm64 ISO: netboot, backup, verify, wipe, restore and boot
+# the restored SD card. See src/integration-test/rpi4/README.md for the rig (runner host + Pi) setup.
+#
+# Danger: this workflow uses a self-hosted runner wired to real hardware, so for security:
+# * Never add a 'pull_request' trigger
+# * Ensure "Require approval for all outside collaborators" option in GitHub Actions configuration is always turned on.
+#
+# Repository variables:
+#   INTEGRATION_TEST_SSH_PUBKEY  public half of the runner's RZ_SSH_KEY (~/.ssh/id_rsa), built into the test ISO
+# The runner host needs the 'rpi4' label, and the rig's private settings in the runner's .env file (see the README).
+# Never pass those through this workflow or print them, because its logs are public.
+name: Raspberry Pi 4 hardware test (arm64)
+
+on:
+  workflow_dispatch:
+    inputs:
+      iso-path:
+        description: "Optional: path ON THE RUNNER to an existing IS_INTEGRATION_TEST=true arm64 ISO (skips the build)"
+        required: false
+        default: ""
+      iso-check-match:
+        description: "String the :9999 query server must report"
+        required: false
+        default: "Ubuntu 26.10"
+  schedule:
+    # Approximately 2am Pacific time, after the nightly VirtualBox suite
+    - cron: '0 10 * * *'
+
+# There is only one Pi: never run two tests against it at once
+concurrency:
+  group: rpi4-hardware
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # Native ARM64 integration test build on a GitHub-hosted runner, unless an existing ISO on the runner was given
+    if: ${{ !inputs.iso-path }}
+    uses: ./.github/workflows/build-iso.yml
+    with:
+      variant: stonking-arm64
+      iso-filename: rescuezilla.arm64.stonking.iso
+      artifact-name: rescuezilla-integration-test.arm64.stonking.iso
+      runs-on: ubuntu-24.04-arm
+      integration-test: true
+      timeout-minutes: 180
+
+  rpi4-netboot-backup-restore:
+    needs: build
+    if: ${{ always() && (needs.build.result == 'success' || needs.build.result == 'skipped') }}
+    runs-on: [self-hosted, rpi4]
+    timeout-minutes: 60
+    steps:
+      - name: Checkout (test scripts only)
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: src/integration-test
+
+      - name: Download the integration test ISO
+        if: ${{ !inputs.iso-path }}
+        uses: actions/download-artifact@v4
+        with:
+          name: rescuezilla-integration-test.arm64.stonking.iso
+          path: ${{ runner.temp }}/rpi4-iso
+
+      - name: Run the Raspberry Pi 4 test
+        env:
+          ISO_PATH: ${{ inputs.iso-path || format('{0}/rpi4-iso/rescuezilla-integration-test.arm64.stonking.iso', runner.temp) }}
+          ISO_CHECK_MATCH: ${{ inputs.iso-check-match || 'Ubuntu 26.10' }}
+        run: |
+          cd src/integration-test
+          ./tests/test-rpi4-netboot-sd.sh "$ISO_PATH" "$ISO_CHECK_MATCH"
+
+      # Don't print the log itself, as it contains the Pi's MAC address
+      - name: Where to find the netboot log
+        if: failure()
+        run: echo "See /srv/rz-netboot/log/dnsmasq.log on the runner host"
+
+      - name: Remove the downloaded ISO
+        if: always()
+        run: rm -rf "${{ runner.temp }}/rpi4-iso"
