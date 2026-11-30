@@ -586,7 +586,14 @@ class Utility:
         # firmware or partition tables (eg, GPT partition names, EFI boot entry descriptions), and those are not
         # always valid UTF-8 (#673 #402 #412 #668). The exact bytes go to output_filepath, as Clonezilla's shell
         # redirection would write them; stdout/stderr are decoded with invalid bytes replaced.
-        process = subprocess.run(cmd_list, capture_output=True, env=env)
+        try:
+            process = subprocess.run(cmd_list, capture_output=True, env=env)
+        except FileNotFoundError as e:
+            # A missing program (eg, dmidecode, which isn't on every architecture) is reported as a failed command, like
+            # a shell's "command not found" exit status 127, rather than raising an exception that aborts the operation
+            process = subprocess.CompletedProcess(
+                cmd_list, returncode=127, stdout=b"", stderr=str(e).encode("utf-8")
+            )
         process.stdout_bytes = process.stdout
         process.stdout = Utility.decode_output(process.stdout)
         process.stderr = Utility.decode_output(process.stderr)
