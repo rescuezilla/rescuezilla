@@ -71,6 +71,8 @@ FIRMWARE = {
 
 DRIVE_DICT = {
     "arm64.8gb": {"size_gigabyte": 8},
+    "arm64.12gb": {"size_gigabyte": 12},
+    "arm64.10gb": {"size_gigabyte": 10},
 }
 
 MACHINE_DICT = {
@@ -81,17 +83,43 @@ MACHINE_DICT = {
         "smp": 4,
         "memory_mb": 3072,
     },
+    "Rescuezilla.arm64.12gb.EFI": {
+        "hd_list": ["arm64.12gb"],
+        "arch": "arm64",
+        "ip": "127.60.0.121",
+        "smp": 4,
+        "memory_mb": 3072,
+    },
+    "Rescuezilla.arm64.10gb.EFI": {
+        "hd_list": ["arm64.10gb"],
+        "arch": "arm64",
+        "ip": "127.60.0.122",
+        "smp": 4,
+        "memory_mb": 3072,
+    },
 }
 
-# Pre-configured OS images in QEMU_DEPLOY_FOLDER (see qemu/prepare-*.sh)
+# Pre-configured OS images in QEMU_DEPLOY_FOLDER (see qemu/prepare-cloud-image-guest.sh)
 DEPLOY_DICT = {
     "arm64.8gb": "arm64.8gb.Ubuntu.2404.EFI.qcow2",
+    # Rocky Linux 9 GenericCloud-LVM: GPT, ESP + /boot (xfs) + LVM volume group with an xfs root
+    "arm64.12gb": "arm64.12gb.Rocky.9.LVM.EFI.qcow2",
+    # Fedora 45 Cloud Base Generic: GPT, ESP + /boot + btrfs (with subvolumes)
+    "arm64.10gb": "arm64.10gb.Fedora.45.BTRFS.EFI.qcow2",
 }
 
 GUEST_DICT = {
     "Ubuntu.2404.arm64.EFI": {
         "vm": "Rescuezilla.arm64.8gb.EFI",
         "boot_check": "Ubuntu 24.04",
+    },
+    "Rocky.9.LVM.arm64.EFI": {
+        "vm": "Rescuezilla.arm64.12gb.EFI",
+        "boot_check": "Rocky Linux 9",
+    },
+    "Fedora.45.BTRFS.arm64.EFI": {
+        "vm": "Rescuezilla.arm64.10gb.EFI",
+        "boot_check": "Fedora Linux 45",
     },
 }
 for _guest in GUEST_DICT.values():
@@ -363,7 +391,14 @@ def check_vm(vm_name, contains, timeout_seconds=None):
             with socket.create_connection((ip, CHECK_SOCKET), timeout=5) as s:
                 data = bytearray()
                 for _ in range(100):
-                    message = s.recv(100)
+                    try:
+                        message = s.recv(100)
+                    except socket.timeout:
+                        # Some netcat variants (eg, Rocky/Fedora's ncat) send the message but never close the
+                        # connection: a pause after data has arrived is the end of the message
+                        if data:
+                            break
+                        raise
                     if not message:
                         break
                     data.extend(message)

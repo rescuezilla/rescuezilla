@@ -34,8 +34,15 @@ else
     COMMAND=". /etc/os-release; echo \$NAME \$VERSION"
 fi
 
+# Prefer nmap's ncat when installed: some distributions' nc (eg, Fedora's OpenBSD netcat) reject "-l -p <port>"
+NC=nc
+if command -v ncat &> /dev/null
+then
+    NC=ncat
+fi
+
 # Some versions of netcat don't seem to support the useful "-q" argument ("quit after EOF on stdin and delay of secs")
-nc -h 2>&1 | egrep -- ".*-q .*"
+$NC -h 2>&1 | egrep -- ".*-q .*"
 RC=$?
 if [ $RC -eq 0 ]; then
     NC_ARGS="-q 0"
@@ -45,7 +52,7 @@ cat << EOF > /rescuezilla.integration.test.server.sh
 #!/bin/bash
 set -x
 # Open a TCP socket on port 9999, and exit on stdin EOF
-$COMMAND | nc -l -p 9999 $NC_ARGS
+$COMMAND | $NC -l -p 9999 $NC_ARGS
 EOF
 
 

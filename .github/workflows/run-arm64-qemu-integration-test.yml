@@ -2,10 +2,10 @@
 # runners: no self-hosted runner, VirtualBox or private key secret needed.
 #
 # The build job makes an IS_INTEGRATION_TEST=true arm64 ISO (build-iso.yml, which authorizes the
-# INTEGRATION_TEST_SSH_PUBKEY repository variable). The test job then authorizes a throwaway key generated for this
-# run (qemu/inject-ssh-key.sh), prepares the Ubuntu 24.04 arm64 guest, and runs tests/test-10-arm64-ubuntu-efi.sh:
-# backup with the Rescuezilla and Clonezilla CLIs, then four restores with a boot check after each.
-# The guests use KVM when the runner exposes /dev/kvm, and are emulated (TCG) otherwise.
+# INTEGRATION_TEST_SSH_PUBKEY repository variable). Then one job per guest OS, in parallel: authorize a throwaway key
+# generated for the run (qemu/inject-ssh-key.sh), prepare the guest from its distribution's arm64 cloud image, and
+# run its tests/test-1x-*.sh: backup with the Rescuezilla and Clonezilla CLIs, then four restores with a boot check
+# after each. The guests use KVM when the runner exposes /dev/kvm, and are emulated (TCG) otherwise.
 name: ARM64 integration test suite (QEMU)
 
 on:
@@ -28,7 +28,33 @@ jobs:
   arm64-qemu-test:
     needs: build
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 300
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - guest: Ubuntu 24.04 (GPT, ext4)
+            test: tests/test-10-arm64-ubuntu-efi.sh
+            image-url: https://cloud-images.ubuntu.com/releases/noble/release/ubuntu-24.04-server-cloudimg-arm64.img
+            checksum-url: https://cloud-images.ubuntu.com/releases/noble/release/SHA256SUMS
+            base: arm64.8gb.Ubuntu.2404.EFI.qcow2
+            size: 8G
+            packages: ""
+          - guest: Rocky Linux 9 (GPT, LVM, xfs)
+            test: tests/test-11-arm64-rocky-lvm-efi.sh
+            image-url: https://dl.rockylinux.org/pub/rocky/9/images/aarch64/Rocky-9-GenericCloud-LVM.latest.aarch64.qcow2
+            checksum-url: https://dl.rockylinux.org/pub/rocky/9/images/aarch64/CHECKSUM
+            base: arm64.12gb.Rocky.9.LVM.EFI.qcow2
+            size: 12G
+            packages: nmap-ncat
+          - guest: Fedora 45 (GPT, btrfs)
+            test: tests/test-12-arm64-fedora-btrfs-efi.sh
+            image-url: https://dl.fedoraproject.org/pub/fedora/linux/releases/45/Cloud/aarch64/images/Fedora-Cloud-Base-Generic-45-1.4.aarch64.qcow2
+            checksum-url: https://dl.fedoraproject.org/pub/fedora/linux/releases/45/Cloud/aarch64/images/Fedora-Cloud-45-1.4-aarch64-CHECKSUM
+            base: arm64.10gb.Fedora.45.BTRFS.EFI.qcow2
+            size: 10G
+            packages: nmap-ncat
+    name: arm64 QEMU test (${{ matrix.guest }})
     env:
       QEMU_BASE_FOLDER: ${{ github.workspace }}/qemu-vms
     steps:
@@ -61,29 +87,35 @@ jobs:
               "${{ github.workspace }}/rescuezilla.arm64.stonking.iso"
           rm -rf "${{ runner.temp }}/iso"
 
-      - name: Prepare the Ubuntu 24.04 arm64 guest
+      - name: Prepare the guest from its cloud image
+        env:
+          IMAGE_URL: ${{ matrix.image-url }}
+          CHECKSUM_URL: ${{ matrix.checksum-url }}
         run: |
           mkdir -p "$QEMU_BASE_FOLDER/download" "$QEMU_BASE_FOLDER/base"
           cd "$QEMU_BASE_FOLDER/download"
-          U=https://cloud-images.ubuntu.com/releases/noble/release
-          curl -fsSL -o SHA256SUMS $U/SHA256SUMS
-          curl -fsSL -o noble-server-cloudimg-arm64.img $U/ubuntu-24.04-server-cloudimg-arm64.img
-          grep ' \*\?ubuntu-24.04-server-cloudimg-arm64.img$' SHA256SUMS \
-              | awk '{print $1"  noble-server-cloudimg-arm64.img"}' | sha256sum -c
+          IMAGE="$(basename "$IMAGE_URL")"
+          curl -fsSL -o "$IMAGE" "$IMAGE_URL"
+          curl -fsSL -o CHECKSUMS "$CHECKSUM_URL"
+          # Both checksum file styles: "<sha256> *<file>" (Ubuntu) and "SHA256 (<file>) = <sha256>" (Rocky, Fedora)
+          EXPECTED="$(sed -n -E "s/^([0-9a-f]{64}) \*?$IMAGE\$/\1/p; s/^SHA256 \($IMAGE\) = ([0-9a-f]{64})\$/\1/p" CHECKSUMS | head -1)"
+          test -n "$EXPECTED" || { echo "No checksum for $IMAGE"; exit 1; }
+          echo "$EXPECTED  $IMAGE" | sha256sum -c
           cd "${{ github.workspace }}/src/integration-test"
-          qemu/run-in-container.sh qemu/prepare-ubuntu-arm64-guest.sh \
-              /qemu/download/noble-server-cloudimg-arm64.img /qemu/base/arm64.8gb.Ubuntu.2404.EFI.qcow2 8G
+          qemu/run-in-container.sh env PACKAGES="${{ matrix.packages }}" qemu/prepare-cloud-image-guest.sh \
+              "/qemu/download/$IMAGE" "/qemu/base/${{ matrix.base }}" "${{ matrix.size }}"
 
-      - name: Run the arm64 backup/restore test
+      - name: Run the backup/restore test
         run: |
           cd src/integration-test
-          qemu/run-in-container.sh ./tests/test-10-arm64-ubuntu-efi.sh \
-              /home/rescuezilla/rescuezilla.arm64.stonking.iso "Ubuntu 26.10"
+          qemu/run-in-container.sh ./${{ matrix.test }} /home/rescuezilla/rescuezilla.arm64.stonking.iso "Ubuntu 26.10"
 
       - name: Upload VM serial console logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: arm64-qemu-serial-logs
-          path: ${{ env.QEMU_BASE_FOLDER }}/vms/*/serial.log
+          name: arm64-qemu-serial-logs-${{ strategy.job-index }}
+          path: |
+            ${{ env.QEMU_BASE_FOLDER }}/vms/*/serial.log
+            ${{ env.QEMU_BASE_FOLDER }}/base/*.prepare-serial.log
           if-no-files-found: ignore

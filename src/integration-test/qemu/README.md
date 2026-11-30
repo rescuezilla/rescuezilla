@@ -24,7 +24,7 @@ docker build --tag rz-qemu-it.image qemu/          # once (run-in-container.sh a
 curl -fLO https://cloud-images.ubuntu.com/releases/noble/release/ubuntu-24.04-server-cloudimg-arm64.img   # check SHA256SUMS
 mkdir -p "$HOME/QEMU VMs/Rescuezilla.Integration.Test.Suite/download"
 mv ubuntu-24.04-server-cloudimg-arm64.img "$HOME/QEMU VMs/Rescuezilla.Integration.Test.Suite/download/noble-server-cloudimg-arm64.img"
-qemu/run-in-container.sh qemu/prepare-ubuntu-arm64-guest.sh \
+qemu/run-in-container.sh qemu/prepare-cloud-image-guest.sh \
     /qemu/download/noble-server-cloudimg-arm64.img /qemu/base/arm64.8gb.Ubuntu.2404.EFI.qcow2 8G
 
 # The arm64 test: backup with the Rescuezilla and Clonezilla CLIs, four restores, boot check after each
@@ -43,4 +43,4 @@ When a test fails, the guest's serial console is in `/qemu/vms/<vm>/serial.log`.
 
 ## Adding a guest
 
-Add the guest's entries to `DRIVE_DICT`, `MACHINE_DICT` (with a unique 127.60.0.x address), `DEPLOY_DICT` and `GUEST_DICT` in `../qemu_backend.py`. Create its pre-configured OS image with a `prepare-*.sh` script, and add a `tests/test-*.sh` calling `backup_restore_test "<guest>"`.
+Add the guest's entries to `DRIVE_DICT`, `MACHINE_DICT` (with a unique 127.60.0.x address), `DEPLOY_DICT` and `GUEST_DICT` in `../qemu_backend.py`. Create its pre-configured OS image with `qemu/prepare-cloud-image-guest.sh` (set `PACKAGES` if the image lacks `nc`), and add a `tests/test-*.sh` calling `backup_restore_test "<guest>"`.

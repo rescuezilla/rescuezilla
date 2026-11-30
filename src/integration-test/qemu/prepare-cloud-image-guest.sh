@@ -1,13 +1,16 @@
 #!/bin/bash
 #
-# Prepare the arm64 guest OS disk for the QEMU backend of the integration test suite: an Ubuntu 24.04 arm64 cloud
-# image (GPT: EFI System Partition + ext4 root) with Rescuezilla's TCP query server (port 9999) installed.
+# Prepare a guest OS disk for the QEMU backend of the integration test suite from a distribution's arm64 cloud
+# image (any that runs cloud-init with the NoCloud datasource: Ubuntu, Rocky/Alma, Fedora, Debian), with
+# Rescuezilla's TCP query server (port 9999) installed.
 #
 # Run inside the rz-qemu-it container (see README.md). Boots the cloud image once with a NoCloud seed that
 # installs the query server, disables cloud-init (so the restored disk boots the same way without the seed), and
 # powers off. The result is the pre-configured OS image that the 'deploy' command layers a drive over.
 #
-# Usage: prepare-ubuntu-arm64-guest.sh <ubuntu-24.04-server-cloudimg-arm64.img> <output.qcow2> [size]
+# Usage: [PACKAGES="nmap-ncat ..."] prepare-cloud-image-guest.sh <cloud-image> <output.qcow2> [size]
+#   PACKAGES: extra packages the query server needs (it uses bash, nc, systemd and lsb_release or /etc/os-release),
+#             installed over the network on first boot, e.g. nmap-ncat for Rocky/Fedora cloud images.
 set -euo pipefail
 
 CLOUD_IMG="${1:?cloud image}"
@@ -21,8 +24,8 @@ qemu-img convert -O qcow2 "$CLOUD_IMG" "$OUT.tmp"
 qemu-img resize "$OUT.tmp" "$SIZE"
 
 cat > "$WORK/meta-data" <<EOF
-instance-id: rescuezilla-it-ubuntu-2404-arm64
-local-hostname: ubuntu-2404-arm64
+instance-id: rescuezilla-it-$(basename "$OUT" .qcow2)
+local-hostname: rescuezilla-it-guest
 EOF
 {
     cat <<'EOF'
@@ -31,6 +34,12 @@ EOF
 ssh_pwauth: false
 package_update: false
 package_upgrade: false
+EOF
+    if [ -n "${PACKAGES:-}" ]; then
+        echo "packages:"
+        for p in $PACKAGES; do echo "  - $p"; done
+    fi
+    cat <<'EOF'
 write_files:
   - path: /root/install-linux-query-tcp-server.sh
     permissions: '0755'
@@ -40,6 +49,10 @@ EOF
     cat <<'EOF'
 runcmd:
   - [bash, /root/install-linux-query-tcp-server.sh]
+  # SELinux (Rocky, Fedora): a file cloud-init creates in / is labelled root_t, which systemd may not execute
+  - [sh, -c, 'if command -v selinuxenabled >/dev/null && selinuxenabled; then chcon -t bin_t /rescuezilla.integration.test.server.sh && systemctl restart rescuezilla.test.server.service; fi']
+  # Confirm the query server answers before the image is used; if not, show why on the serial console
+  - [sh, -c, 'sleep 3; R=$(timeout 5 nc 127.0.0.1 9999 </dev/null); echo "QUERY-SERVER-CHECK: $R" > /dev/console; [ -n "$R" ] || { cat /rescuezilla.integration.test.server.sh; journalctl -u rescuezilla.test.server.service --no-pager | tail -20; } > /dev/console 2>&1']
   - [touch, /etc/cloud/cloud-init.disabled]
   - [sync]
 power_state:
@@ -51,7 +64,7 @@ EOF
 cloud-localds "$WORK/seed.iso" "$WORK/user-data" "$WORK/meta-data"
 
 cp /usr/share/AAVMF/AAVMF_VARS.fd "$WORK/vars.fd"
-echo "Booting the cloud image once to install the query server (emulated: about 5-10 minutes)"
+echo "Booting the cloud image once to install the query server (emulated: a few minutes)"
 timeout 1800 qemu-system-aarch64 -M virt -cpu max -smp 4 -m 2048 -accel tcg,thread=multi \
     -drive if=pflash,format=raw,readonly=on,file=/usr/share/AAVMF/AAVMF_CODE.no-secboot.fd \
     -drive if=pflash,format=raw,file="$WORK/vars.fd" \
@@ -61,7 +74,11 @@ timeout 1800 qemu-system-aarch64 -M virt -cpu max -smp 4 -m 2048 -accel tcg,thre
     -netdev user,id=n0 -device virtio-net-pci,netdev=n0 \
     -display none -serial file:"$OUT.prepare-serial.log" -no-reboot
 
-grep -q 'rescuezilla.test.server.service' "$OUT.prepare-serial.log" 2>/dev/null \
-    || echo "Warning: query server install not seen in $OUT.prepare-serial.log; check it"
+if ! grep -a -q 'QUERY-SERVER-CHECK: [A-Za-z]' "$OUT.prepare-serial.log"; then
+    echo "The query server did not answer in the prepared guest; see $OUT.prepare-serial.log" >&2
+    rm -f "$OUT.tmp"
+    exit 1
+fi
+grep -a 'QUERY-SERVER-CHECK:' "$OUT.prepare-serial.log" | tr -d '\r' | tail -1
 mv "$OUT.tmp" "$OUT"
 echo "Prepared: $OUT"
