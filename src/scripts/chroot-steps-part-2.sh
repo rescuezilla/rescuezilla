@@ -69,6 +69,12 @@ update-alternatives --set x-terminal-emulator /usr/bin/xfce4-terminal
 update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth /usr/share/plymouth/themes/rescuezilla-logo/rescuezilla-logo.plymouth 100
 update-alternatives --set default.plymouth /usr/share/plymouth/themes/rescuezilla-logo/rescuezilla-logo.plymouth
 
+# Remove the build host's LVM metadata before (re)generating the initramfs, as the initramfs lvm2 hook copies all of
+# /etc/lvm/ into it. The build host's /dev is bind-mounted into this chroot during the build, so lvm2's postinst
+# 'vgcfgbackup' writes metadata backups of the build host's volume groups (names, sizes, PV UUIDs) to /etc/lvm/backup/
+# (and /etc/lvm/archive/). build.sh removes them again and checks for them before creating the squashfs.
+rm -rf /etc/lvm/backup/* /etc/lvm/archive/*
+
 # Update the initramfs of every installed kernel, not only the newest, as ARM64 has both the generic and the Raspberry Pi
 # kernel (and dpkg orders 7.3.0-1003-raspi as newer than 7.3.0-11-generic)
 update-initramfs -u -k all

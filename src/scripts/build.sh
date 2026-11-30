@@ -410,6 +410,33 @@ echo "Ubuntu Remix" > info
 echo "https://rescuezilla.com" > release_notes_url
 cd ../..
 
+# Never ship information about the machine that built the ISO image. The build host's /dev is bind-mounted into the
+# chroot during the build, so package scripts can see the build host's disks: lvm2's postinst writes metadata backups of
+# the build host's LVM volume groups (names, sizes, PV UUIDs) to /etc/lvm/backup/ and /etc/lvm/archive/, and mdadm's
+# mkconf can add the build host's RAID arrays to mdadm.conf. (chroot-steps-part-2.sh also removes the LVM metadata
+# before generating the initramfs, which copies /etc/lvm/.) The official release builds were unaffected only because
+# the GitHub-hosted runners have no LVM volume groups.
+rm -rf chroot/etc/lvm/backup/* chroot/etc/lvm/archive/*
+if [ -f chroot/etc/mdadm/mdadm.conf ]; then
+    sed --in-place '/^ARRAY /d' chroot/etc/mdadm/mdadm.conf
+fi
+if [ -n "$(find chroot/etc/lvm/backup chroot/etc/lvm/archive -mindepth 1 2>/dev/null)" ]; then
+    echo "Error: The build host's LVM metadata is still in chroot/etc/lvm/."
+    exit 1
+fi
+for initrd in chroot/boot/initrd.img-*; do
+    # The initrd copied to image/casper/ is one of these
+    INITRD_FILE_LIST="$(chroot chroot lsinitramfs "/boot/$(basename "$initrd")")"
+    if [[ $? -ne 0 ]] || [ -z "$INITRD_FILE_LIST" ]; then
+        echo "Error: Failed to list the files in $initrd."
+        exit 1
+    fi
+    if echo "$INITRD_FILE_LIST" | grep -E "etc/lvm/(backup|archive)/."; then
+        echo "Error: The build host's LVM metadata is in $initrd."
+        exit 1
+    fi
+done
+
 rm -rf image/casper/filesystem.squashfs "$RESCUEZILLA_ISO_FILENAME"
 
 echo "Compressing squashfs using zstandard (rather than default gzip)."
