@@ -94,6 +94,13 @@ class InvalidUtf8OutputTest(unittest.TestCase):
         parsed = json.loads(process.stdout)
         self.assertEqual("/dev/sda1", parsed["partitiontable"]["partitions"][0]["node"])
 
+    def test_interruptable_run_does_not_raise(self):
+        process, _, fail_description = Utility.interruptable_run(
+            "interruptable", printf_cmd(EFIBOOTMGR_LIKE_OUTPUT), True, lambda: False
+        )
+        self.assertEqual(0, process.returncode)
+        self.assertIn("\ufffd\ufffdWindows Boot Manager", fail_description)
+
     def test_sfdisk_corrections_keep_non_utf8_name_bytes(self):
         # The restore filters an image's sda-pt.sf before sgdisk --zap-all's partition table is replaced. A non-UTF-8
         # byte there must neither raise nor be altered.

@@ -876,7 +876,7 @@ class ImageExplorerManager:
                         continue
                     else:
                         print(line)
-                        line = line.decode("utf-8")
+                        line = line.decode("utf-8", errors="replace")
                         partclone_nbd_output_list += [line]
                         line = line.strip()
                         m = utility.REMatcher(line)

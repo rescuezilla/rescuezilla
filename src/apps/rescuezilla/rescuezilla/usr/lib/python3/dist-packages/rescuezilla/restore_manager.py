@@ -613,6 +613,7 @@ class RestoreManager:
                         stderr=subprocess.STDOUT,
                         env=env,
                         encoding="utf-8",
+                        errors="replace",
                     )
                     self.proc[
                         "cat_sfdisk"
@@ -1440,6 +1441,7 @@ class RestoreManager:
                                 stderr=subprocess.PIPE,
                                 env=env,
                                 encoding="utf-8",
+                                errors="replace",
                             )
                         )
                     else:
@@ -1451,6 +1453,7 @@ class RestoreManager:
                                 stderr=subprocess.PIPE,
                                 env=env,
                                 encoding="utf-8",
+                                errors="replace",
                             )
                         )
 
@@ -1983,6 +1986,7 @@ class RestoreManager:
                     stderr=subprocess.PIPE,
                     env=env,
                     encoding="utf-8",
+                    errors="replace",
                 )
 
                 # Process partclone output. Partclone outputs an update every 3 seconds, so processing the data

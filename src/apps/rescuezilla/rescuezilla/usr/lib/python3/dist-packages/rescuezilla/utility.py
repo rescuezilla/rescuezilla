@@ -618,6 +618,7 @@ class Utility:
         process = subprocess.Popen(
             cmd_list,
             encoding="utf-8",
+            errors="replace",
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             env=env,
@@ -825,6 +826,7 @@ class Utility:
             stdout=subprocess.PIPE,
             env=env,
             encoding="utf-8",
+            errors="replace",
         )
         cat_image_process.stdout.close()  # Allow p1 to receive a SIGPIPE if p2 exits.
         stdout, stderr = file_utility_process.communicate()

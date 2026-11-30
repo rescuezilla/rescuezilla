@@ -167,6 +167,7 @@ class Partclone:
             stderr=subprocess.PIPE,
             env=env,
             encoding="utf-8",
+            errors="replace",
         )
         proc[
             "cat_partclone" + image_key

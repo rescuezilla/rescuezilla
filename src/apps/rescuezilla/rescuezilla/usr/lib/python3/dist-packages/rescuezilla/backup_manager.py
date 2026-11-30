@@ -542,6 +542,7 @@ class BackupManager:
                             ["dpkg", "--status", pkg],
                             capture_output=True,
                             encoding="UTF-8",
+                            errors="replace",
                         )
                         if dpkg_process.returncode != 0:
                             continue
@@ -1458,6 +1459,7 @@ class BackupManager:
                 stderr=subprocess.PIPE,
                 env=env,
                 encoding="utf-8",
+                errors="replace",
             )
 
             self.proc["compression_" + partition_key] = subprocess.Popen(
