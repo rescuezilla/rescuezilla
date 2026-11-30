@@ -89,9 +89,8 @@ class MetadataOnlyImage:
             # Expect devices without a partition table to not be able to extract partition table
             print("Could not extract filesystem using sfdisk: " + process.stderr)
         else:
-            sfdisk_string = process.stdout
-            f = tempfile.NamedTemporaryFile(mode="w", delete=False)
-            f.write(sfdisk_string)
+            f = tempfile.NamedTemporaryFile(mode="wb", delete=False)
+            f.write(process.stdout_bytes)
             f.close()
             self.normalized_sfdisk_dict = Sfdisk.generate_normalized_sfdisk_dict(
                 f.name, self
