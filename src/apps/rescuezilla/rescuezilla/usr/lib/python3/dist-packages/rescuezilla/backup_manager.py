@@ -541,7 +541,7 @@ class BackupManager:
                         dpkg_process = subprocess.run(
                             ["dpkg", "--status", pkg],
                             capture_output=True,
-                            encoding="UTF-8",
+                            encoding="utf-8",
                             errors="replace",
                         )
                         if dpkg_process.returncode != 0:
