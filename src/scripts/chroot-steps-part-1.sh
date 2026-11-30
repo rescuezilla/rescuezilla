@@ -550,6 +550,8 @@ common_pkgs=("discover"
              "beep"
              "rsync"
              "smartmontools"
+             # For the backup's Info-dmi.txt. Explicitly installed, as on ARM64 no other package pulls it in
+             "dmidecode"
              "gnome-disk-utility"
              "policykit-1-gnome"
              "policykit-desktop-privileges"
