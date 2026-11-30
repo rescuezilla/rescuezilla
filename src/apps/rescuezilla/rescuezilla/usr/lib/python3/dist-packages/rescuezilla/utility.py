@@ -319,19 +319,19 @@ class Utility:
 
     @staticmethod
     def read_file_into_string(file_path):
-        with open(file_path, "r") as file:
+        with open(file_path, "r", encoding="utf-8", errors="replace") as file:
             data = file.read()
         return data
 
     @staticmethod
     def read_linebreak_delimited_file_into_list(file_path):
-        with open(file_path) as f:
+        with open(file_path, encoding="utf-8", errors="replace") as f:
             lines = f.read().splitlines()
         return lines
 
     @staticmethod
     def read_space_delimited_file_into_list(file_path):
-        with open(file_path) as f:
+        with open(file_path, encoding="utf-8", errors="replace") as f:
             lines = f.read().strip().split(" ")
             map(str.strip, lines)
             # Consider file containing just a newline as empty list.

@@ -113,6 +113,21 @@ class InvalidUtf8OutputTest(unittest.TestCase):
                 f.read(),
             )
 
+    def test_read_file_into_string_tolerates_invalid_bytes(self):
+        # #454: an image's sda-pt.parted holding a non-UTF-8 byte made the whole image unreadable.
+        filepath = os.path.join(self.tmpdir.name, "sda-pt.parted")
+        with open(filepath, "wb") as f:
+            f.write(b"Model: ATA \xbd\xbd disk (scsi)\nDisk /dev/sda: 500118192s\n")
+        content = Utility.read_file_into_string(filepath)
+        self.assertIn("Disk /dev/sda: 500118192s", content)
+        self.assertIn("�", content)
+        lines = Utility.read_linebreak_delimited_file_into_list(filepath)
+        self.assertEqual(2, len(lines))
+        filepath = os.path.join(self.tmpdir.name, "parts")
+        with open(filepath, "wb") as f:
+            f.write(b"sda1 sda2\xff\n")
+        self.assertEqual(2, len(Utility.read_space_delimited_file_into_list(filepath)))
+
 
 if __name__ == "__main__":
     unittest.main()
