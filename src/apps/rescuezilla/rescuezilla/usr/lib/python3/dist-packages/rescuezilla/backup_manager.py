@@ -158,10 +158,33 @@ class BackupManager:
             )
         return to_return
 
+    def _note_informational_failure(self, process, flat_command_string):
+        # Hardware and firmware info (lshw, dmidecode, lspci, efibootmgr) is saved for reference only: a restore
+        # never needs it. Clonezilla doesn't check these commands at all, so a failure (eg, lspci on a board with no
+        # PCI bus, or efibootmgr when firmware variables can't be read) is noted in the summary, not fatal. Utility.run
+        # has already logged the full output, so the summary gets only the command, exit code and end of stderr.
+        stderr_tail = "\n".join(process.stderr.strip().splitlines()[-3:])
+        note = "{} (exit code {})".format(
+            flat_command_string.strip(), process.returncode
+        )
+        if stderr_tail:
+            note += ":\n" + stderr_tail
+        with self.summary_message_lock:
+            if not self.informational_failure_noted:
+                self.summary_message += (
+                    _(
+                        "Could not save some hardware information (the backup continues):"
+                    )
+                    + "\n"
+                )
+                self.informational_failure_noted = True
+            self.summary_message += note + "\n"
+
     def do_backup(self):
         pp = pprint.PrettyPrinter(indent=4)
         pp.pprint(self.partitions_to_backup)
         self.at_least_one_non_fatal_error = False
+        self.informational_failure_noted = False
         self.requested_stop = False
         # Clear proc dictionary
         self.proc.clear()
@@ -368,14 +391,7 @@ class BackupManager:
                 logger=self.logger,
             )
             if process.returncode != 0:
-                with self.summary_message_lock:
-                    self.summary_message += failed_message
-                self.ui_manager.completed_operation(
-                    callable_fn=self.completed_backup,
-                    succeeded=False,
-                    message=failed_message,
-                )
-                return False, failed_message
+                self._note_informational_failure(process, flat_command_string)
 
             info_dmi_txt_filepath = os.path.join(self.dest_dir, "Info-dmi.txt")
             self.ui_manager.display_status(
@@ -396,14 +412,7 @@ class BackupManager:
                 logger=self.logger,
             )
             if process.returncode != 0:
-                with self.summary_message_lock:
-                    self.summary_message += failed_message
-                self.ui_manager.completed_operation(
-                    callable_fn=self.completed_backup,
-                    succeeded=False,
-                    message=failed_message,
-                )
-                return False, failed_message
+                self._note_informational_failure(process, flat_command_string)
 
             info_lspci_filepath = os.path.join(self.dest_dir, "Info-lspci.txt")
             with open(info_lspci_filepath, "w") as filehandle:
@@ -424,14 +433,7 @@ class BackupManager:
                 logger=self.logger,
             )
             if process.returncode != 0:
-                with self.summary_message_lock:
-                    self.summary_message += failed_message
-                self.ui_manager.completed_operation(
-                    callable_fn=self.completed_backup,
-                    succeeded=False,
-                    message=failed_message,
-                )
-                return False, failed_message
+                self._note_informational_failure(process, flat_command_string)
 
             msg_delimiter_star_line = (
                 "*****************************************************."
@@ -450,14 +452,7 @@ class BackupManager:
                 logger=self.logger,
             )
             if process.returncode != 0:
-                with self.summary_message_lock:
-                    self.summary_message += failed_message
-                self.ui_manager.completed_operation(
-                    callable_fn=self.completed_backup,
-                    succeeded=False,
-                    message=failed_message,
-                )
-                return False, failed_message
+                self._note_informational_failure(process, flat_command_string)
 
             info_smart_filepath = os.path.join(self.dest_dir, "Info-smart.txt")
             self.ui_manager.display_status(
@@ -661,15 +656,8 @@ class BackupManager:
                 logger=self.logger,
             )
             if process.returncode != 0:
-                with self.summary_message_lock:
-                    self.summary_message += failed_message
-                self.ui_manager.completed_operation(
-                    callable_fn=self.completed_backup,
-                    succeeded=False,
-                    message=failed_message,
-                )
-                return False, failed_message
-            if self.is_cloning:
+                self._note_informational_failure(process, flat_command_string)
+            elif self.is_cloning:
                 self.metadata_only_image_to_annotate.efi_nvram_dat_absolute_path = (
                     efi_nvram_filepath
                 )
