@@ -435,6 +435,14 @@ for initrd in chroot/boot/initrd.img-*; do
         echo "Error: The build host's LVM metadata is in $initrd."
         exit 1
     fi
+    # The initramfs mdadm hook copies mdadm.conf, and if it has no ARRAY lines it runs mkconf to add every RAID array it
+    # can find, which within the chroot are the build host's arrays. Removing ARRAY lines from mdadm.conf can't prevent
+    # that, so check the initrd's copy instead (a build host with RAID arrays fails here rather than leaking them).
+    INITRD_MDADM_CONF="$(chroot chroot /bin/bash -c 'EXTRACT_DIR=$(mktemp -d) && unmkinitramfs "$1" "$EXTRACT_DIR" && cat "$EXTRACT_DIR"/etc/mdadm/mdadm.conf "$EXTRACT_DIR"/main/etc/mdadm/mdadm.conf 2>/dev/null; rm -rf "$EXTRACT_DIR"' -- "/boot/$(basename "$initrd")")"
+    if echo "$INITRD_MDADM_CONF" | grep "^ARRAY"; then
+        echo "Error: The build host's RAID arrays are in the mdadm.conf of $initrd."
+        exit 1
+    fi
 done
 
 rm -rf image/casper/filesystem.squashfs "$RESCUEZILLA_ISO_FILENAME"
