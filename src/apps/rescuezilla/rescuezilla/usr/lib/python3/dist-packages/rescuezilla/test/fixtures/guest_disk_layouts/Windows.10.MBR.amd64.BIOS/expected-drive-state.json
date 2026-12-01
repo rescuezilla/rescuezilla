@@ -1,0 +1,39 @@
+{
+  "/dev/sda": {
+    "partition_table": "msdos",
+    "has_raid_member_filesystem": false,
+    "model": "ATA QEMU HARDDISK (scsi)",
+    "serial": "QM00001",
+    "capacity": 2199022206976,
+    "type": "disk",
+    "flags": " ",
+    "logical_sector_size": 512,
+    "physical_sector_size": 512,
+    "partitions": {
+      "/dev/sda1": {
+        "size": 607125504,
+        "filesystem": "ntfs",
+        "uuid": "FE6EE7E36EE79327",
+        "label": "System Reserved",
+        "flags": "boot",
+        "os_bootloader": {
+          "os_description": "Windows 10",
+          "os_label": "Windows",
+          "os_type": "chain"
+        },
+        "type": "primary",
+        "start": 1048576,
+        "end": 608174079
+      },
+      "/dev/sda2": {
+        "size": 2198412984320,
+        "filesystem": "ntfs",
+        "uuid": "1496E88F96E87322",
+        "flags": "",
+        "type": "primary",
+        "start": 608174080,
+        "end": 2199021158399
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+label: gpt
+label-id: C7BF514A-6FDD-4584-A0BA-3AD2FCB22E9B
+device: /dev/sda
+unit: sectors
+first-lba: 34
+last-lba: 20971486
+sector-size: 512
+
+/dev/sda1 : start=        2048, size=     1101824, type=C12A7328-F81F-11D2-BA4B-00A0C93EC93B, uuid=81070410-52C3-4F62-A9D1-93E2AF4207D1
+/dev/sda2 : start=     1103872, size=     3670016, type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, uuid=EE3F51BA-979C-4E07-BD31-C905764F0A64
+/dev/sda3 : start=     4773888, size=    16195584, type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, uuid=BC7E4B24-E378-4599-A4B1-7AD754847F82

@@ -1,0 +1,8 @@
+label: dos
+label-id: 0xd9bc7d71
+device: /dev/sda
+unit: sectors
+sector-size: 512
+
+/dev/sda1 : start=        2048, size=     1185792, type=7, bootable
+/dev/sda2 : start=     1187840, size=  4293775360, type=7

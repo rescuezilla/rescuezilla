@@ -1,0 +1,1 @@
+/dev/sda1:Windows 10:Windows:chain

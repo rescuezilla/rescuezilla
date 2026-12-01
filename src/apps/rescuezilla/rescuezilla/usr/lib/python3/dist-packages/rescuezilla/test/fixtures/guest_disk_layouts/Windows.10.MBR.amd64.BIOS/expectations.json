@@ -1,0 +1,1 @@
+{"/dev/sda": {"partition_table": "msdos", "filesystems": {"/dev/sda1": "ntfs", "/dev/sda2": "ntfs"}}}

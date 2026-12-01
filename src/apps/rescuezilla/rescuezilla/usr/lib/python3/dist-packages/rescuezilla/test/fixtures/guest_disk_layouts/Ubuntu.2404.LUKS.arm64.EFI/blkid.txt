@@ -1,0 +1,4 @@
+/dev/sda: PTUUID="c7bf514a-6fdd-4584-a0ba-3ad2fcb22e9b" PTTYPE="gpt"
+/dev/sda1: UUID="71B5-008F" BLOCK_SIZE="512" TYPE="vfat" PARTUUID="81070410-52c3-4f62-a9d1-93e2af4207d1"
+/dev/sda2: UUID="0ed25e26-a446-4ce3-be75-aacce1582eff" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="ee3f51ba-979c-4e07-bd31-c905764f0a64"
+/dev/sda3: UUID="596df0bd-808e-429c-bc3f-ab300ee68e81" TYPE="crypto_LUKS" PARTUUID="bc7e4b24-e378-4599-a4b1-7ad754847f82"
