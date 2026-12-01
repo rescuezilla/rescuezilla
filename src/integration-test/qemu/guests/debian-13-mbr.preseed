@@ -1,0 +1,46 @@
+# Debian 13 arm64 on an MBR (msdos) partition table, booted with UEFI: an EFI System Partition (MBR type 0xEF) and
+# an ext4 root. Used by ../prepare-installer-guest.sh, which puts this file at /preseed.cfg in the installer's
+# initrd together with the query server installer (/install-linux-query-tcp-server.sh).
+d-i debian-installer/locale string en_US.UTF-8
+d-i keyboard-configuration/xkb-keymap select us
+d-i netcfg/choose_interface select auto
+d-i netcfg/get_hostname string rescuezilla-it-guest
+d-i netcfg/get_domain string
+d-i netcfg/hostname string rescuezilla-it-guest
+d-i mirror/country string manual
+d-i mirror/http/hostname string deb.debian.org
+d-i mirror/http/directory string /debian
+d-i mirror/http/proxy string
+# No root password and a locked user: the integration test only needs the query server
+d-i passwd/root-login boolean false
+d-i passwd/user-fullname string Rescuezilla
+d-i passwd/username string rescuezilla
+d-i passwd/user-password-crypted password !
+d-i clock-setup/utc boolean true
+d-i time/zone string UTC
+d-i clock-setup/ntp boolean false
+d-i partman-auto/disk string /dev/sda
+d-i partman-auto/method string regular
+d-i partman-partitioning/choose_label select msdos
+d-i partman-partitioning/default_label string msdos
+d-i partman-partitioning/confirm_write_new_label boolean true
+d-i partman-auto/expert_recipe string mbrefi :: \
+    512 512 512 free $primary{ } method{ efi } format{ } . \
+    2048 10000 -1 ext4 $primary{ } method{ format } format{ } use_filesystem{ } filesystem{ ext4 } mountpoint{ / } .
+d-i partman-auto/choose_recipe select mbrefi
+d-i partman-basicfilesystems/no_swap boolean false
+d-i partman/choose_partition select finish
+d-i partman/confirm boolean true
+d-i partman/confirm_nooverwrite boolean true
+d-i apt-setup/cdrom/set-first boolean false
+d-i apt-setup/non-free-firmware boolean false
+d-i apt-setup/contrib boolean false
+tasksel tasksel/first multiselect
+d-i pkgsel/include string netcat-openbsd
+d-i pkgsel/upgrade select none
+popularity-contest popularity-contest/participate boolean false
+# Also install GRUB to the removable media path (\EFI\BOOT\BOOTAA64.EFI), as most installers do
+d-i grub-installer/force-efi-extra-removable boolean true
+d-i preseed/late_command string cp /install-linux-query-tcp-server.sh /target/root/ && in-target bash /root/install-linux-query-tcp-server.sh
+d-i finish-install/reboot_in_progress note
+d-i debian-installer/exit/poweroff boolean true

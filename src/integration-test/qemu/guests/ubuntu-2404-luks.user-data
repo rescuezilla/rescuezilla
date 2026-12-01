@@ -1,0 +1,34 @@
+#cloud-config
+# Ubuntu 24.04 arm64 with full-disk encryption: Subiquity's "lvm" layout with a passphrase, ie, GPT with an ESP,
+# /boot (ext4) and a LUKS2 partition holding an LVM volume group with the ext4 root. Used by
+# ../prepare-installer-guest.sh, which replaces @QUERY_SERVER_B64@ with the query server installer.
+#
+# The test VMs have no keyboard, so a second LUKS key slot holds a random keyfile that the initramfs uses to unlock
+# the disk at boot (cryptsetup-initramfs KEYFILE_PATTERN), as on an unattended server. The passphrase "rescuezilla"
+# still works.
+autoinstall:
+  version: 1
+  locale: en_US.UTF-8
+  keyboard: {layout: us}
+  identity:
+    hostname: rescuezilla-it-guest
+    username: rescuezilla
+    # A locked password: the integration test only needs the query server
+    password: '!'
+  ssh: {install-server: false}
+  storage:
+    layout:
+      name: lvm
+      password: rescuezilla
+  updates: security
+  late-commands:
+    - echo '@QUERY_SERVER_B64@' | base64 -d > /target/root/install-linux-query-tcp-server.sh
+    - curtin in-target -- bash /root/install-linux-query-tcp-server.sh
+    - dd if=/dev/urandom of=/target/etc/luks.key bs=64 count=1 && chmod 0400 /target/etc/luks.key
+    - printf rescuezilla | cryptsetup luksAddKey --key-file=- "$(blkid -t TYPE=crypto_LUKS -o device | head -1)" /target/etc/luks.key
+    - sed -i -E 's|^(\S+\s+\S+\s+)none(\s)|\1/etc/luks.key\2|' /target/etc/crypttab
+    - echo 'KEYFILE_PATTERN=/etc/luks.key' >> /target/etc/cryptsetup-initramfs/conf-hook
+    - echo 'UMASK=0077' >> /target/etc/initramfs-tools/initramfs.conf
+    - curtin in-target -- update-initramfs -u -k all
+    - cat /target/etc/crypttab > /dev/console
+  shutdown: poweroff

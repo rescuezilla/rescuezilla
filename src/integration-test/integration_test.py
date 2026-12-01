@@ -985,7 +985,13 @@ def handle_command(args):
             print("Unknown guest: " + args.name, file=sys.stderr)
             print("Known guests: " + ", ".join(GUEST_DICT.keys()), file=sys.stderr)
             _exit(False)
-        print(GUEST_DICT[args.name][args.field])
+        guest = GUEST_DICT[args.name]
+        # A guest's Rescuezilla VM defaults to the VM it boots on (cross-architecture guests set rescue_vm)
+        print(
+            guest.get(args.field, guest["vm"])
+            if args.field == "rescue_vm"
+            else guest[args.field]
+        )
     elif args.command == "deinit":
         deinitialize_vms(hd_key_list, machine_key_list)
     elif args.command == "reset":
@@ -1125,6 +1131,10 @@ def main():
             "vm_help": " Replace drives in specific machine (note drives may be shared with other machines)",
             "hd_help": "Replace a specific drive",
         },
+        "resetnvram": {
+            "help": "Reset a VM's EFI variables to the firmware defaults, as on a machine the disk has never been in (QEMU backend only)",
+            "vm_help": "Machine(s) whose EFI variables to reset",
+        },
         "start": {"help": "Start VM", "vm_help": "Start machine(s)"},
         "stop": {"help": "Stop a VirtualBox VM", "vm_help": "Stop machine(s)"},
         "check": {
@@ -1169,8 +1179,8 @@ def main():
     )
     parser_dict["guest"].add_argument(
         "--field",
-        help="Property to print: the VM the guest runs on, or the string its query server returns once booted",
-        choices=["vm", "boot_check"],
+        help="Property to print: the VM the guest boots on, the VM that boots the Rescuezilla ISO to back it up and restore it (the same VM unless the guest is a cross-architecture one), or the string its query server returns once booted",
+        choices=["vm", "rescue_vm", "boot_check"],
         required=True,
     )
     parser_dict["commit"].add_argument(

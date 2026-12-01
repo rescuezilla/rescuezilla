@@ -54,6 +54,8 @@ QEMU_SHARED_FOLDER = os.environ.get(
     "QEMU_SHARED_FOLDER", os.path.join(QEMU_BASE_FOLDER, "shared")
 )
 
+QEMU_VDI_FOLDER = os.environ.get("QEMU_VDI_FOLDER", "/mnt/vdi")
+
 FIRMWARE = {
     "arm64": {
         "binary": "qemu-system-aarch64",
@@ -65,47 +67,176 @@ FIRMWARE = {
         "binary": "qemu-system-x86_64",
         "code": "/usr/share/OVMF/OVMF_CODE_4M.fd",
         "vars": "/usr/share/OVMF/OVMF_VARS_4M.fd",
-        "machine": ["-M", "q35"],
+        # '-cpu max', as QEMU's default x86 CPU model is x86-64-v1, which eg RHEL 9 and its rebuilds refuse to run on
+        "machine": ["-M", "q35", "-cpu", "max"],
+    },
+    # Legacy BIOS (SeaBIOS): no EFI variables
+    "amd64-bios": {
+        "binary": "qemu-system-x86_64",
+        "machine": ["-M", "q35", "-cpu", "max"],
     },
 }
+ARCH_OF_FIRMWARE = {"arm64": "arm64", "amd64": "amd64", "amd64-bios": "amd64"}
 
+# size_gigabyte is the size of a blank drive ('reset'). A drive with a pre-configured OS image is created with the
+# image's own size instead, so a restore target is never smaller than the disk that was backed up.
 DRIVE_DICT = {
     "arm64.8gb": {"size_gigabyte": 8},
     "arm64.12gb": {"size_gigabyte": 12},
     "arm64.10gb": {"size_gigabyte": 10},
+    "arm64.debian.mbr": {"size_gigabyte": 8},
+    "arm64.ubuntu.luks": {"size_gigabyte": 10},
+    "arm64.opensuse": {"size_gigabyte": 10},
+    "arm64.freebsd.ufs": {"size_gigabyte": 8},
+    "arm64.freebsd.zfs": {"size_gigabyte": 8},
+    "amd64.8gb": {"size_gigabyte": 8},
+    "amd64.12gb": {"size_gigabyte": 12},
+    "amd64.10gb": {"size_gigabyte": 10},
+    # The VirtualBox test suite's VDIs (see constants.py), used directly as backing files
+    "vdi.16gb": {"size_gigabyte": 16},
+    "vdi.2tb.primary": {"size_gigabyte": 2048},
+    "vdi.2tb.secondary": {"size_gigabyte": 2048},
 }
 
+# firmware: a FIRMWARE key. bus: "scsi" (virtio-scsi) or "sata" (q35's AHCI controller, for VirtualBox-installed
+# guests without virtio drivers). nic: QEMU network device; e1000 for the same reason.
 MACHINE_DICT = {
     "Rescuezilla.arm64.8gb.EFI": {
         "hd_list": ["arm64.8gb"],
-        "arch": "arm64",
+        "firmware": "arm64",
         "ip": "127.60.0.120",
         "smp": 4,
         "memory_mb": 3072,
     },
     "Rescuezilla.arm64.12gb.EFI": {
         "hd_list": ["arm64.12gb"],
-        "arch": "arm64",
+        "firmware": "arm64",
         "ip": "127.60.0.121",
         "smp": 4,
         "memory_mb": 3072,
     },
     "Rescuezilla.arm64.10gb.EFI": {
         "hd_list": ["arm64.10gb"],
-        "arch": "arm64",
+        "firmware": "arm64",
         "ip": "127.60.0.122",
         "smp": 4,
         "memory_mb": 3072,
     },
+    "Rescuezilla.arm64.Debian.MBR.EFI": {
+        "hd_list": ["arm64.debian.mbr"],
+        "firmware": "arm64",
+        "ip": "127.60.0.123",
+        "smp": 4,
+        "memory_mb": 3072,
+    },
+    "Rescuezilla.arm64.Ubuntu.LUKS.EFI": {
+        "hd_list": ["arm64.ubuntu.luks"],
+        "firmware": "arm64",
+        "ip": "127.60.0.124",
+        "smp": 4,
+        "memory_mb": 3072,
+    },
+    "Rescuezilla.arm64.openSUSE.EFI": {
+        "hd_list": ["arm64.opensuse"],
+        "firmware": "arm64",
+        "ip": "127.60.0.125",
+        "smp": 4,
+        "memory_mb": 3072,
+    },
+    "Rescuezilla.arm64.FreeBSD.UFS.EFI": {
+        "hd_list": ["arm64.freebsd.ufs"],
+        "firmware": "arm64",
+        "ip": "127.60.0.126",
+        "smp": 4,
+        "memory_mb": 3072,
+    },
+    "Rescuezilla.arm64.FreeBSD.ZFS.EFI": {
+        "hd_list": ["arm64.freebsd.zfs"],
+        "firmware": "arm64",
+        "ip": "127.60.0.127",
+        "smp": 4,
+        "memory_mb": 3072,
+    },
+    "Rescuezilla.amd64.8gb.EFI": {
+        "hd_list": ["amd64.8gb"],
+        "firmware": "amd64",
+        "ip": "127.60.0.130",
+        "smp": 4,
+        "memory_mb": 3072,
+    },
+    "Rescuezilla.amd64.12gb.EFI": {
+        "hd_list": ["amd64.12gb"],
+        "firmware": "amd64",
+        "ip": "127.60.0.131",
+        "smp": 4,
+        "memory_mb": 3072,
+    },
+    "Rescuezilla.amd64.10gb.EFI": {
+        "hd_list": ["amd64.10gb"],
+        "firmware": "amd64",
+        "ip": "127.60.0.132",
+        "smp": 4,
+        "memory_mb": 3072,
+    },
+    "Rescuezilla.amd64.16gb.BIOS": {
+        "hd_list": ["vdi.16gb"],
+        "firmware": "amd64-bios",
+        "bus": "sata",
+        "nic": "e1000",
+        "ip": "127.60.0.140",
+        "smp": 4,
+        "memory_mb": 3072,
+    },
+    "Rescuezilla.amd64.2tb.Primary.BIOS": {
+        "hd_list": ["vdi.2tb.primary"],
+        "firmware": "amd64-bios",
+        "bus": "sata",
+        "nic": "e1000",
+        "ip": "127.60.0.141",
+        "smp": 4,
+        "memory_mb": 4096,
+    },
+    "Rescuezilla.amd64.2tb.Secondary.BIOS": {
+        "hd_list": ["vdi.2tb.secondary"],
+        "firmware": "amd64-bios",
+        "bus": "sata",
+        "nic": "e1000",
+        "ip": "127.60.0.142",
+        "smp": 4,
+        "memory_mb": 4096,
+    },
 }
 
-# Pre-configured OS images in QEMU_DEPLOY_FOLDER (see qemu/prepare-cloud-image-guest.sh)
+# Pre-configured OS images: qcow2 files in QEMU_DEPLOY_FOLDER (see qemu/prepare-cloud-image-guest.sh), or
+# VirtualBox VDIs in QEMU_VDI_FOLDER. 'deploy' layers a qcow2 overlay over either, so neither is modified.
 DEPLOY_DICT = {
     "arm64.8gb": "arm64.8gb.Ubuntu.2404.EFI.qcow2",
     # Rocky Linux 9 GenericCloud-LVM: GPT, ESP + /boot (xfs) + LVM volume group with an xfs root
     "arm64.12gb": "arm64.12gb.Rocky.9.LVM.EFI.qcow2",
     # Fedora 45 Cloud Base Generic: GPT, ESP + /boot + btrfs (with subvolumes)
     "arm64.10gb": "arm64.10gb.Fedora.45.BTRFS.EFI.qcow2",
+    # Debian 13 installed by the Debian installer (qemu/guests/debian-13-mbr.preseed): MBR partition table, with an
+    # EFI System Partition (type 0xEF) and an ext4 root, booted with UEFI
+    "arm64.debian.mbr": "arm64.8gb.Debian.13.MBR.EFI.qcow2",
+    # Ubuntu 24.04 installed by Subiquity (qemu/guests/ubuntu-2404-luks.user-data): GPT, ESP + /boot + LUKS2 holding
+    # an LVM volume group with the ext4 root
+    "arm64.ubuntu.luks": "arm64.10gb.Ubuntu.2404.LUKS.EFI.qcow2",
+    # openSUSE Tumbleweed Minimal-VM (Cloud): GPT, ESP + XFS root, SELinux enforcing
+    "arm64.opensuse": "arm64.10gb.openSUSE.Tumbleweed.XFS.EFI.qcow2",
+    # FreeBSD 14.5 BASIC-CLOUDINIT (qemu/prepare-freebsd-guest.sh): GPT, ESP + UFS root (no GRUB: loader.efi)
+    "arm64.freebsd.ufs": "arm64.8gb.FreeBSD.14.UFS.EFI.qcow2",
+    # The same with a ZFS root pool
+    "arm64.freebsd.zfs": "arm64.8gb.FreeBSD.14.ZFS.EFI.qcow2",
+    # The same three distributions' amd64 cloud images, for the cross-architecture tests
+    "amd64.8gb": "amd64.8gb.Ubuntu.2404.EFI.qcow2",
+    "amd64.12gb": "amd64.12gb.Rocky.9.LVM.EFI.qcow2",
+    "amd64.10gb": "amd64.10gb.Fedora.45.BTRFS.EFI.qcow2",
+    # CentOS 8 on MBR with LVM, GRUB in the MBR (BIOS)
+    "vdi.16gb": "16gb.CentOS.MBR.vdi",
+    # Windows 10 by itself on MBR (BIOS)
+    "vdi.2tb.primary": "2tb.MBR.Windows.By.Itself.vdi",
+    # Ubuntu 20.04 and Windows 10 on MBR, GRUB in the MBR chainloading Windows (BIOS)
+    "vdi.2tb.secondary": "2tb.MBR.Windows.Ubuntu.DualBoot.vdi",
 }
 
 GUEST_DICT = {
@@ -121,7 +252,71 @@ GUEST_DICT = {
         "vm": "Rescuezilla.arm64.10gb.EFI",
         "boot_check": "Fedora Linux 45",
     },
+    "Debian.13.MBR.arm64.EFI": {
+        "vm": "Rescuezilla.arm64.Debian.MBR.EFI",
+        "boot_check": "Debian GNU/Linux 13",
+    },
+    "Ubuntu.2404.LUKS.arm64.EFI": {
+        "vm": "Rescuezilla.arm64.Ubuntu.LUKS.EFI",
+        "boot_check": "Ubuntu 24.04",
+    },
+    "openSUSE.Tumbleweed.XFS.arm64.EFI": {
+        "vm": "Rescuezilla.arm64.openSUSE.EFI",
+        "boot_check": "openSUSE Tumbleweed",
+    },
+    "FreeBSD.14.UFS.arm64.EFI": {
+        "vm": "Rescuezilla.arm64.FreeBSD.UFS.EFI",
+        "boot_check": "FreeBSD 14.5",
+    },
+    "FreeBSD.14.ZFS.arm64.EFI": {
+        "vm": "Rescuezilla.arm64.FreeBSD.ZFS.EFI",
+        "boot_check": "FreeBSD 14.5",
+    },
+    "Ubuntu.2404.amd64.EFI": {
+        "vm": "Rescuezilla.amd64.8gb.EFI",
+        "boot_check": "Ubuntu 24.04",
+    },
+    "Rocky.9.LVM.amd64.EFI": {
+        "vm": "Rescuezilla.amd64.12gb.EFI",
+        "boot_check": "Rocky Linux 9",
+    },
+    "Fedora.45.BTRFS.amd64.EFI": {
+        "vm": "Rescuezilla.amd64.10gb.EFI",
+        "boot_check": "Fedora Linux 45",
+    },
+    "CentOS.MBR.amd64.BIOS": {
+        "vm": "Rescuezilla.amd64.16gb.BIOS",
+        "boot_check": "CentOS Linux 8",
+    },
+    "Windows.10.MBR.amd64.BIOS": {
+        "vm": "Rescuezilla.amd64.2tb.Primary.BIOS",
+        "boot_check": "Windows 10",
+    },
+    "Ubuntu.Windows.Dualboot.MBR.amd64.BIOS": {
+        "vm": "Rescuezilla.amd64.2tb.Secondary.BIOS",
+        "boot_check": "Ubuntu 20.04",
+    },
 }
+
+# Cross-architecture guests: every guest above also exists as "<guest>.via.<other arch>". Its disk is backed up and
+# restored by the other architecture's Rescuezilla ISO, booted on a VM of that architecture with the same drive
+# ("<vm>.Rescue.<other arch>"), and the restored disk is then booted on the guest's own VM with its EFI variables
+# reset, as when a disk restored on one machine is moved to another.
+_OTHER_ARCH = {"arm64": "amd64", "amd64": "arm64"}
+for _guest_name, _guest in list(GUEST_DICT.items()):
+    _machine = MACHINE_DICT[_guest["vm"]]
+    _other = _OTHER_ARCH[ARCH_OF_FIRMWARE[_machine["firmware"]]]
+    _rescue_vm = _guest["vm"] + ".Rescue." + _other
+    MACHINE_DICT[_rescue_vm] = {
+        "hd_list": list(_machine["hd_list"]),
+        "firmware": _other,
+        "ip": "127.61." + _machine["ip"].split(".", 2)[2],
+        "smp": 4,
+        "memory_mb": 3072,
+    }
+    GUEST_DICT[_guest_name + ".via." + _other] = dict(_guest, rescue_vm=_rescue_vm)
+
+assert len({m["ip"] for m in MACHINE_DICT.values()}) == len(MACHINE_DICT)
 for _guest in GUEST_DICT.values():
     assert len(MACHINE_DICT[_guest["vm"]]["hd_list"]) == 1
     assert MACHINE_DICT[_guest["vm"]]["hd_list"][0] in DEPLOY_DICT
@@ -170,9 +365,30 @@ def _qmp(vm_name, command):
         return None
 
 
+def _deploy_base(hd_key):
+    """The pre-configured OS image of a drive, and its qemu-img format."""
+    name = DEPLOY_DICT[hd_key]
+    if name.endswith(".vdi"):
+        return os.path.join(QEMU_VDI_FOLDER, name), "vdi"
+    return os.path.join(QEMU_DEPLOY_FOLDER, name), "qcow2"
+
+
+def _virtual_size(path):
+    info = subprocess.run(
+        ["qemu-img", "info", "--output=json", path],
+        capture_output=True,
+        encoding="utf-8",
+    )
+    return json.loads(info.stdout)["virtual-size"] if info.returncode == 0 else None
+
+
 def create_hd(hd_key):
     Path(QEMU_DRIVE_FOLDER).mkdir(parents=True, exist_ok=True)
     size = str(DRIVE_DICT[hd_key]["size_gigabyte"]) + "G"
+    if hd_key in DEPLOY_DICT:
+        base_size = _virtual_size(_deploy_base(hd_key)[0])
+        if base_size:
+            size = str(base_size)
     return (
         _run(
             ["qemu-img", "create", "-q", "-f", "qcow2", _drive_path(hd_key), size]
@@ -196,11 +412,22 @@ def initialize_vms(hd_key_list, machine_key_list):
     for vm_name in machine_key_list:
         vm_dir = _vm_dir(vm_name)
         Path(vm_dir).mkdir(parents=True, exist_ok=True)
-        arch = MACHINE_DICT[vm_name]["arch"]
+        fw = FIRMWARE[MACHINE_DICT[vm_name]["firmware"]]
         vars_path = os.path.join(vm_dir, "efivars.fd")
-        if not os.path.exists(vars_path):
-            shutil.copyfile(FIRMWARE[arch]["vars"], vars_path)
+        if "vars" in fw and not os.path.exists(vars_path):
+            shutil.copyfile(fw["vars"], vars_path)
     return is_success
+
+
+def reset_nvram(machine_key_list):
+    """Replace a VM's EFI variables with the firmware's defaults (no boot entries)."""
+    for vm_name in machine_key_list:
+        if _pid(vm_name):
+            print("Refusing to reset the EFI variables of running VM " + vm_name)
+            return False
+        Path(_vm_dir(vm_name), "efivars.fd").unlink(missing_ok=True)
+    initialize_vms([], machine_key_list)
+    return True
 
 
 def deinitialize_vms(hd_key_list, machine_key_list):
@@ -223,7 +450,7 @@ def deploy_hd(hd_key_list):
         if hd_key not in DEPLOY_DICT:
             print("No pre-configured OS image for drive " + hd_key)
             continue
-        base = os.path.join(QEMU_DEPLOY_FOLDER, DEPLOY_DICT[hd_key])
+        base, base_format = _deploy_base(hd_key)
         if not os.path.exists(base):
             print("Missing pre-configured OS image: " + base, file=sys.stderr)
             is_success = False
@@ -239,7 +466,7 @@ def deploy_hd(hd_key_list):
                 "-b",
                 base,
                 "-F",
-                "qcow2",
+                base_format,
                 _drive_path(hd_key),
             ]
         ).returncode
@@ -252,7 +479,10 @@ def commit_hd(hd_key_list, do_overwrite):
         print("Refusing to overwrite the pre-configured OS image(s) without --force")
         return False
     for hd_key in hd_key_list:
-        base = os.path.join(QEMU_DEPLOY_FOLDER, DEPLOY_DICT[hd_key])
+        base, base_format = _deploy_base(hd_key)
+        if base_format != "qcow2":
+            print("Refusing to commit into a VirtualBox VDI: " + base)
+            return False
         tmp = base + ".commit.tmp"
         if (
             _run(
@@ -268,8 +498,8 @@ def commit_hd(hd_key_list, do_overwrite):
 
 def _qemu_command(vm_name):
     machine = MACHINE_DICT[vm_name]
-    arch = machine["arch"]
-    fw = FIRMWARE[arch]
+    fw = FIRMWARE[machine["firmware"]]
+    arch = ARCH_OF_FIRMWARE[machine["firmware"]]
     vm_dir = _vm_dir(vm_name)
     ip = machine["ip"]
     accel = os.environ.get("QEMU_ACCEL") or (
@@ -289,16 +519,12 @@ def _qemu_command(vm_name):
         str(machine["memory_mb"]),
         "-smbios",
         "type=1,manufacturer=QEMU,product=QEMU Virtual Machine,serial=" + vm_name,
-        "-drive",
-        "if=pflash,format=raw,readonly=on,file=" + fw["code"],
-        "-drive",
-        "if=pflash,format=raw,file=" + os.path.join(vm_dir, "efivars.fd"),
         "-device",
         "virtio-scsi-pci,id=scsi0",
         "-netdev",
         f"user,id=n0,hostfwd=tcp:{ip}:22-:22,hostfwd=tcp:{ip}:{CHECK_SOCKET}-:{CHECK_SOCKET}",
         "-device",
-        "virtio-net-pci,netdev=n0",
+        machine.get("nic", "virtio-net-pci") + ",netdev=n0",
         "-virtfs",
         f"local,path={QEMU_SHARED_FOLDER},mount_tag=rescuezilla.shared.folder,security_model=passthrough,id=fs0",
         "-device",
@@ -313,12 +539,23 @@ def _qemu_command(vm_name):
         os.path.join(vm_dir, "qemu.pid"),
         "-daemonize",
     ]
+    if "code" in fw:
+        cmd += [
+            "-drive",
+            "if=pflash,format=raw,readonly=on,file=" + fw["code"],
+            "-drive",
+            "if=pflash,format=raw,file=" + os.path.join(vm_dir, "efivars.fd"),
+        ]
     for index, hd_key in enumerate(machine["hd_list"]):
+        if machine.get("bus", "scsi") == "sata":
+            device = f"ide-hd,bus=ide.{index}"
+        else:
+            device = "scsi-hd"
         cmd += [
             "-drive",
             f"file={_drive_path(hd_key)},if=none,id=hd{index},format=qcow2,cache=unsafe,discard=unmap",
             "-device",
-            f"scsi-hd,drive=hd{index},bootindex={index + 1}",
+            f"{device},drive=hd{index},bootindex={index + 1}",
         ]
     dvd_file = os.path.join(vm_dir, "dvd")
     if os.path.exists(dvd_file):
@@ -466,7 +703,12 @@ def handle_command(args):
             print("Unknown guest: " + args.name, file=sys.stderr)
             print("Known guests: " + ", ".join(GUEST_DICT), file=sys.stderr)
             sys.exit(1)
-        print(GUEST_DICT[args.name][args.field])
+        guest = GUEST_DICT[args.name]
+        print(
+            guest.get(args.field, guest["vm"])
+            if args.field == "rescue_vm"
+            else guest[args.field]
+        )
     elif command == "reset":
         reset_hd(hd_key_list)
     elif command == "deploy":
@@ -477,6 +719,8 @@ def handle_command(args):
         )
     elif command == "commit":
         ok = commit_hd(hd_key_list, args.force)
+    elif command == "resetnvram":
+        ok = reset_nvram(machine_key_list)
     elif command == "start":
         ok = start_vms(machine_key_list)
     elif command == "stop":

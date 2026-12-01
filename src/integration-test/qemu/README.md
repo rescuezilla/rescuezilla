@@ -41,6 +41,38 @@ The ISO must be an `IS_INTEGRATION_TEST=true` build that authorizes the public h
 
 When a test fails, the guest's serial console is in `/qemu/vms/<vm>/serial.log`.
 
+## Guests
+
+`./integration_test.py listguest` lists them. Run any of them with `tests/test-qemu-guest.sh <guest> <iso> [iso check]`.
+
+| Guest | Disk | Pre-configured OS image made by |
+|---|---|---|
+| `Ubuntu.2404.arm64.EFI`, `Ubuntu.2404.amd64.EFI` | GPT, ext4 | `prepare-cloud-image-guest.sh` (`ARCH=amd64` for amd64) |
+| `Rocky.9.LVM.arm64.EFI`, `Rocky.9.LVM.amd64.EFI` | GPT, LVM, xfs | `prepare-cloud-image-guest.sh`, `PACKAGES=nmap-ncat` |
+| `Fedora.45.BTRFS.arm64.EFI`, `Fedora.45.BTRFS.amd64.EFI` | GPT, btrfs | `prepare-cloud-image-guest.sh`, `PACKAGES=nmap-ncat` |
+| `openSUSE.Tumbleweed.XFS.arm64.EFI` | GPT, XFS, SELinux enforcing | `prepare-cloud-image-guest.sh`, `PACKAGES=netcat-openbsd` |
+| `Debian.13.MBR.arm64.EFI` | **MBR**, ESP (type 0xEF) + ext4, booted with UEFI | `prepare-installer-guest.sh debian` with `guests/debian-13-mbr.preseed` |
+| `Ubuntu.2404.LUKS.arm64.EFI` | GPT, **LUKS2** + LVM + ext4 (unlocked at boot by a keyfile in the initramfs) | `prepare-installer-guest.sh ubuntu` with `guests/ubuntu-2404-luks.user-data` |
+| `FreeBSD.14.UFS.arm64.EFI`, `FreeBSD.14.ZFS.arm64.EFI` | GPT, **UFS** / **ZFS** (no partclone support: dd), FreeBSD's loader.efi | `prepare-freebsd-guest.sh` |
+| `CentOS.MBR.amd64.BIOS` | MBR, LVM, GRUB in the MBR, **BIOS** | the VirtualBox suite's `16gb.CentOS.MBR.vdi` |
+| `Windows.10.MBR.amd64.BIOS` | MBR, **NTFS**, BIOS | the VirtualBox suite's `2tb.MBR.Windows.By.Itself.vdi` |
+| `Ubuntu.Windows.Dualboot.MBR.amd64.BIOS` | MBR, ext4 + NTFS, GRUB chainloading Windows, BIOS | the VirtualBox suite's `2tb.MBR.Windows.Ubuntu.DualBoot.vdi` |
+
+The VirtualBox VDIs are used directly as read-only backing files from `$QEMU_VDI_FOLDER` (default `/mnt/vdi`, mounted into the container by `run-in-container.sh`), on q35's SATA controller with an e1000 network card, as the guests were installed under VirtualBox without virtio drivers.
+
+### Cross-architecture guests
+
+Every guest also exists as `<guest>.via.<other arch>`, eg `Ubuntu.2404.amd64.EFI.via.arm64`. The disk is backed up and restored by the other architecture's Rescuezilla ISO, on a VM of that architecture with the same drive (`<vm>.Rescue.<arch>`). The restored disk is then booted on the guest's own VM with its EFI variables reset (`integration_test.py resetnvram`), as for a disk restored on one machine and moved to another. Pass the other architecture's ISO:
+
+```
+qemu/run-in-container.sh ./tests/test-qemu-guest.sh CentOS.MBR.amd64.BIOS.via.arm64 /home/rescuezilla/build/rescuezilla.arm64.stonking.iso
+qemu/run-in-container.sh ./tests/test-qemu-guest.sh Debian.13.MBR.arm64.EFI.via.amd64 /home/rescuezilla/build/rescuezilla.amd64.stonking.iso
+```
+
+### Disk layout fixtures
+
+Each backup/restore test also saves what Rescuezilla's drive query sees of the guest's disk (`scripts/capture-disk-layout.sh`) to `/qemu/shared/layouts/<guest>/`. `test/scripts/update_guest_disk_layouts.py /qemu/shared/layouts` (in the Rescuezilla app's source) imports them as fixtures for the unit test `test_guest_disk_layouts.py`.
+
 ## Adding a guest
 
-Add the guest's entries to `DRIVE_DICT`, `MACHINE_DICT` (with a unique 127.60.0.x address), `DEPLOY_DICT` and `GUEST_DICT` in `../qemu_backend.py`. Create its pre-configured OS image with `qemu/prepare-cloud-image-guest.sh` (set `PACKAGES` if the image lacks `nc`), and add a `tests/test-*.sh` calling `backup_restore_test "<guest>"`.
+Add the guest's entries to `DRIVE_DICT`, `MACHINE_DICT` (with a unique 127.60.0.x address), `DEPLOY_DICT` and `GUEST_DICT` in `../qemu_backend.py`; its cross-architecture variant is added automatically. Create its pre-configured OS image with one of the `qemu/prepare-*-guest.sh` scripts (set `PACKAGES` if a cloud image lacks `nc`), then run it with `tests/test-qemu-guest.sh`.

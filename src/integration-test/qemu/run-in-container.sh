@@ -20,6 +20,11 @@ IMAGE="${QEMU_IT_IMAGE:-rz-qemu-it.image}"
 mkdir -p "$QEMU_BASE_FOLDER"
 docker image inspect "$IMAGE" >/dev/null 2>&1 || docker build --tag "$IMAGE" "$HERE"
 
+# The VirtualBox test suite's VDIs, which the QEMU backend can use as backing files (read-only)
+QEMU_VDI_FOLDER="${QEMU_VDI_FOLDER:-/mnt/vdi}"
+VDI_ARGS=()
+[ -d "$QEMU_VDI_FOLDER" ] && VDI_ARGS=(-v "$QEMU_VDI_FOLDER":/mnt/vdi:ro)
+
 KVM_ARGS=()
 [ -e /dev/kvm ] && KVM_ARGS=(--device /dev/kvm)
 TTY_ARGS=()
@@ -27,7 +32,7 @@ TTY_ARGS=()
 
 exec docker run --rm "${TTY_ARGS[@]}" "${KVM_ARGS[@]}" --name "rz-qemu-it.$$" \
     -e INTEGRATION_TEST_BACKEND=qemu -e QEMU_BASE_FOLDER=/qemu \
-    -v "$QEMU_BASE_FOLDER":/qemu \
+    -v "$QEMU_BASE_FOLDER":/qemu "${VDI_ARGS[@]}" \
     -v "$GIT_ROOT":/home/rescuezilla \
     -v "$RZ_SSH_KEY":/root/.ssh/id_rsa:ro \
     --workdir /home/rescuezilla/src/integration-test \

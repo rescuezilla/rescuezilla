@@ -23,7 +23,9 @@ run_cmd_in_rescuezilla_vm() {
     # DANGER: Run a command within the VM. The command could be eg, restoring a backup on to /dev/sda, which can be very dangerous.
     # Notice there are two key protections against accidentally overwriting the wrong SSH server: it is connecting as the ubuntu user
     # with a pretrusted SSH key, and the careful syntax which first checks for whether the machine the command is being run on is a VM.
-    ssh -o "CheckHostIP=no" -o "StrictHostKeyChecking=no" -t $SSH_SERVER "/tmp/$CONFIGURE_VM_SCRIPT && sudo $RUN_CMD_IN_VM"
+    # Time limit, so a hung backup or restore fails the test instead of blocking it forever (eg, partimage spinning
+    # on an empty image). The default allows for slow emulated (TCG) guests.
+    timeout "${RUN_CMD_TIMEOUT_SECONDS:-5400}" ssh -o "CheckHostIP=no" -o "StrictHostKeyChecking=no" -t $SSH_SERVER "/tmp/$CONFIGURE_VM_SCRIPT && sudo $RUN_CMD_IN_VM"
     if [ $? -ne 0 ]; then
         echo "** Test failed"
         exit 1
@@ -64,6 +66,13 @@ boot_dvd() {
 check_primary_os_boots() {
     VM="$1"
     VM_CHECK_MATCH="$2"
+    # Cross-architecture guest: the disk was written by another VM (of the other architecture), so stop that VM,
+    # and boot the disk with no EFI boot entries, as a disk moved to a machine it has never been in
+    if [ -n "${RESCUE_VM_NAME:-}" ] && [ "$RESCUE_VM_NAME" != "$VM" ]; then
+        ./integration_test.py stop --vm $RESCUE_VM_NAME
+        ./integration_test.py removedvd --vm $RESCUE_VM_NAME
+        ./integration_test.py resetnvram --vm $VM || return 1
+    fi
     ./integration_test.py stop --vm $VM
     sleep 1
     ./integration_test.py removedvd --vm $VM
@@ -76,6 +85,17 @@ check_primary_os_boots() {
     CHECK_STATUS=$?
     ./integration_test.py stop --vm $VM
     return $CHECK_STATUS
+}
+
+# Save what Rescuezilla's drive query sees of the guest's disk to <shared folder>/layouts/<guest>/, as unit test
+# fixtures (see scripts/capture-disk-layout.sh). A failure here does not fail the test.
+_capture_disk_layout() {
+    TARGET_IP="$1"
+    GUEST="$2"
+    scp -o "CheckHostIP=no" -o "StrictHostKeyChecking=no" scripts/capture-disk-layout.sh "ubuntu@$TARGET_IP:/tmp/" \
+        && ssh -o "CheckHostIP=no" -o "StrictHostKeyChecking=no" "ubuntu@$TARGET_IP" \
+            "sudo /tmp/capture-disk-layout.sh /mnt/rescuezilla.shared.folder/layouts/$GUEST" \
+        || echo "** Could not capture the disk layout of $GUEST (not a test failure)"
 }
 
 _launch_backup_with_rescuezilla_cli() {
@@ -127,9 +147,10 @@ _launch_restore_with_clonezilla_cli() {
 }
 
 _stop_vm_reset_disk_and_boot_dvd() {
-    VM_NAME="$1"
-    ISO_PATH="$2"
-    ISO_CHECK_MATCH="$3"
+    # local: callers pass the guest's Rescuezilla VM, which must not overwrite their VM_NAME (the VM the guest boots on)
+    local VM_NAME="$1"
+    local ISO_PATH="$2"
+    local ISO_CHECK_MATCH="$3"
 
     ./integration_test.py stop --vm $VM_NAME
     sleep 1
@@ -181,7 +202,8 @@ restore_with_rescuezilla_cli() {
     EXIT_ON_FAILURE="$8"
 
     echo "* Testing restore of $IMAGE_NAME with Rescuezilla CLI"
-    _stop_vm_reset_disk_and_boot_dvd "$VM_NAME" "$ISO_PATH" "$ISO_CHECK_MATCH" false
+    ./integration_test.py stop --vm $VM_NAME
+    _stop_vm_reset_disk_and_boot_dvd "${RESCUE_VM_NAME:-$VM_NAME}" "$ISO_PATH" "$ISO_CHECK_MATCH" false
     _launch_restore_with_rescuezilla_cli "$TARGET_IP" "$IMAGE_NAME"
     check_primary_os_boots "$VM_NAME" "$PRIMARY_OS_CHECK_MATCH"
     _print_summary $? "$VM_INFO" "Restore attempt of $IMAGE_NAME using Rescuezilla CLI" $EXIT_ON_FAILURE
@@ -198,7 +220,8 @@ restore_with_clonezilla_cli() {
     EXIT_ON_FAILURE="$8"
 
     echo "* Testing restore of $IMAGE_NAME with Clonezilla CLI"
-    _stop_vm_reset_disk_and_boot_dvd "$VM_NAME" "$ISO_PATH" "$ISO_CHECK_MATCH" false
+    ./integration_test.py stop --vm $VM_NAME
+    _stop_vm_reset_disk_and_boot_dvd "${RESCUE_VM_NAME:-$VM_NAME}" "$ISO_PATH" "$ISO_CHECK_MATCH" false
     _launch_restore_with_clonezilla_cli "$TARGET_IP" "$IMAGE_NAME"
     check_primary_os_boots "$VM_NAME" "$PRIMARY_OS_CHECK_MATCH"
     _print_summary $? "$VM_INFO" "Restore attempt of $IMAGE_NAME using Clonezilla CLI" $EXIT_ON_FAILURE
@@ -209,6 +232,9 @@ _lookup_guest() {
     GUEST="$1"
     VM_NAME=`./integration_test.py guest --name "$GUEST" --field vm` || exit 1
     PRIMARY_OS_CHECK_MATCH=`./integration_test.py guest --name "$GUEST" --field boot_check` || exit 1
+    # The VM that boots the Rescuezilla ISO to back up and restore the guest's disk: the guest's own VM, except for
+    # a cross-architecture guest (a VM of the other architecture with the same drive)
+    RESCUE_VM_NAME=`./integration_test.py guest --name "$GUEST" --field rescue_vm` || exit 1
 }
 
 backup_restore_test() {
@@ -220,17 +246,20 @@ backup_restore_test() {
     RESCUEZILLA_IMAGE_NAME="Rescuezilla.$TEST_PREFIX.Image"
     CLONEZILLA_IMAGE_NAME="Clonezilla.$TEST_PREFIX.Image"
 
-    TARGET_IP=`./integration_test.py listip --vm $VM_NAME`
+    TARGET_IP=`./integration_test.py listip --vm $RESCUE_VM_NAME`
 
     VM_INFO="\"$VM_NAME\" ($CLONEZILLA_IMAGE_NAME and $RESCUEZILLA_IMAGE_NAME) with boot check: \"$PRIMARY_OS_CHECK_MATCH\""
     echo "* Starting backup/restore test for $VM_INFO"
 
     test_init "$VM_NAME" "$PRIMARY_OS_CHECK_MATCH" "$VM_INFO"
 
-    echo "* Boot into Rescuezilla DVD to begin tests"
-    boot_dvd "$VM_NAME" "$ISO_PATH" "$ISO_CHECK_MATCH"
+    echo "* Boot into Rescuezilla DVD to begin tests (on $RESCUE_VM_NAME)"
+    ./integration_test.py stop --vm $VM_NAME
+    boot_dvd "$RESCUE_VM_NAME" "$ISO_PATH" "$ISO_CHECK_MATCH"
 
     _launch_backup_with_rescuezilla_cli "$TARGET_IP" "$RESCUEZILLA_IMAGE_NAME"
+    # After the first backup, which has mounted the shared folder
+    _capture_disk_layout "$TARGET_IP" "$TEST_PREFIX"
     _launch_backup_with_clonezilla_cli "$TARGET_IP" "$CLONEZILLA_IMAGE_NAME"
 
     restore_with_rescuezilla_cli "$VM_NAME" "$ISO_PATH" "$ISO_CHECK_MATCH" "$TARGET_IP" "$RESCUEZILLA_IMAGE_NAME" "$PRIMARY_OS_CHECK_MATCH" "$VM_INFO" "true"
