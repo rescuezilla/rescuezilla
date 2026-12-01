@@ -144,18 +144,39 @@ log "Kernel cmdline: $(cat "$TFTP_DIR/cmdline.txt")"
 
 # ---- 2. Boot Rescuezilla ----
 netboot_on
-if sd_ssh_up; then
-    log "Rebooting the Pi from its SD OS into netbooted Rescuezilla"
-    "${SD_SSH[@]}" "sudo systemctl reboot" || true
-elif rz_ssh_up; then
-    log "Pi is already in a Rescuezilla session; rebooting it so it boots the freshly staged ISO"
-    rz "sudo systemctl reboot" || true
-else
-    fail "Pi is unreachable (neither its SD OS nor Rescuezilla answers). Power-cycle it and re-run."
-fi
-sleep 15
-wait_for "Rescuezilla query server on $RPI_IP:9999 to report '$ISO_CHECK_MATCH'" "$BOOT_TIMEOUT_SECONDS" \
-    rz_query_server_matches \
+# Reboot into netbooted Rescuezilla. The Pi's bootloader occasionally skips the network boot and boots its SD OS
+# (no PXE request in dnsmasq.log): when the SD OS answers again, reboot again (at most 2 retries).
+boot_rescuezilla() {
+    local attempt start
+    for attempt in 1 2 3; do
+        if sd_ssh_up; then
+            log "Rebooting the Pi from its SD OS into netbooted Rescuezilla (attempt $attempt)"
+            "${SD_SSH[@]}" "sudo systemctl reboot" || true
+        elif rz_ssh_up; then
+            log "Pi is already in a Rescuezilla session; rebooting it so it boots the freshly staged ISO"
+            rz "sudo systemctl reboot" || true
+        else
+            fail "Pi is unreachable (neither its SD OS nor Rescuezilla answers). Power-cycle it and re-run."
+        fi
+        sleep 15
+        start=$SECONDS
+        log "Waiting up to ${BOOT_TIMEOUT_SECONDS}s for: Rescuezilla query server on $RPI_IP:9999 to report '$ISO_CHECK_MATCH'"
+        while [ $((SECONDS - start)) -lt "$BOOT_TIMEOUT_SECONDS" ]; do
+            if rz_query_server_matches >/dev/null 2>&1; then
+                log "Ready after $((SECONDS - start))s: Rescuezilla query server"
+                return 0
+            fi
+            if [ $((SECONDS - start)) -gt 20 ] && sd_ssh_up >/dev/null 2>&1; then
+                log "WARNING: the Pi skipped the network boot and booted its SD OS (attempt $attempt)"
+                continue 2
+            fi
+            sleep 5
+        done
+        return 1
+    done
+    return 1
+}
+boot_rescuezilla \
     || fail "Rescuezilla did not come up. Check $NETBOOT_BASE/log/dnsmasq.log for TFTP progress; power-cycle the Pi."
 wait_for "SSH as ubuntu@$RPI_IP" 120 rz_ssh_up || fail "Query server is up but SSH is not"
 rz "uname -r; lsblk -o NAME,SIZE,FSTYPE,LABEL /dev/$RPI_DISK"
