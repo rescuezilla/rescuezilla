@@ -25,7 +25,7 @@ run_cmd_in_rescuezilla_vm() {
     # with a pretrusted SSH key, and the careful syntax which first checks for whether the machine the command is being run on is a VM.
     # Time limit, so a hung backup or restore fails the test instead of blocking it forever (eg, partimage spinning
     # on an empty image). The default allows for slow emulated (TCG) guests.
-    timeout "${RUN_CMD_TIMEOUT_SECONDS:-5400}" ssh -o "CheckHostIP=no" -o "StrictHostKeyChecking=no" -t $SSH_SERVER "/tmp/$CONFIGURE_VM_SCRIPT && sudo $RUN_CMD_IN_VM"
+    timeout --foreground "${RUN_CMD_TIMEOUT_SECONDS:-5400}" ssh -o "CheckHostIP=no" -o "StrictHostKeyChecking=no" -t $SSH_SERVER "/tmp/$CONFIGURE_VM_SCRIPT && sudo $RUN_CMD_IN_VM"
     if [ $? -ne 0 ]; then
         echo "** Test failed"
         exit 1
@@ -68,12 +68,12 @@ check_primary_os_boots() {
     VM_CHECK_MATCH="$2"
     # Cross-architecture guest: the disk was written by another VM (of the other architecture), so stop that VM,
     # and boot the disk with no EFI boot entries, as a disk moved to a machine it has never been in
+    ./integration_test.py stop --vm $VM
     if [ -n "${RESCUE_VM_NAME:-}" ] && [ "$RESCUE_VM_NAME" != "$VM" ]; then
         ./integration_test.py stop --vm $RESCUE_VM_NAME
         ./integration_test.py removedvd --vm $RESCUE_VM_NAME
         ./integration_test.py resetnvram --vm $VM || return 1
     fi
-    ./integration_test.py stop --vm $VM
     sleep 1
     ./integration_test.py removedvd --vm $VM
     if [ $? -ne 0 ]; then
@@ -93,7 +93,7 @@ _capture_disk_layout() {
     TARGET_IP="$1"
     GUEST="$2"
     scp -o "CheckHostIP=no" -o "StrictHostKeyChecking=no" scripts/capture-disk-layout.sh "ubuntu@$TARGET_IP:/tmp/" \
-        && ssh -o "CheckHostIP=no" -o "StrictHostKeyChecking=no" "ubuntu@$TARGET_IP" \
+        && timeout --foreground 300 ssh -o "CheckHostIP=no" -o "StrictHostKeyChecking=no" "ubuntu@$TARGET_IP" \
             "sudo /tmp/capture-disk-layout.sh /mnt/rescuezilla.shared.folder/layouts/$GUEST" \
         || echo "** Could not capture the disk layout of $GUEST (not a test failure)"
 }
@@ -258,9 +258,9 @@ backup_restore_test() {
     boot_dvd "$RESCUE_VM_NAME" "$ISO_PATH" "$ISO_CHECK_MATCH"
 
     _launch_backup_with_rescuezilla_cli "$TARGET_IP" "$RESCUEZILLA_IMAGE_NAME"
-    # After the first backup, which has mounted the shared folder
-    _capture_disk_layout "$TARGET_IP" "$TEST_PREFIX"
     _launch_backup_with_clonezilla_cli "$TARGET_IP" "$CLONEZILLA_IMAGE_NAME"
+    # After both backups (so os-prober cannot change what either one sees), while the shared folder is mounted
+    _capture_disk_layout "$TARGET_IP" "$TEST_PREFIX"
 
     restore_with_rescuezilla_cli "$VM_NAME" "$ISO_PATH" "$ISO_CHECK_MATCH" "$TARGET_IP" "$RESCUEZILLA_IMAGE_NAME" "$PRIMARY_OS_CHECK_MATCH" "$VM_INFO" "true"
     restore_with_rescuezilla_cli "$VM_NAME" "$ISO_PATH" "$ISO_CHECK_MATCH" "$TARGET_IP" "$CLONEZILLA_IMAGE_NAME" "$PRIMARY_OS_CHECK_MATCH" "$VM_INFO" "true"

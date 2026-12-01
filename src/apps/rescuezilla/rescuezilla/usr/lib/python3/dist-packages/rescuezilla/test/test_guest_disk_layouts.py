@@ -42,9 +42,13 @@ FIXTURE_DIR = os.path.join(
 )
 
 
+# Fixture files that may be absent (a missing one is read as empty output); every other one must be present
+OPTIONAL_FILES = ("os-prober.txt", "parted.stderr.txt", "sfdisk.stderr.txt")
+
+
 def _read(folder, name):
     path = os.path.join(folder, name)
-    if not os.path.exists(path):
+    if not os.path.exists(path) and name in OPTIONAL_FILES:
         return ""
     with open(path, encoding="utf-8") as f:
         return f.read()

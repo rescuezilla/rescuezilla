@@ -21,8 +21,14 @@ mkdir -p "$LOG_DIR"
 cd "$HERE/.."
 
 if [ "${1:-}" = all ]; then
-    set -- $(qemu/run-in-container.sh ./integration_test.py listguest)
+    # No TTY (docker run -it would end every line with CRLF)
+    set -- $(qemu/run-in-container.sh ./integration_test.py listguest </dev/null | tr -d '\r')
 fi
+if [ $# -eq 0 ]; then
+    echo "No guests to run" >&2
+    exit 1
+fi
+mkdir -p "$LOG_DIR/locks"
 
 run_one() {
     local guest="$1" arch iso log
@@ -34,12 +40,17 @@ run_one() {
     esac
     [ "$arch" = amd64 ] && iso="$AMD64_ISO" || iso="$ARM64_ISO"
     log="$LOG_DIR/$guest.log"
+    # A guest and its cross-architecture variant ("<guest>.via.<arch>") share a VM and its drive, which the separate
+    # containers cannot see each other using: hold a lock per base guest for the test and its cleanup
+    exec {lock}> "$LOG_DIR/locks/${guest%.via.*}.lock"
+    flock "$lock"
     echo "START $guest ($arch ISO)"
-    qemu/run-in-container.sh ./tests/test-qemu-guest.sh "$guest" "$iso" "Ubuntu 26.10" > "$log" 2>&1
+    qemu/run-in-container.sh ./tests/test-qemu-guest.sh "$guest" "$iso" "Ubuntu 26.10" > "$log" 2>&1 </dev/null
     local rc=$?
     # Free the space: the guest's backup images, and its drive (the restored disk, often as large as the guest's disk)
     qemu/run-in-container.sh sh -c "rm -rf /qemu/shared/Rescuezilla.$guest.Image /qemu/shared/Clonezilla.$guest.Image; \
-        vm=\$(./integration_test.py guest --name $guest --field vm) && ./integration_test.py reset --vm \$vm >/dev/null"
+        vm=\$(./integration_test.py guest --name $guest --field vm) && ./integration_test.py reset --vm \$vm >/dev/null" </dev/null
+    exec {lock}>&-
     local passed failed
     passed=$(grep -ac '^::notice Test success' "$log")
     failed=$(grep -ac '^::error Test failed' "$log")
@@ -47,9 +58,11 @@ run_one() {
         echo "PASS $guest ($passed checks)"
     else
         echo "FAIL $guest (exit $rc, $passed passed, $failed failed): $log"
+        return 1
     fi
 }
 export -f run_one
 export AMD64_ISO ARM64_ISO LOG_DIR
 
+# Exits 123 (from xargs) if any guest failed
 printf '%s\n' "$@" | xargs -P "${PARALLEL:-4}" -I{} bash -c 'run_one "$@"' _ {}

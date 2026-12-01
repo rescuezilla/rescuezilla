@@ -32,6 +32,7 @@ TTY_ARGS=()
 
 exec docker run --rm "${TTY_ARGS[@]}" "${KVM_ARGS[@]}" --name "rz-qemu-it.$$" \
     -e INTEGRATION_TEST_BACKEND=qemu -e QEMU_BASE_FOLDER=/qemu \
+    -e RUN_CMD_TIMEOUT_SECONDS -e QEMU_CHECK_TIMEOUT -e QEMU_ACCEL \
     -v "$QEMU_BASE_FOLDER":/qemu "${VDI_ARGS[@]}" \
     -v "$GIT_ROOT":/home/rescuezilla \
     -v "$RZ_SSH_KEY":/root/.ssh/id_rsa:ro \
