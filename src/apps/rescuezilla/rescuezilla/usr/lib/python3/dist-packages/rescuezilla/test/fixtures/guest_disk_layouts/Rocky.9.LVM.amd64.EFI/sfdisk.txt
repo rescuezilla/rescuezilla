@@ -1,0 +1,12 @@
+label: gpt
+label-id: 481C9E01-E33D-49F9-AEB2-E8917CA2CB8C
+device: /dev/sda
+unit: sectors
+first-lba: 34
+last-lba: 20971486
+sector-size: 512
+
+/dev/sda1 : start=        2048, size=        4096, type=21686148-6449-6E6F-744E-656564454649, uuid=941AC8B1-0625-4BB6-A93B-30BC57E251CC, name="p.legacy"
+/dev/sda2 : start=        6144, size=      204800, type=C12A7328-F81F-11D2-BA4B-00A0C93EC93B, uuid=79C18768-1B42-4BEF-B29A-3EAA7C9B7D72, name="p.UEFI"
+/dev/sda3 : start=      210944, size=     2048000, type=BC13C2FF-59E6-4262-A352-B275FD6F7172, uuid=AE14DB74-BF47-4836-89ED-B52E13A188DA, name="p.lxboot"
+/dev/sda4 : start=     2258944, size=    18712543, type=4F68BCE3-E8CD-4DB1-96E7-FBCAF984B709, uuid=6E805543-ED8C-41BF-B76D-742E7CDB75AF, name="p.lxlvm"

@@ -1,0 +1,1 @@
+{"/dev/sda": {"partition_table": "gpt", "filesystems": {"/dev/sda1": "vfat", "/dev/sda2": "", "/dev/sda3": "", "/dev/sda4": "ufs"}}}

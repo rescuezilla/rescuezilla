@@ -1,0 +1,3 @@
+/dev/sda: PTUUID="1353fea6-cf0a-49cb-8fe6-b9846cfafe34" PTTYPE="gpt"
+/dev/sda1: SEC_TYPE="msdos" LABEL_FATBOOT="EFI" LABEL="EFI" UUID="E9A8-37B4" BLOCK_SIZE="512" TYPE="vfat" PARTLABEL="p.UEFI" PARTUUID="4943f848-cb1f-40ec-ad90-d7a919fa1bea"
+/dev/sda2: LABEL="fedora" UUID="d751d330-1a8f-4e36-a511-d727edf3dbca" UUID_SUB="eb36937c-d657-4dc6-96b0-59393fd1d534" BLOCK_SIZE="4096" TYPE="btrfs" PARTLABEL="p.lxroot" PARTUUID="42638fde-2de4-41b0-8be5-bded98b15563"

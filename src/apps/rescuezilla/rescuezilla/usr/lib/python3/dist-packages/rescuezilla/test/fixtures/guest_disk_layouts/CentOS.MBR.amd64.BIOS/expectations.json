@@ -1,0 +1,1 @@
+{"/dev/sda": {"partition_table": "msdos", "filesystems": {"/dev/sda1": "ext4", "/dev/sda2": "LVM2_member"}}, "/dev/mapper/cl-swap": {"partition_table": null, "filesystems": {"/dev/mapper/cl-swap": "swap"}}, "/dev/mapper/cl-root": {"partition_table": null, "filesystems": {"/dev/mapper/cl-root": "xfs"}}}

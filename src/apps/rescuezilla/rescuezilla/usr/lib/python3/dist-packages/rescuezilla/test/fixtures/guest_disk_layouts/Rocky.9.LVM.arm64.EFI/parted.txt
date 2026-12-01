@@ -1,0 +1,11 @@
+Model: QEMU QEMU HARDDISK (scsi)
+Disk /dev/sda: 12884901888B
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+Disk Flags: 
+
+Number  Start        End           Size         File system  Name      Flags
+ 1      1048576B     105906175B    104857600B   fat16        p.UEFI    boot, esp
+ 2      105906176B   1154482175B   1048576000B  xfs          p.lxboot  bls_boot
+ 3      1154482176B  10737401343B  9582919168B               p.lxlvm
+

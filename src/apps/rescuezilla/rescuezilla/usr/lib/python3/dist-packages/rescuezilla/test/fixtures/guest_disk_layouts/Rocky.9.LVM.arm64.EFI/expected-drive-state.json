@@ -1,0 +1,60 @@
+{
+  "/dev/sda": {
+    "partition_table": "gpt",
+    "has_raid_member_filesystem": false,
+    "model": "QEMU QEMU HARDDISK (scsi)",
+    "serial": "hd0",
+    "capacity": 12884901888,
+    "type": "disk",
+    "flags": " ",
+    "logical_sector_size": 512,
+    "physical_sector_size": 512,
+    "partitions": {
+      "/dev/sda1": {
+        "size": 104857600,
+        "filesystem": "vfat",
+        "uuid": "34E3-1DA1",
+        "label": "EFI",
+        "flags": "boot, esp",
+        "type": "part",
+        "start": 1048576,
+        "end": 105906175
+      },
+      "/dev/sda2": {
+        "size": 1048576000,
+        "filesystem": "xfs",
+        "uuid": "cecfce31-7030-442b-9dc7-fb29b4bb1df6",
+        "label": "BOOT",
+        "flags": "bls_boot",
+        "type": "part",
+        "start": 105906176,
+        "end": 1154482175
+      },
+      "/dev/sda3": {
+        "size": 9582919168,
+        "filesystem": "LVM2_member",
+        "uuid": "2bpS88-iWB6-YrUT-3TuL-16Xr-6SEc-dNTWcq",
+        "flags": "",
+        "type": "part",
+        "start": 1154482176,
+        "end": 10737401343
+      }
+    }
+  },
+  "/dev/mapper/rocky-lvroot": {
+    "partition_table": null,
+    "has_raid_member_filesystem": false,
+    "model": null,
+    "serial": null,
+    "capacity": 9437184000,
+    "type": "lvm",
+    "partitions": {
+      "/dev/mapper/rocky-lvroot": {
+        "size": 9437184000,
+        "filesystem": "xfs",
+        "uuid": "33a0ea51-e088-496f-900b-e50e16373c5f",
+        "label": "rocky"
+      }
+    }
+  }
+}

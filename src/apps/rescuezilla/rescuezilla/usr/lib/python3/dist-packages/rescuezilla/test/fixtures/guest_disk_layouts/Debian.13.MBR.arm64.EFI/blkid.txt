@@ -1,0 +1,3 @@
+/dev/sda: PTUUID="7ae3a07e" PTTYPE="dos"
+/dev/sda1: SEC_TYPE="msdos" UUID="573A-E5CE" BLOCK_SIZE="512" TYPE="vfat" PARTUUID="7ae3a07e-01"
+/dev/sda2: UUID="c7fa0ab0-f391-414a-9e65-bc301d94244b" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="7ae3a07e-02"

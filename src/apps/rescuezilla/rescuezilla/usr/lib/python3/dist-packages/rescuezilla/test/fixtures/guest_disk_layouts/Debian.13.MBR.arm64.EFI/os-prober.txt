@@ -1,0 +1,1 @@
+/dev/sda2:Debian GNU/Linux 13 (trixie):Debian:linux

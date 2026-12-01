@@ -1,0 +1,6 @@
+/dev/sda: PTUUID="481c9e01-e33d-49f9-aeb2-e8917ca2cb8c" PTTYPE="gpt"
+/dev/sda1: PARTLABEL="p.legacy" PARTUUID="941ac8b1-0625-4bb6-a93b-30bc57e251cc"
+/dev/sda2: SEC_TYPE="msdos" LABEL_FATBOOT="EFI" LABEL="EFI" UUID="EC04-E03C" BLOCK_SIZE="512" TYPE="vfat" PARTLABEL="p.UEFI" PARTUUID="79c18768-1b42-4bef-b29a-3eaa7c9b7d72"
+/dev/sda3: LABEL="BOOT" UUID="bf561be7-f6f0-475f-9a36-6be64b1a82dd" BLOCK_SIZE="512" TYPE="xfs" PARTLABEL="p.lxboot" PARTUUID="ae14db74-bf47-4836-89ed-b52e13a188da"
+/dev/sda4: UUID="0SCvzB-mCn7-Hxte-Ooft-o2bZ-R9S0-o5KdbV" TYPE="LVM2_member" PARTLABEL="p.lxlvm" PARTUUID="6e805543-ed8c-41bf-b76d-742e7cdb75af"
+/dev/mapper/rocky-lvroot: LABEL="rocky" UUID="2164ede9-3ad9-444e-b1c1-ea9312928237" BLOCK_SIZE="512" TYPE="xfs"

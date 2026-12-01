@@ -1,0 +1,40 @@
+{
+  "/dev/sda": {
+    "partition_table": "gpt",
+    "has_raid_member_filesystem": false,
+    "model": "QEMU QEMU HARDDISK (scsi)",
+    "serial": "hd0",
+    "capacity": 10737418240,
+    "type": "disk",
+    "flags": " ",
+    "logical_sector_size": 512,
+    "physical_sector_size": 512,
+    "partitions": {
+      "/dev/sda1": {
+        "size": 536870912,
+        "filesystem": "vfat",
+        "uuid": "A619-8D78",
+        "label": "EFI",
+        "flags": "boot, esp",
+        "type": "part",
+        "start": 1048576,
+        "end": 537919487
+      },
+      "/dev/sda2": {
+        "size": 10199481856,
+        "filesystem": "xfs",
+        "uuid": "c9d192fa-0f3d-475e-7f85-2888ad38991b",
+        "label": "ROOT",
+        "flags": "",
+        "os_bootloader": {
+          "os_description": "openSUSE Tumbleweed",
+          "os_label": "openSUSE",
+          "os_type": "linux"
+        },
+        "type": "part",
+        "start": 537919488,
+        "end": 10737401343
+      }
+    }
+  }
+}

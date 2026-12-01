@@ -1,0 +1,5 @@
+/dev/sda: PTUUID="52c7e4ee" PTTYPE="dos"
+/dev/sda1: UUID="75a460dc-7968-4391-ad99-2c9112e8d301" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="52c7e4ee-01"
+/dev/sda2: UUID="N1kMfD-1i8G-M0hV-olxp-5EEW-4vX9-wqUMGx" TYPE="LVM2_member" PARTUUID="52c7e4ee-02"
+/dev/mapper/cl-swap: UUID="fe6a6057-021f-46ef-b5b6-13042a1afc26" TYPE="swap"
+/dev/mapper/cl-root: UUID="cf005336-1e5f-4bea-8ce3-cc6d5fa28df9" BLOCK_SIZE="512" TYPE="xfs"

@@ -1,0 +1,35 @@
+{
+   "blockdevices": [
+      {
+         "kname": "/dev/sda",
+         "name": "/dev/sda",
+         "size": 8589934592,
+         "type": "disk",
+         "fstype": null,
+         "mountpoint": null,
+         "model": "QEMU HARDDISK",
+         "serial": "hd0",
+         "children": [
+            {
+               "kname": "/dev/sda1",
+               "name": "/dev/sda1",
+               "size": 510656512,
+               "type": "part",
+               "fstype": "vfat",
+               "mountpoint": null,
+               "model": null,
+               "serial": null
+            },{
+               "kname": "/dev/sda2",
+               "name": "/dev/sda2",
+               "size": 8077180928,
+               "type": "part",
+               "fstype": "ext4",
+               "mountpoint": null,
+               "model": null,
+               "serial": null
+            }
+         ]
+      }
+   ]
+}

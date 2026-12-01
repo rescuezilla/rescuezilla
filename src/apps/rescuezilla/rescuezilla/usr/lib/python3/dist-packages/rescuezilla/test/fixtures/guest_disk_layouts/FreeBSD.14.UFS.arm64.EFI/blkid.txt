@@ -1,0 +1,5 @@
+/dev/sda: PTUUID="a43ef86e-a860-11f1-3fe7-9181628e1ee9" PTTYPE="gpt"
+/dev/sda1: LABEL_FATBOOT="EFISYS" LABEL="EFISYS" UUID="C68D-1318" BLOCK_SIZE="512" TYPE="vfat" PARTLABEL="efiesp" PARTUUID="a43edf46-a860-11f1-067b-ff9d86f8dced"
+/dev/sda2: PARTLABEL="swapfs" PARTUUID="a43edf5a-a860-11f1-1d08-61407e6af4da"
+/dev/sda3: PARTLABEL="config-drive" PARTUUID="a43edf64-a860-11f1-17a5-d14fff7c5968"
+/dev/sda4: LABEL="rootfs" UUID="6a9aaf994ec6a72b" BLOCK_SIZE="4096" TYPE="ufs" PARTLABEL="rootfs" PARTUUID="a43edf64-a860-11f1-0432-f1d3b03b0818"

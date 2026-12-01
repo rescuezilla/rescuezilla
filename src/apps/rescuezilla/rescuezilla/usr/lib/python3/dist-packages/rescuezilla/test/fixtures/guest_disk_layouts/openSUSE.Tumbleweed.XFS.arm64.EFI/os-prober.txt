@@ -1,0 +1,1 @@
+/dev/sda2:openSUSE Tumbleweed:openSUSE:linux

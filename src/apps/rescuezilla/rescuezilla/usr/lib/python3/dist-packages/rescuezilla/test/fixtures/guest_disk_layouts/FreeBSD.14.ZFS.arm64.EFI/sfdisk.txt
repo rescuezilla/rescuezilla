@@ -1,0 +1,12 @@
+label: gpt
+label-id: F14D5FE2-A860-11F1-3FE7-9181628E1EE9
+device: /dev/sda
+unit: sectors
+first-lba: 34
+last-lba: 16777175
+sector-size: 512
+
+/dev/sda1 : start=          34, size=       66584, type=C12A7328-F81F-11D2-BA4B-00A0C93EC93B, uuid=F14D43FE-A860-11F1-067B-FF9D86F8DCED, name="efiesp"
+/dev/sda2 : start=       66618, size=     2097152, type=516E7CB5-6ECF-11D6-8FF8-00022D09712B, uuid=F14D4412-A860-11F1-1D08-61407E6AF4DA, name="swapfs"
+/dev/sda3 : start=     2163770, size=        2048, type=516E7CB4-6ECF-11D6-8FF8-00022D09712B, uuid=F14D4412-A860-11F1-17A5-D14FFF7C5968, name="config-drive"
+/dev/sda4 : start=     2165818, size=    14611358, type=516E7CBA-6ECF-11D6-8FF8-00022D09712B, uuid=F14D4412-A860-11F1-0432-F1D3B03B0818, name="rootfs"

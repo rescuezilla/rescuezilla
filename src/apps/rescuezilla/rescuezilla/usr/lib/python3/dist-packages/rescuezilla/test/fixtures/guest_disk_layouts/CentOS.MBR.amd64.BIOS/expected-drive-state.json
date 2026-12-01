@@ -1,0 +1,63 @@
+{
+  "/dev/sda": {
+    "partition_table": "msdos",
+    "has_raid_member_filesystem": false,
+    "model": "ATA QEMU HARDDISK (scsi)",
+    "serial": "QM00001",
+    "capacity": 17179869184,
+    "type": "disk",
+    "flags": " ",
+    "logical_sector_size": 512,
+    "physical_sector_size": 512,
+    "partitions": {
+      "/dev/sda1": {
+        "size": 1073741824,
+        "filesystem": "ext4",
+        "uuid": "75a460dc-7968-4391-ad99-2c9112e8d301",
+        "flags": "boot",
+        "type": "primary",
+        "start": 1048576,
+        "end": 1074790399
+      },
+      "/dev/sda2": {
+        "size": 16105078784,
+        "filesystem": "LVM2_member",
+        "uuid": "N1kMfD-1i8G-M0hV-olxp-5EEW-4vX9-wqUMGx",
+        "flags": "lvm",
+        "type": "primary",
+        "start": 1074790400,
+        "end": 17179869183
+      }
+    }
+  },
+  "/dev/mapper/cl-swap": {
+    "partition_table": null,
+    "has_raid_member_filesystem": false,
+    "model": null,
+    "serial": null,
+    "capacity": 1719664640,
+    "type": "lvm",
+    "partitions": {
+      "/dev/mapper/cl-swap": {
+        "size": 1719664640,
+        "filesystem": "swap",
+        "uuid": "fe6a6057-021f-46ef-b5b6-13042a1afc26"
+      }
+    }
+  },
+  "/dev/mapper/cl-root": {
+    "partition_table": null,
+    "has_raid_member_filesystem": false,
+    "model": null,
+    "serial": null,
+    "capacity": 14382268416,
+    "type": "lvm",
+    "partitions": {
+      "/dev/mapper/cl-root": {
+        "size": 14382268416,
+        "filesystem": "xfs",
+        "uuid": "cf005336-1e5f-4bea-8ce3-cc6d5fa28df9"
+      }
+    }
+  }
+}

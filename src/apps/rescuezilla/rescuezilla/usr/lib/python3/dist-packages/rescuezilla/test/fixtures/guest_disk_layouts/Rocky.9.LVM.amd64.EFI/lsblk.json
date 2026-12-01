@@ -1,0 +1,65 @@
+{
+   "blockdevices": [
+      {
+         "kname": "/dev/sda",
+         "name": "/dev/sda",
+         "size": 12884901888,
+         "type": "disk",
+         "fstype": null,
+         "mountpoint": null,
+         "model": "QEMU HARDDISK",
+         "serial": "hd0",
+         "children": [
+            {
+               "kname": "/dev/sda1",
+               "name": "/dev/sda1",
+               "size": 2097152,
+               "type": "part",
+               "fstype": null,
+               "mountpoint": null,
+               "model": null,
+               "serial": null
+            },{
+               "kname": "/dev/sda2",
+               "name": "/dev/sda2",
+               "size": 104857600,
+               "type": "part",
+               "fstype": "vfat",
+               "mountpoint": null,
+               "model": null,
+               "serial": null
+            },{
+               "kname": "/dev/sda3",
+               "name": "/dev/sda3",
+               "size": 1048576000,
+               "type": "part",
+               "fstype": "xfs",
+               "mountpoint": null,
+               "model": null,
+               "serial": null
+            },{
+               "kname": "/dev/sda4",
+               "name": "/dev/sda4",
+               "size": 9580822016,
+               "type": "part",
+               "fstype": "LVM2_member",
+               "mountpoint": null,
+               "model": null,
+               "serial": null,
+               "children": [
+                  {
+                     "kname": "/dev/dm-0",
+                     "name": "/dev/mapper/rocky-lvroot",
+                     "size": 9437184000,
+                     "type": "lvm",
+                     "fstype": "xfs",
+                     "mountpoint": null,
+                     "model": null,
+                     "serial": null
+                  }
+               ]
+            }
+         ]
+      }
+   ]
+}

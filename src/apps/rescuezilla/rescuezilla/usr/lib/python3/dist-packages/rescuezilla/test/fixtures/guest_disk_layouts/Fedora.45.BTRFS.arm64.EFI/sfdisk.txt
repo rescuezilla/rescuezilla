@@ -1,0 +1,10 @@
+label: gpt
+label-id: 1353FEA6-CF0A-49CB-8FE6-B9846CFAFE34
+device: /dev/sda
+unit: sectors
+first-lba: 34
+last-lba: 20971486
+sector-size: 512
+
+/dev/sda1 : start=        2048, size=      204800, type=C12A7328-F81F-11D2-BA4B-00A0C93EC93B, uuid=4943F848-CB1F-40EC-AD90-D7A919FA1BEA, name="p.UEFI"
+/dev/sda2 : start=      206848, size=    20762624, type=B921B045-1DF0-41C3-AF44-4C6F280D3FAE, uuid=42638FDE-2DE4-41B0-8BE5-BDED98B15563, name="p.lxroot"

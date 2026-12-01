@@ -1,0 +1,10 @@
+Model: QEMU QEMU HARDDISK (scsi)
+Disk /dev/sda: 8589934592B
+Sector size (logical/physical): 512B/512B
+Partition Table: msdos
+Disk Flags: 
+
+Number  Start       End          Size         Type     File system  Flags
+ 1      1048576B    511705087B   510656512B   primary  fat16        esp
+ 2      511705088B  8588886015B  8077180928B  primary  ext4
+

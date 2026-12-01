@@ -1,0 +1,2 @@
+GPT PMBR size mismatch (20971519 != 25165823) will be corrected by write.
+The backup GPT table is not on the end of the device.

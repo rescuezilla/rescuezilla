@@ -1,0 +1,56 @@
+{
+   "blockdevices": [
+      {
+         "kname": "/dev/sda",
+         "name": "/dev/sda",
+         "size": 17179869184,
+         "type": "disk",
+         "fstype": null,
+         "mountpoint": null,
+         "model": "QEMU HARDDISK",
+         "serial": "QM00001",
+         "children": [
+            {
+               "kname": "/dev/sda1",
+               "name": "/dev/sda1",
+               "size": 1073741824,
+               "type": "part",
+               "fstype": "ext4",
+               "mountpoint": null,
+               "model": null,
+               "serial": null
+            },{
+               "kname": "/dev/sda2",
+               "name": "/dev/sda2",
+               "size": 16105078784,
+               "type": "part",
+               "fstype": "LVM2_member",
+               "mountpoint": null,
+               "model": null,
+               "serial": null,
+               "children": [
+                  {
+                     "kname": "/dev/dm-0",
+                     "name": "/dev/mapper/cl-swap",
+                     "size": 1719664640,
+                     "type": "lvm",
+                     "fstype": "swap",
+                     "mountpoint": null,
+                     "model": null,
+                     "serial": null
+                  },{
+                     "kname": "/dev/dm-1",
+                     "name": "/dev/mapper/cl-root",
+                     "size": 14382268416,
+                     "type": "lvm",
+                     "fstype": "xfs",
+                     "mountpoint": null,
+                     "model": null,
+                     "serial": null
+                  }
+               ]
+            }
+         ]
+      }
+   ]
+}

@@ -1,0 +1,56 @@
+{
+  "/dev/sda": {
+    "partition_table": "gpt",
+    "has_raid_member_filesystem": false,
+    "model": "QEMU QEMU HARDDISK (scsi)",
+    "serial": "hd0",
+    "capacity": 8589934592,
+    "type": "disk",
+    "flags": " ",
+    "logical_sector_size": 512,
+    "physical_sector_size": 512,
+    "partitions": {
+      "/dev/sda1": {
+        "size": 34091008,
+        "filesystem": "vfat",
+        "uuid": "C68D-1318",
+        "label": "EFISYS",
+        "flags": "boot, esp",
+        "type": "part",
+        "start": 17408,
+        "end": 34108415
+      },
+      "/dev/sda2": {
+        "size": 1073741824,
+        "filesystem": "",
+        "flags": "",
+        "type": "part",
+        "start": 34108416,
+        "end": 1107850239
+      },
+      "/dev/sda3": {
+        "size": 1048576,
+        "filesystem": "",
+        "flags": "",
+        "type": "part",
+        "start": 1107850240,
+        "end": 1108898815
+      },
+      "/dev/sda4": {
+        "size": 7481015296,
+        "filesystem": "ufs",
+        "uuid": "6a9aaf994ec6a72b",
+        "label": "rootfs",
+        "flags": "",
+        "os_bootloader": {
+          "os_description": "unknown Linux distribution",
+          "os_label": "Linux",
+          "os_type": "linux"
+        },
+        "type": "part",
+        "start": 1108898816,
+        "end": 8589914111
+      }
+    }
+  }
+}

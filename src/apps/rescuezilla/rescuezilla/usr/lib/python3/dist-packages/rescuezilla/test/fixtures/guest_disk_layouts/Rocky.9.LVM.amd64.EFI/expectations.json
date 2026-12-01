@@ -1,0 +1,1 @@
+{"/dev/sda": {"partition_table": "gpt", "filesystems": {"/dev/sda1": "", "/dev/sda2": "vfat", "/dev/sda3": "xfs", "/dev/sda4": "LVM2_member"}}, "/dev/mapper/rocky-lvroot": {"partition_table": null, "filesystems": {"/dev/mapper/rocky-lvroot": "xfs"}}}

@@ -1,0 +1,1 @@
+/dev/sda1:Ubuntu 24.04.5 LTS (24.04):Ubuntu:linux

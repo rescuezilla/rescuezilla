@@ -1,0 +1,38 @@
+{
+  "/dev/sda": {
+    "partition_table": "msdos",
+    "has_raid_member_filesystem": false,
+    "model": "QEMU QEMU HARDDISK (scsi)",
+    "serial": "hd0",
+    "capacity": 8589934592,
+    "type": "disk",
+    "flags": " ",
+    "logical_sector_size": 512,
+    "physical_sector_size": 512,
+    "partitions": {
+      "/dev/sda1": {
+        "size": 510656512,
+        "filesystem": "vfat",
+        "uuid": "573A-E5CE",
+        "flags": "esp",
+        "type": "primary",
+        "start": 1048576,
+        "end": 511705087
+      },
+      "/dev/sda2": {
+        "size": 8077180928,
+        "filesystem": "ext4",
+        "uuid": "c7fa0ab0-f391-414a-9e65-bc301d94244b",
+        "flags": "",
+        "os_bootloader": {
+          "os_description": "Debian GNU/Linux 13 (trixie)",
+          "os_label": "Debian",
+          "os_type": "linux"
+        },
+        "type": "primary",
+        "start": 511705088,
+        "end": 8588886015
+      }
+    }
+  }
+}

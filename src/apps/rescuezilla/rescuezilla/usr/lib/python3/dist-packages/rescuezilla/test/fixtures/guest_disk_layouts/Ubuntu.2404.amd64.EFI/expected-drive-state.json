@@ -1,0 +1,58 @@
+{
+  "/dev/sda": {
+    "partition_table": "gpt",
+    "has_raid_member_filesystem": false,
+    "model": "QEMU QEMU HARDDISK (scsi)",
+    "serial": "hd0",
+    "capacity": 8589934592,
+    "type": "disk",
+    "flags": " ",
+    "logical_sector_size": 512,
+    "physical_sector_size": 512,
+    "partitions": {
+      "/dev/sda1": {
+        "size": 7515127296,
+        "filesystem": "ext4",
+        "uuid": "59134bd0-a76f-4ea0-8e4a-770b2e1eafc2",
+        "label": "cloudimg-rootfs",
+        "flags": "",
+        "os_bootloader": {
+          "os_description": "Ubuntu 24.04.5 LTS (24.04)",
+          "os_label": "Ubuntu",
+          "os_type": "linux"
+        },
+        "type": "part",
+        "start": 1074790400,
+        "end": 8589917695
+      },
+      "/dev/sda14": {
+        "size": 4194304,
+        "filesystem": "",
+        "flags": "bios_grub",
+        "type": "part",
+        "start": 1048576,
+        "end": 5242879
+      },
+      "/dev/sda15": {
+        "size": 111149056,
+        "filesystem": "vfat",
+        "uuid": "0E9D-3FD8",
+        "label": "UEFI",
+        "flags": "boot, esp",
+        "type": "part",
+        "start": 5242880,
+        "end": 116391935
+      },
+      "/dev/sda16": {
+        "size": 957350400,
+        "filesystem": "ext4",
+        "uuid": "b4f0deba-ce7d-45dc-9999-0427f2720320",
+        "label": "BOOT",
+        "flags": "bls_boot",
+        "type": "part",
+        "start": 116391936,
+        "end": 1073742335
+      }
+    }
+  }
+}
