@@ -1,6 +1,7 @@
 # Linting and unit tests, within the builder Docker container. Kept separate from the ISO image builds so a lint or
 # unit test failure is reported quickly, and doesn't stop the ISO images from being built.
-on: [push]
+# Also called by build-rescuezilla-iso.yml on a tag push, so that a release requires it to pass.
+on: [push, workflow_call]
 jobs:
   checks:
     runs-on: ubuntu-latest

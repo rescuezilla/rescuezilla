@@ -1,5 +1,6 @@
 # On push [1]. Builds the DEB package and every ISO image variant (one job each, in parallel, via the reusable
-# build-iso.yml), then on a tag push creates the GitHub release from them. Linting and unit tests are in checks.yml.
+# build-iso.yml), then on a tag push creates the GitHub release from them. Linting and unit tests are in checks.yml, which
+# runs on its own on every push, and is also called here on a tag push so that a release requires them to pass.
 #
 # [1] https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows
 on: [push]
@@ -28,30 +29,44 @@ jobs:
           name: rescuezilla_${{env.DEB_VERSION}}-1_all.deb
           path: build/rescuezilla_${{env.DEB_VERSION}}-1_all.deb
 
+  # Lint and unit tests must pass before a release
+  checks:
+    if: startsWith(github.ref, 'refs/tags/')
+    uses: ./.github/workflows/checks.yml
+
   iso:
     strategy:
       # One variant failing shouldn't cancel the others
       fail-fast: false
       matrix:
         include:
-          - { variant: questing, arch: amd64, runs-on: ubuntu-latest }
-          - { variant: resolute, arch: amd64, runs-on: ubuntu-latest }
-          - { variant: noble, arch: amd64, runs-on: ubuntu-latest }
-          - { variant: oracular, arch: amd64, runs-on: ubuntu-latest }
-          - { variant: stonking, arch: amd64, runs-on: ubuntu-latest }
-          # Native ARM64 build on GitHub's ARM64 runner. Not yet released (see the release job).
-          - { variant: stonking-arm64, arch: arm64, runs-on: ubuntu-24.04-arm }
+          - { variant: questing }
+          - { variant: resolute }
+          - { variant: noble }
+          - { variant: oracular }
+          - { variant: stonking }
     uses: ./.github/workflows/build-iso.yml
     with:
       variant: ${{ matrix.variant }}
       # The Makefile's ISO image filename is rescuezilla.<arch>.<codename>.iso
-      iso-filename: rescuezilla.${{ matrix.arch }}.${{ matrix.arch == 'arm64' && 'stonking' || matrix.variant }}.iso
-      # Release asset names: "64bit" for AMD64 (as before), "arm64" for ARM64
-      artifact-name: rescuezilla-${{ github.ref_name }}-${{ matrix.arch == 'arm64' && 'arm64' || '64bit' }}.${{ matrix.arch == 'arm64' && 'stonking' || matrix.variant }}.iso
-      runs-on: ${{ matrix.runs-on }}
+      iso-filename: rescuezilla.amd64.${{ matrix.variant }}.iso
+      # Release asset name ("64bit" for AMD64, as before)
+      artifact-name: rescuezilla-${{ github.ref_name }}-64bit.${{ matrix.variant }}.iso
+
+  # Native ARM64 build on GitHub's ARM64 runner. Not released yet, so it's a separate job that the release job doesn't
+  # wait for: an ARM64 build failure doesn't block a release.
+  iso-arm64:
+    uses: ./.github/workflows/build-iso.yml
+    with:
+      variant: stonking-arm64
+      iso-filename: rescuezilla.arm64.stonking.iso
+      artifact-name: rescuezilla-${{ github.ref_name }}-arm64.stonking.iso
+      runs-on: ubuntu-24.04-arm
 
   release:
-    needs: [deb, iso]
+    needs: [checks, deb, iso]
+    # The checks job only runs (and so is only required to succeed) on a tag push
+    if: ${{ !cancelled() && needs.deb.result == 'success' && needs.iso.result == 'success' && (needs.checks.result == 'success' || needs.checks.result == 'skipped') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -83,8 +98,13 @@ jobs:
           merge-multiple: true
 
       # The ARM64 ISO image isn't released yet, so leave it out of the checksums and release assets (it remains
-      # downloadable as a workflow artifact)
-      - run: mkdir unreleased-artifacts/ && mv completed-artifacts/rescuezilla-*-arm64.*.iso unreleased-artifacts/ && ls -la completed-artifacts/ unreleased-artifacts/
+      # downloadable as a workflow artifact). It's only present if the iso-arm64 job finished first, as the release job
+      # doesn't wait for it.
+      - run: |
+          shopt -s nullglob
+          mkdir unreleased-artifacts/
+          for iso in completed-artifacts/rescuezilla-*-arm64.*.iso; do mv "$iso" unreleased-artifacts/; done
+          ls -la completed-artifacts/ unreleased-artifacts/
 
       - name: Create checksums for ISO images
         run: cd completed-artifacts && sudo ../src/scripts/create-iso-checksums.sh rescuezilla_${{env.DEB_VERSION}}-1_all.deb  rescuezilla-${{github.ref_name}}-*.iso
