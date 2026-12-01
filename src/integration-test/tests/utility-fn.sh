@@ -133,7 +133,8 @@ _launch_backup_with_clonezilla_cli() {
     echo \"Also deliberately not using no-compression pathway so testing realistic executable and data pipeline pathway\" && \
     sudo sed --in-place 's|^extra_pigz_opt=\"--fast |extra_pigz_opt=\"-0 |g' /etc/drbl/drbl-ocs.conf && \
     echo \"--batch mode to suppress warning about partition size larger than 2 TiB requiring GPT format\" && \
-    ocs_live_batch=yes && time sudo /usr/sbin/ocs-sr --nogui --batch -q2 -j2 -z1p -i 4096 -sfsck -senc -p command savedisk $IMAGE_NAME sda
+    echo \"-luks no: do not prompt to unlock LUKS devices (which --batch does not suppress), copy them sector-by-sector\" && \
+    ocs_live_batch=yes && time sudo /usr/sbin/ocs-sr --nogui --batch -q2 -j2 -z1p -i 4096 -sfsck -senc -luks no -p command savedisk $IMAGE_NAME sda
     "
 }
 
