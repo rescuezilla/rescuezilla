@@ -1,1 +1,1 @@
-boot=casper netboot=nfs nfsroot=@NFS_SERVER_IP@:@NFS_ROOT@ ip=dhcp fsck.mode=skip noprompt systemd.default_timeout_start_sec=90 console=serial0,115200 console=tty1
+boot=casper netboot=nfs nfsroot=@NFS_SERVER_IP@:@NFS_ROOT@ ip=dhcp fsck.mode=skip noprompt systemd.default_timeout_start_sec=90 console=serial0,115200 console=tty1 panic=30 systemd.watchdog_sec=60
