@@ -58,11 +58,26 @@ fi
 # Prints the path of the given boot loader file within BOOTLOADER_ROOT. Symlinks are resolved within BOOTLOADER_ROOT
 # itself: for example /usr/lib/shim/shimx64.efi.signed is an absolute symlink to /etc/alternatives/shimx64.efi.signed,
 # which 'cp' would otherwise resolve against the build host, silently copying the build host's shim.
+# Prints nothing and returns non-zero if the file doesn't exist within BOOTLOADER_ROOT (rather than printing
+# BOOTLOADER_ROOT itself).
 function bootloader_file() {
     if [ -n "$BOOTLOADER_ROOT" ]; then
-        echo "$BOOTLOADER_ROOT$(chroot "$BOOTLOADER_ROOT" readlink --canonicalize-existing "$1")"
+        local resolved_path
+        resolved_path="$(chroot "$BOOTLOADER_ROOT" readlink --canonicalize-existing "$1")" || return 1
+        echo "$BOOTLOADER_ROOT$resolved_path"
     else
         echo "$1"
+    fi
+}
+
+# Copies a boot loader file (see bootloader_file) or directory, exiting the build on failure, so an ISO image is never
+# built without (eg) its EFI boot loader.
+function copy_bootloader_file() {
+    local source_path
+    source_path="$(bootloader_file "$1")"
+    if [ -z "$source_path" ] || [ ! -e "$source_path" ] || ! cp -r "$source_path" "$2"; then
+        echo "Error: Failed to copy boot loader file $1 (from '$source_path') to $2."
+        exit 1
     fi
 }
 APT_PKG_CACHE_DIRECTORY=var.cache.apt.archives.$CODENAME.$ARCH
@@ -384,20 +399,20 @@ mkdir --parents "$BUILD_DIRECTORY/image/EFI/BOOT/"
 # so is automatically launched when the UEFI firmware launches this device. Given the target Linux kernel is Canonical-signed, for Secure Boot
 # to work the shim needs to be from Ubuntu's `shim-signed` package (which trusts Canonical keys), see below.
 if [ "$ARCH" == "amd64" ] || [ "$ARCH" == "i386" ]; then
-    cp "$(bootloader_file /usr/lib/shim/shimx64.efi.signed)" "$BUILD_DIRECTORY/image/EFI/BOOT/BOOTx64.EFI"
+    copy_bootloader_file /usr/lib/shim/shimx64.efi.signed "$BUILD_DIRECTORY/image/EFI/BOOT/BOOTx64.EFI"
     # Add the Canonical-signed GRUB EFI loader executable for AMD64 to the ESP. This is a small EFI executable which is launched by the shim. It reads
     # the nearby grub.cfg and uses it to access the squashfs-compressed filesystem to read another grub.cfg access other GRUB modules etc.
     #
     # Given the target Linux kernel is Canonical-signed, for Secure Boot to work the shim needs to be from Ubuntu's `grub-efi-amd64-signed package`
     # (which trusts Canonical keys), it will not verify with Debian's `grub-efi-amd64-signed` package (as it trusts Debian's keys, so cannot verify
     # a Canonical-signed kernel)
-    cp "$(bootloader_file /usr/lib/grub/x86_64-efi-signed/grubx64.efi.signed)" "$BUILD_DIRECTORY/image/EFI/BOOT/grubx64.efi"
+    copy_bootloader_file /usr/lib/grub/x86_64-efi-signed/grubx64.efi.signed "$BUILD_DIRECTORY/image/EFI/BOOT/grubx64.efi"
     # Deploy the GRUB AMD64 support files, including loadable modules
-    cp -r "$BOOTLOADER_ROOT"/usr/lib/grub/x86_64-efi "$BUILD_DIRECTORY/image/boot/grub/"
+    copy_bootloader_file /usr/lib/grub/x86_64-efi "$BUILD_DIRECTORY/image/boot/grub/"
 elif [[ "$ARCH" == "arm64" ]]; then
-    cp "$(bootloader_file /usr/lib/shim/shimaa64.efi.signed)" "$BUILD_DIRECTORY/image/EFI/BOOT/BOOTAA64.EFI"
-    cp "$(bootloader_file /usr/lib/grub/arm64-efi-signed/grubaa64.efi.signed)" "$BUILD_DIRECTORY/image/EFI/BOOT/grubaa64.efi"
-    cp -r "$BOOTLOADER_ROOT"/usr/lib/grub/arm64-efi "$BUILD_DIRECTORY/image/boot/grub/"
+    copy_bootloader_file /usr/lib/shim/shimaa64.efi.signed "$BUILD_DIRECTORY/image/EFI/BOOT/BOOTAA64.EFI"
+    copy_bootloader_file /usr/lib/grub/arm64-efi-signed/grubaa64.efi.signed "$BUILD_DIRECTORY/image/EFI/BOOT/grubaa64.efi"
+    copy_bootloader_file /usr/lib/grub/arm64-efi "$BUILD_DIRECTORY/image/boot/grub/"
 else
     echo "Unsupported ARCH for EFI bootloader packaging: $ARCH"
     exit 1
@@ -405,17 +420,17 @@ fi
 
 mkdir "$BUILD_DIRECTORY/image/boot/grub/fonts"
 # Deploy unicode font
-cp "$(bootloader_file /usr/share/grub/unicode.pf2)" "$BUILD_DIRECTORY/image/boot/grub/fonts"
+copy_bootloader_file /usr/share/grub/unicode.pf2 "$BUILD_DIRECTORY/image/boot/grub/fonts"
 
 # Copy the GRUB EFI loader executable for i386 (there is no signed GRUB EFI versions available for i386). Multiple EFI bootloaders for different
 # CPU architectures can safely co-exist (given the different filenames), with the EFI firmware launching the correctly named executable.
 # Also, Bay Trail Intel Atom CPUs apparently have 64-bit CPUs with 32-bit UEFI, so having both i386 and amd64 executable on an amd64 ISO seems good.
 if [[ "$ARCH" == "amd64" ]]; then
-    cp "$(bootloader_file /usr/lib/grub/i386-efi/monolithic/grubia32.efi)" "$BUILD_DIRECTORY/image/EFI/BOOT/BOOTIA32.EFI"
+    copy_bootloader_file /usr/lib/grub/i386-efi/monolithic/grubia32.efi "$BUILD_DIRECTORY/image/EFI/BOOT/BOOTIA32.EFI"
     # Deploy i386 GRUB EFI support files, including loadable modules
-    cp -r "$BOOTLOADER_ROOT"/usr/lib/grub/i386-efi "$BUILD_DIRECTORY/image/boot/grub/"
+    copy_bootloader_file /usr/lib/grub/i386-efi "$BUILD_DIRECTORY/image/boot/grub/"
     # Deploy i386 GRUB non-EFI support files to support El Torito optical disk boot on both i386 and amd64 systems using either ISO architecture variant
-    cp -r "$BOOTLOADER_ROOT"/usr/lib/grub/i386-pc "$BUILD_DIRECTORY/image/boot/grub/"
+    copy_bootloader_file /usr/lib/grub/i386-pc "$BUILD_DIRECTORY/image/boot/grub/"
 fi
 
 # Create an EFI System Partition (ESP), by first creating a small blank file then formatting a file as a FAT16 filesystem.
