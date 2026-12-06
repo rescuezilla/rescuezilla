@@ -12,6 +12,16 @@ jobs:
     permissions:
       contents: write
     steps:
+      # The hosted runner has too little free disk to keep every ISO built in
+      # this job, so delete large preinstalled toolchains the build never uses.
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+            /usr/local/.ghcup /opt/hostedtoolcache /usr/local/share/boost \
+            /usr/share/swift /usr/local/julia* /opt/microsoft /opt/google
+          df -h /
+
       - name: Checkout
         uses: actions/checkout@v2
         with:
@@ -60,24 +70,28 @@ jobs:
         run: make docker-questing
       - run: sudo mv build/rescuezilla.amd64.questing.iso completed-artifacts/rescuezilla-${{github.ref_name}}-64bit.questing.iso
       - run: sudo make clean-all
+      - run: df -h /
 
       - run: make docker-status
       - name: Make Ubuntu 26.04 LTS (Resolute) ISO
         run: make docker-resolute
       - run: sudo mv build/rescuezilla.amd64.resolute.iso completed-artifacts/rescuezilla-${{github.ref_name}}-64bit.resolute.iso
       - run: sudo make clean-all
+      - run: df -h /
 
       - run: make docker-status
       - name: Make Ubuntu 24.04 LTS (Noble) ISO
         run: make docker-noble
       - run: sudo mv build/rescuezilla.amd64.noble.iso completed-artifacts/rescuezilla-${{github.ref_name}}-64bit.noble.iso
       - run: sudo make clean-all
+      - run: df -h /
 
       - run: make docker-status
       - name: Make Ubuntu 24.10 (Oracular) ISO
         run: make docker-oracular
       - run: sudo mv build/rescuezilla.amd64.oracular.iso completed-artifacts/rescuezilla-${{github.ref_name}}-64bit.oracular.iso
       - run: sudo make clean-all
+      - run: df -h /
 
       - name: Create checksums for ISO images
         run: cd completed-artifacts && sudo ../src/scripts/create-iso-checksums.sh rescuezilla_${{env.DEB_VERSION}}-1_all.deb  rescuezilla-${{github.ref_name}}-*.iso
