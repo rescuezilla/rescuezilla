@@ -147,7 +147,7 @@ class MountNetworkPath:
                 smb_arguments += ","
             smb_arguments += "vers=" + settings["version"]
 
-            with open(tmp.name, "w") as f:
+            with open(tmp.name, "w", encoding="utf-8") as f:
                 f.write(credentials_string)
                 f.flush()
                 mount_cmd_list = [
@@ -244,7 +244,7 @@ class MountNetworkPath:
             ssh_cmd = ""
             tmp = tempfile.NamedTemporaryFile(delete=False)
             if settings["password"] != "":
-                with open(tmp.name, "w") as f:
+                with open(tmp.name, "w", encoding="utf-8") as f:
                     f.write(settings["password"] + "\n")
                     f.flush()
                     ssh_cmd += "sshpass -f " + tmp.name + " "
