@@ -1,0 +1,79 @@
+#!/bin/bash
+# Commit message style check.
+#
+# Enforces the mechanical parts of https://cbea.ms/git-commit/#seven-rules
+# and requires the body to be exactly what Vim's ggqG produces at
+# textwidth=72, so reformatting a message in Vim never changes it.
+#
+# Install (once per clone, also covers its worktrees):
+#     cp src/scripts/git-hooks/commit-msg "$(git rev-parse --git-common-dir)/hooks/"
+# Check a draft by hand:           src/scripts/git-hooks/commit-msg <file>
+# Bypass for a single commit:      git commit --no-verify
+set -u
+
+WIDTH=72
+msg_file="$1"
+tmp="$(mktemp -d)" || exit 0
+trap 'rm -rf "$tmp"' EXIT
+
+# The message as git will record it: drop the 'commit -v' diff and comments.
+sed '/^# -\{24\} >8 -\{24\}$/,$d' "$msg_file" | git stripspace --strip-comments > "$tmp/msg"
+[ -s "$tmp/msg" ] || exit 0
+
+# A '#' line with message text after it is not one of git's own trailing
+# comments: it is a wrapped body line, eg one starting with '#123'.
+hash_line="$(sed '/^# -\{24\} >8 -\{24\}$/,$d' "$msg_file" | awk '
+    /^#/ { if (!held) held = $0; next }
+    NF && held { print held; exit }')"
+
+subject="$(head -n 1 "$tmp/msg")"
+# Generated or temporary messages are left alone.
+case "$subject" in
+    Merge\ *|Revert\ *|fixup!\ *|squash!\ *|amend!\ *|Translated\ using\ Weblate*) exit 0 ;;
+esac
+
+errors=()
+[ "${#subject}" -le "$WIDTH" ] || errors+=("subject is ${#subject} characters (aim for 50, limit $WIDTH)")
+case "$subject" in *.) errors+=("subject ends with a period") ;; esac
+# Capitalize the description, after any 'area: ' prefix.
+description="$(printf '%s' "$subject" | sed -E 's/^[A-Za-z0-9_.\/-]+: +//')"
+case "$description" in [a-z]*) errors+=("subject description is not capitalized: '$description'") ;; esac
+[ -z "$hash_line" ] || errors+=("body line starts with '#', which git deletes as a comment when committing from an editor: '$hash_line'")
+if [ "$(wc -l < "$tmp/msg")" -gt 1 ] && [ -n "$(sed -n 2p "$tmp/msg")" ]; then
+    errors+=("second line must be blank, to separate subject from body")
+fi
+
+# Body = everything after the subject, minus a final block of trailers
+# (Co-Authored-By: etc), which must stay one per line.
+tail -n +2 "$tmp/msg" | awk '
+    { line[NR] = $0 }
+    END {
+        start = NR + 1
+        for (i = NR; i >= 1 && line[i] != ""; i--) start = i
+        trailers = (start <= NR)
+        for (i = start; i <= NR; i++)
+            if (line[i] !~ /^([A-Za-z0-9-]+: |\(cherry picked from commit )/) trailers = 0
+        end = trailers ? start - 1 : NR
+        for (i = 1; i <= end; i++) print line[i]
+    }' > "$tmp/body"
+
+if [ -s "$tmp/body" ] && command -v vim > /dev/null 2>&1; then
+    cp "$tmp/body" "$tmp/formatted"
+    vim -N -u NONE -i NONE -n -es \
+        -c "set textwidth=$WIDTH formatoptions=tcq" -c 1 -c 'normal! gqG' -c 'wq' \
+        "$tmp/formatted" < /dev/null > /dev/null 2>&1
+    if ! cmp -s "$tmp/body" "$tmp/formatted"; then
+        errors+=("body is not what Vim's ggqG gives at textwidth=$WIDTH (- yours, + Vim's):")
+        body_diff="$(diff -u "$tmp/body" "$tmp/formatted" | tail -n +3)"
+    fi
+fi
+
+[ "${#errors[@]}" -eq 0 ] && exit 0
+{
+    echo "commit-msg: message does not follow the commit style:"
+    for e in "${errors[@]}"; do echo "  * $e"; done
+    [ -n "${body_diff:-}" ] && printf '%s\n' "$body_diff"
+    echo "Fix it (in Vim: ':setlocal tw=$WIDTH' then 'ggqG'), or use --no-verify."
+    echo "Your message is kept in .git/COMMIT_EDITMSG."
+} >&2
+exit 1
