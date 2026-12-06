@@ -31,7 +31,11 @@ class Logger:
         # TODO: Evaluate whether this threading.Lock() is required.
         self.logger_lock = threading.Lock()
         self.stdout = sys.stdout
-        self.file = open(output_filepath, "a", 10)
+        # backslashreplace: a file or folder name that isn't valid UTF-8 reaches Python holding surrogate escapes,
+        # which a strict encoder refuses. A log message must never fail an operation.
+        self.file = open(
+            output_filepath, "a", 10, encoding="utf-8", errors="backslashreplace"
+        )
         sys.stdout = self
 
     def __del__(self):
@@ -43,11 +47,23 @@ class Logger:
     def write(self, message):
         with self.logger_lock:
             if self.stdout is not None:
-                self.stdout.write(message)
+                try:
+                    self.stdout.write(message)
+                except UnicodeEncodeError:
+                    self.stdout.write(Logger._encodable(message))
             try:
                 self.file.write(message)
             except Exception:
-                print("Could not write log message to file: " + message)
+                # Not print(): sys.stdout is this object, and its lock is already held.
+                if self.stdout is not None:
+                    self.stdout.write(
+                        "Could not write log message to file: "
+                        + Logger._encodable(message)
+                    )
+
+    @staticmethod
+    def _encodable(message):
+        return message.encode("ascii", errors="backslashreplace").decode("ascii")
 
     def close(self):
         with self.logger_lock:

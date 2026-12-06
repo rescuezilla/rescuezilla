@@ -1,10 +1,13 @@
 import builtins
 import gettext
+import io
 import json
 import os
+import sys
 import tempfile
 import unittest
 
+from logger import Logger
 from utility import Utility
 
 builtins.__dict__.setdefault("_", gettext.gettext)
@@ -134,6 +137,24 @@ class InvalidUtf8OutputTest(unittest.TestCase):
         with open(filepath, "wb") as f:
             f.write(b"sda1 sda2\xff\n")
         self.assertEqual(2, len(Utility.read_space_delimited_file_into_list(filepath)))
+
+    def test_logger_tolerates_unencodable_text(self):
+        # os.listdir() returns a file name that isn't valid UTF-8 with surrogate escapes (here byte 0xff).
+        log_filepath = os.path.join(self.tmpdir.name, "clonezilla-img")
+        original_stdout = sys.stdout
+        sys.stdout = io.TextIOWrapper(io.BytesIO(), encoding="utf-8", errors="strict")
+        try:
+            logger = Logger(log_filepath)
+            logger.write("Scanning /mnt/backup/caf\udcff\n")
+            print("printed caf\udcff")
+            logger.flush()
+            logger.close()
+        finally:
+            sys.stdout = original_stdout
+        with open(log_filepath, "rb") as f:
+            self.assertEqual(
+                b"Scanning /mnt/backup/caf\\udcff\nprinted caf\\udcff\n", f.read()
+            )
 
 
 if __name__ == "__main__":
