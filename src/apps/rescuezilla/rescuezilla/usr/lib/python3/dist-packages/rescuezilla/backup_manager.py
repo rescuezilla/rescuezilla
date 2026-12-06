@@ -252,9 +252,10 @@ class BackupManager:
         # Backup RAID information (Clonezilla's dump_software_raid_info_if_exists function)
         original_proc_mdstat_filepath = "/proc/mdstat"
         if os.path.isfile(original_proc_mdstat_filepath):
-            proc_mdstat_string = Utility.read_file_into_string(
-                original_proc_mdstat_filepath
-            )
+            # Read once as bytes: decoded only for parsing, and saved unaltered below.
+            with open(original_proc_mdstat_filepath, "rb") as filehandle:
+                proc_mdstat_bytes = filehandle.read()
+            proc_mdstat_string = Utility.decode_output(proc_mdstat_bytes)
             proc_mdstat_dict = ProcMdstat.parse_proc_mdstat_string(proc_mdstat_string)
             if len(proc_mdstat_dict.keys()) > 0:
                 # Copy the mdstat file to the destination disk, as CLonezilla
@@ -263,8 +264,8 @@ class BackupManager:
                     msg1=_("Saving: {file}").format(file=copied_proc_mdstat_filepath),
                     msg2="",
                 )
-                with open(copied_proc_mdstat_filepath, "w") as filehandle:
-                    filehandle.write(proc_mdstat_string)
+                with open(copied_proc_mdstat_filepath, "wb") as filehandle:
+                    filehandle.write(proc_mdstat_bytes)
                     filehandle.flush()
                 # Save mdadm.conf
                 mdadm_conf_filepath = os.path.join(self.dest_dir, "mdadm.conf")
