@@ -5,6 +5,7 @@
     * Raspberry Pi support is experimental: only tested on a Raspberry Pi 4, using network boot
 * Fixed `UnicodeDecodeError` aborting backup, clone, restore and image scanning on disks with invalid UTF-8 partition names or EFI boot entries ([#673](https://github.com/rescuezilla/rescuezilla/issues/673), [#402](https://github.com/rescuezilla/rescuezilla/issues/402), [#454](https://github.com/rescuezilla/rescuezilla/issues/454))
 * Backup no longer aborts when `lshw`, `dmidecode`, `lspci` or `efibootmgr` fails
+* Fixed Japanese and Greek boot menu entries using the US keyboard layout ([#689](https://github.com/rescuezilla/rescuezilla/pull/689))
 * Upgraded to latest partclone `0.3.55` (released November 2026) from partclone `0.3.47` (released May 2026)
 * Added fonts for the remaining missing writing systems, including Bengali and Hindi
 * Fixed Arabic, Hebrew, Persian and Telugu text being displayed as boxes by adding fonts
