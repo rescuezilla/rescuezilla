@@ -87,7 +87,7 @@ RUN RUNNING_CONTAINER_ARCH="${RUNNING_CONTAINER_ARCH:-$(dpkg --print-architectur
 
 # Install Astral's Python tooling, as on Ubuntu Noble it's not available in the default package repositories.
 RUN curl -LsSf https://astral.sh/uv/install.sh | sh
-RUN . $HOME/.local/bin/env && uv tool install ruff@latest
+RUN . $HOME/.local/bin/env && uv tool install ruff@0.17.6
 
 # Restore interactivity of package installation within Docker
 RUN echo 'debconf debconf/frontend select Dialog' | debconf-set-selections

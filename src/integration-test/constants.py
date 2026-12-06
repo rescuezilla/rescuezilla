@@ -32,7 +32,9 @@ VIRTUAL_BOX_VM_GROUP_FOLDER = os.path.join(
     Path.home(), "VirtualBox VMs", VIRTUAL_BOX_VM_GROUP
 )
 # Description set on every VM the test suite creates, used to identify the suite's own VM settings files.
-VIRTUAL_BOX_VM_DESCRIPTION = "VM created by Rescuezilla's Integration Test Suite script."
+VIRTUAL_BOX_VM_DESCRIPTION = (
+    "VM created by Rescuezilla's Integration Test Suite script."
+)
 
 # Note: VirtualBox doesn't provide any way to create a specific interface. It create increments until the first unused interface
 VIRTUAL_BOX_HOSTONLYIFS = "vboxnet0"

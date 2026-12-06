@@ -1,0 +1,5 @@
+# Pin the lint rule set explicitly. Without this, ruff's built-in defaults
+# apply, and ruff 0.16 greatly expanded those defaults, failing CI with
+# hundreds of new findings. These are the pre-0.16 defaults.
+[lint]
+select = ["E4", "E7", "E9", "F"]

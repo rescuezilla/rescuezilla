@@ -87,7 +87,13 @@ def perform_vdi_sync(src, dst):
         process = run_command(["blocksync-fast", "--src", src, "--dst", dst, "--force"])
         if process.returncode == 0:
             return True
-        print("blocksync-fast failed to sync " + src + " to " + dst + ", falling back to rsync")
+        print(
+            "blocksync-fast failed to sync "
+            + src
+            + " to "
+            + dst
+            + ", falling back to rsync"
+        )
     process = run_command(["rsync", "-aP", src, dst])
     if process.returncode == 0:
         return True
