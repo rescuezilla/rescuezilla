@@ -81,9 +81,11 @@ identify_sources_url_old_release_or_port
 # Useful commands :
 # * List all ubuntu GPG keys paths within the keyring package: dpkg -L ubuntu-keyring 
 # * List the keys within the keyring: gpg --show-keys /usr/share/keyrings/ubuntu-archive-keyring.gpg
-if [ "$CODENAME" == "bionic" ] || [ "$CODENAME" == "focal" ] || [ "$CODENAME" == "oracular" ]; then
-    KEYRING_OPTS="--keyring=/usr/share/keyrings/ubuntu-archive-keyring.gpg"
-fi
+#
+# Upstream debootstrap picks ubuntu-archive-removed-keys.gpg as soon as a release is end-of-life (per distro-info),
+# even while archive.ubuntu.com still serves it signed with the current key. That broke the build of each release
+# on its end-of-life date (Bionic, Focal, Oracular, then Questing), so always use the current archive keyring.
+KEYRING_OPTS="--keyring=/usr/share/keyrings/ubuntu-archive-keyring.gpg"
 
 # debootstrap part 1/2: If package cache doesn't exist, download the packages
 # used in a base Debian system into the package cache directory [1]
