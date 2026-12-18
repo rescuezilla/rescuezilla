@@ -451,7 +451,7 @@ language_pack_gnome_base_pkgs=()
 firefox_locale_pkgs=()
 for lang in "${lang_codes[@]}"
 do
-     firefox_locale_pkgs+=("firefox-l10n-$lang")
+     firefox_locale_pkgs+=("firefox-esr-l10n-$lang")
      language_pack_gnome_base_pkg+=("language-pack-gnome-$lang-base")
 done
 
@@ -462,7 +462,7 @@ done
 
 for lang in "${lang_codes_f[@]}"
 do
-     firefox_locale_pkgs+=("firefox-l10n-$lang")
+     firefox_locale_pkgs+=("firefox-esr-l10n-$lang")
 done
 
 # Packages common to both  32-bit and 64-bit build
@@ -486,7 +486,7 @@ common_pkgs=("discover"
              # tables due to  busy disks. See Rescuezilla launch script for more information.
              #"gvfs-backends"
              #"gvfs-fuse"
-             "firefox"
+             "firefox-esr"
              "${firefox_locale_pkgs[@]}"
               # Japanese font
              "fonts-takao-mincho"
