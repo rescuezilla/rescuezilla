@@ -1,27 +1,30 @@
 # Artem <KovalevArtem.ru@gmail.com>, 2021.
 # Shasheen Ediriweera <shasheene@gmail.com>, 2021.
+# lolisme lolisme <lolisme2016@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2021-06-08 11:15+0000\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-12-21 23:44+0000\n"
+"Last-Translator: lolisme lolisme "
+"<lolisme2016@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Swahili <https://hosted.weblate.org/projects/rescuezilla/"
+"graphical-shutdown/sw/>\n"
 "Language: sw\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.7-dev\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "End Session"
-msgstr ""
+msgstr "Maliza Kipindi"
 
 msgid "Cancel"
-msgstr ""
+msgstr "Ghairi"
 
 msgid "Shutdown"
-msgstr ""
+msgstr "Zima"
 
 msgid "Reboot"
-msgstr ""
+msgstr "Anzisha Upya"
 
 msgid "Choose action."
-msgstr ""
+msgstr "Chagua kitendo."
