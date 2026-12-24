@@ -580,6 +580,13 @@ if  [ "$ARCH" == "amd64" ] || [ "$ARCH" == "i386" ]; then
     common_pkgs=("${common_pkgs[@]}" "grub-pc-bin")
 fi
 
+# Fonts for Hebrew, and for Persian, Arabic and Telugu
+# Which of the Noto fonts get used is limited by /etc/fonts/conf.d/99-rescuezilla-noto-fallback.conf
+# These packages do not exist on Ubuntu 18.04 (Bionic).
+if  [ "$CODENAME" != "bionic" ]; then
+    common_pkgs=("${common_pkgs[@]}" "fonts-noto-core" "fonts-noto-ui-core")
+fi
+
 if    [ "$CODENAME" == "noble" ] && [ "$ARCH" == "arm64" ]; then
   apt_pkg_list=("${pkgs_specific_to_ubuntu2404_noble_arm64[@]}" "${common_pkgs[@]}")
 elif  [ "$CODENAME" == "bionic" ]; then
