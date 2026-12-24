@@ -151,7 +151,7 @@ environment variable, and updates the CHANGELOG.md"
         fi
 
         a="${SCRIPT_DIR}/${SCRIPT_NAME}"
-        script_rel_path="${a#${BASEDIR}}"
+        script_rel_path="${a#${BASEDIR}/}"
         # Write commit message (including commit-message style line-breaks)
         cat <<EOF > /tmp/commitmsg
 Bump $submodule to $new_tag(from $previous_commit_description)
