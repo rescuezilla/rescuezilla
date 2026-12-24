@@ -580,8 +580,8 @@ if  [ "$ARCH" == "amd64" ] || [ "$ARCH" == "i386" ]; then
     common_pkgs=("${common_pkgs[@]}" "grub-pc-bin")
 fi
 
-# Fonts for Hebrew, and for Persian, Arabic and Telugu
-# Which of the Noto fonts get used is limited by /etc/fonts/conf.d/99-rescuezilla-noto-fallback.conf
+# Fonts for writing systems the fonts above do not cover: Arabic, Hebrew, Devanagari, Bengali, Telugu and many others.
+# Which of these fonts get used is limited by /etc/fonts/conf.d/99-rescuezilla-noto-fallback.conf
 # These packages do not exist on Ubuntu 18.04 (Bionic).
 if  [ "$CODENAME" != "bionic" ]; then
     common_pkgs=("${common_pkgs[@]}" "fonts-noto-core" "fonts-noto-ui-core")
