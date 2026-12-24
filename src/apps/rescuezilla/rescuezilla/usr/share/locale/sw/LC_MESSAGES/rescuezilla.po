@@ -2,20 +2,23 @@
 # yesinmsg <yesinmsg@gmail.com>, 2021.
 # Shasheen Ediriweera <shasheene@gmail.com>, 2021, 2022.
 # ttt113326 <tonio_k@mail.ru>, 2021.
+# lolisme lolisme <lolisme2016@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-03-02 00:00+0000\n"
-"PO-Revision-Date: 2021-12-26 16:52+0000\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-12-21 23:44+0000\n"
+"Last-Translator: lolisme lolisme "
+"<lolisme2016@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Swahili <https://hosted.weblate.org/projects/rescuezilla/"
+"rescuezilla/sw/>\n"
 "Language: sw\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.10.1\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "Welcome"
 msgstr ""
@@ -441,10 +444,10 @@ msgid "Do nothing"
 msgstr ""
 
 msgid "Shutdown"
-msgstr ""
+msgstr "Zima"
 
 msgid "Reboot"
-msgstr ""
+msgstr "Anzisha Upya"
 
 msgid "Rescue: Ignore filesystem inconsistencies and bad sectors"
 msgstr ""
