@@ -25,67 +25,112 @@ msgstr "స్వాగతం"
 msgid "Select an Option"
 msgstr "ఒక ఎంపికను ఎంచుకోండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Easily create a backup image of your computer, or completely restore from one.  Click an option to begin:"
-msgstr ""
+msgstr "మీ కంప్యూటర్ బ్యాకప్ ఇమేజ్‌ను సులభంగా సృష్టించండి, లేదా ఇమేజ్ నుండి పూర్తిగా రీస్టోర్ చేయండి.  ప్రారంభించడానికి ఒక ఎంపికపై క్లిక్ చేయండి:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backup"
-msgstr ""
+msgstr "బ్యాకప్"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Restore"
-msgstr ""
+msgstr "రీస్టోర్"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Verify Image"
-msgstr ""
+msgstr "ఇమేజ్ తనిఖీ"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Need help? Start by checking the Rescuezilla frequently asked questions, then proceed to the Rescuezilla forum."
-msgstr ""
+msgstr "సహాయం కావాలా? ముందుగా Rescuezilla తరచుగా అడిగే ప్రశ్నలను చూడండి, తర్వాత Rescuezilla ఫోరమ్‌కు వెళ్లండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Consider contributing $1/month on the crowdfunding website Patreon so Rescuezilla can continue to be developed."
-msgstr ""
+msgstr "Rescuezilla అభివృద్ధి కొనసాగేందుకు క్రౌడ్‌ఫండింగ్ వెబ్‌సైట్ Patreon లో నెలకు $1 అందించడాన్ని పరిశీలించండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "✨ means the translation is an AI-generated draft. Please visit Weblate to review and correct translations"
+msgstr "✨ అంటే ఈ అనువాదం AI రూపొందించిన చిత్తుప్రతి. అనువాదాలను సమీక్షించి సరిదిద్దడానికి దయచేసి Weblate ను సందర్శించండి"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Back"
-msgstr ""
+msgstr "వెనుకకు"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Next >"
-msgstr ""
+msgstr "తర్వాత >"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Please wait…"
-msgstr ""
+msgstr "దయచేసి వేచి ఉండండి…"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Identifying disk drives…"
-msgstr ""
+msgstr "డిస్క్ డ్రైవ్‌లను గుర్తిస్తోంది…"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unmounting: {path}"
-msgstr ""
+msgstr "అన్‌మౌంట్ చేస్తోంది: {path}"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unable to unmount {path}"
-msgstr ""
+msgstr "{path} ను అన్‌మౌంట్ చేయడం సాధ్యం కాలేదు"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Running: {app}"
-msgstr ""
+msgstr "నడుస్తోంది: {app}"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Running {app} on {device}"
-msgstr ""
+msgstr "{device} పై {app} నడుస్తోంది"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Failed to run command: "
-msgstr ""
+msgstr "కమాండ్‌ను అమలు చేయడం విఫలమైంది: "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Error querying drives: "
-msgstr ""
+msgstr "డ్రైవ్‌ల సమాచారం పొందడంలో లోపం: "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Clone"
-msgstr ""
+msgstr "క్లోన్"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 1: Understanding Cloning"
-msgstr ""
+msgstr "దశ 1: క్లోనింగ్‌ను అర్థం చేసుకోవడం"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Please understand how \"cloning\" differs from \"imaging\"."
-msgstr ""
+msgstr "\"క్లోనింగ్\"కు, \"ఇమేజింగ్\"కు మధ్య తేడాను దయచేసి అర్థం చేసుకోండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "This mode is for \"disk cloning\". Cloning means copying one drive and directly overwriting another drive. This is a direct one-step operation with no temporary storage required.\n"
 "\n"
 "Cloning is different to \"disk imaging\". Imaging means copying everything from one drive into very large files stored inside a folder on an external drive. Multiple images can be saved on the same external drive. These images can be restored back to the original disk, or to additional disks. In other words, for \"imaging\" the backup operation copies your drive to <i>files</i> that need to be stored on a drive at least temporarily before it can be restored.\n"
@@ -93,740 +138,1228 @@ msgid "This mode is for \"disk cloning\". Cloning means copying one drive and di
 ""
 "To use the \"imaging\" wizards, click <b>Back</b> and select <b>Backup</b> or <b>Restore</b>."
 msgstr ""
+"ఈ మోడ్ \"డిస్క్ క్లోనింగ్\" కోసం. క్లోనింగ్ అంటే ఒక డ్రైవ్‌ను కాపీ చేసి నేరుగా మరో డ్రైవ్‌పై రాయడం, దీనివల్ల ఆ మరో డ్రైవ్‌లో ఉన్న డేటా చెరిగిపోతుంది. ఇది నేరుగా ఒకే దశలో జరిగే పని, తాత్కాలిక స్టోరేజ్ అవసరం లేదు.\n"
+"\n"
+"క్లోనింగ్ \"డిస్క్ ఇమేజింగ్\" కంటే భిన్నమైనది. ఇమేజింగ్ అంటే ఒక డ్రైవ్‌లోని ప్రతిదాన్ని చాలా పెద్ద ఫైల్‌లలోకి కాపీ చేయడం, ఆ ఫైల్‌లు ఒక ఎక్స్‌టర్నల్ డ్రైవ్‌లోని ఫోల్డర్‌లో ఉంటాయి. ఒకే ఎక్స్‌టర్నల్ డ్రైవ్‌లో అనేక ఇమేజ్‌లను సేవ్ చేయవచ్చు. ఈ ఇమేజ్‌లను అసలు డిస్క్‌కు లేదా వేరే డిస్క్‌కు రీస్టోర్ చేయవచ్చు. మరోలా చెప్పాలంటే, \"ఇమేజింగ్\"లో బ్యాకప్ మీ డ్రైవ్‌ను <i>ఫైల్‌లలోకి</i> కాపీ చేస్తుంది, రీస్టోర్ చేసే ముందు వాటిని కనీసం కొంతకాలం ఏదైనా డ్రైవ్‌లో ఉంచాలి.\n"
+"\n"
+"\"ఇమేజింగ్\" విజార్డ్‌ను ఉపయోగించడానికి <b>వెనుకకు</b> క్లిక్ చేసి, <b>బ్యాకప్</b> లేదా <b>రీస్టోర్</b> ఎంచుకోండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "To begin the \"cloning\" wizard, click <b>Next</b>"
-msgstr ""
+msgstr "\"క్లోనింగ్\" విజార్డ్‌ను ప్రారంభించడానికి <b>తర్వాత</b> క్లిక్ చేయండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 2: Select Source Drive"
-msgstr ""
+msgstr "దశ 2: మూల డ్రైవ్‌ను ఎంచుకోండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the <b>source drive</b> to clone."
-msgstr ""
+msgstr "క్లోన్ చేయాల్సిన <b>మూల డ్రైవ్‌ను</b> ఎంచుకోండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the <b>destination drive</b> to overwrite."
-msgstr ""
+msgstr "ఓవర్‌రైట్ చేయాల్సిన <b>గమ్య డ్రైవ్‌ను</b> ఎంచుకోండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 4: Select Partitions to Clone"
-msgstr ""
+msgstr "దశ 4: క్లోన్ చేయాల్సిన పార్టిషన్‌లను ఎంచుకోండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select which partitions from the source drive to clone, and whether to overwrite the partition table. <b>Leave everything selected to completely clone the source drive to the destination drive.</b>"
-msgstr ""
+msgstr "మూల డ్రైవ్‌లోని ఏ పార్టిషన్‌లను క్లోన్ చేయాలో, పార్టిషన్ టేబుల్‌ను ఓవర్‌రైట్ చేయాలో వద్దో ఎంచుకోండి. <b>మూల డ్రైవ్‌ను గమ్య డ్రైవ్‌కు పూర్తిగా క్లోన్ చేయడానికి అన్నింటినీ ఎంచుకుని ఉంచండి.</b>"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 5: Confirm Cloning Configuration"
-msgstr ""
+msgstr "దశ 5: క్లోనింగ్ సెట్టింగ్‌లను నిర్ధారించండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Confirm the following cloning configuration."
-msgstr ""
+msgstr "కింది క్లోనింగ్ సెట్టింగ్‌లను నిర్ధారించండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Cloning the following partitions"
-msgstr ""
+msgstr "ఈ పార్టిషన్‌లు క్లోన్ చేయబడతాయి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "To start cloning, click <b>Next</b>."
-msgstr ""
+msgstr "క్లోనింగ్ ప్రారంభించడానికి <b>తర్వాత</b> క్లిక్ చేయండి."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Are you sure you want to clone the drive to {destination_drive}? Doing so will permanently overwrite data on this drive!"
-msgstr ""
+msgstr "మీరు ఖచ్చితంగా డ్రైవ్‌ను {destination_drive} కు క్లోన్ చేయాలనుకుంటున్నారా? అలా చేస్తే ఆ గమ్య డ్రైవ్‌లో ప్రస్తుతం ఉన్న డేటా ఓవర్‌రైట్ అయి శాశ్వతంగా చెరిగిపోతుంది!"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 6: Cloning Disk"
-msgstr ""
+msgstr "దశ 6: డిస్క్‌ను క్లోన్ చేస్తోంది"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Cloning the drive you selected.  This may take an hour or more depending on the speed of your computer and the amount of data."
-msgstr ""
+msgstr "మీరు ఎంచుకున్న డ్రైవ్‌ను క్లోన్ చేస్తోంది.  మీ కంప్యూటర్ వేగం, డేటా పరిమాణాన్ని బట్టి దీనికి ఒక గంట లేదా అంతకంటే ఎక్కువ సమయం పట్టవచ్చు."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Summary of Clone"
-msgstr ""
+msgstr "క్లోన్ సారాంశం"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Clone Summary"
-msgstr ""
+msgstr "క్లోన్ సారాంశం"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Confirm the clone summary."
-msgstr ""
+msgstr "క్లోన్ సారాంశాన్ని చూసుకోండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unable to shutdown Image Explorer"
-msgstr ""
+msgstr "Image Explorer ను మూసివేయడం సాధ్యం కాలేదు"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 1: Select Drive To Backup"
-msgstr ""
+msgstr "దశ 1: బ్యాకప్ చేయాల్సిన డ్రైవ్‌ను ఎంచుకోండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the <b>source drive</b> that you would like to create a backup image from."
-msgstr ""
+msgstr "మీరు ఏ <b>మూల డ్రైవ్</b> నుండి బ్యాకప్ ఇమేజ్ సృష్టించాలనుకుంటున్నారో దాన్ని ఎంచుకోండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Drive"
-msgstr ""
+msgstr "డ్రైవ్"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Capacity"
-msgstr ""
+msgstr "సామర్థ్యం"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Drive Model"
-msgstr ""
+msgstr "డ్రైవ్ మోడల్"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Serial Number"
-msgstr ""
+msgstr "సీరియల్ నంబర్"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Partitions"
-msgstr ""
+msgstr "పార్టిషన్‌లు"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Show hidden devices (for advanced users)"
-msgstr ""
+msgstr "దాచిన పరికరాలను చూపించు (అనుభవజ్ఞులైన వినియోగదారుల కోసం)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 2: Select Partitions to Save"
-msgstr ""
+msgstr "దశ 2: సేవ్ చేయాల్సిన పార్టిషన్‌లను ఎంచుకోండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select which partitions to create a backup of. <b>Leave all partitions selected if you are unsure.</b>"
-msgstr ""
+msgstr "ఏ పార్టిషన్‌లను బ్యాకప్ చేయాలో ఎంచుకోండి. <b>మీకు ఖచ్చితంగా తెలియకపోతే అన్ని పార్టిషన్‌లను ఎంచుకుని ఉంచండి.</b>"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Save"
-msgstr ""
+msgstr "సేవ్"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "వివరణ"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Drive {drive_number}"
-msgstr ""
+msgstr "డ్రైవ్ {drive_number}"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Partition {partition_number}"
-msgstr ""
+msgstr "పార్టిషన్ {partition_number}"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 3: Select Destination Drive"
-msgstr ""
+msgstr "దశ 3: గమ్య డ్రైవ్‌ను ఎంచుకోండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Click on the box below to select the source drive that you would like to create a backup image from."
-msgstr ""
+msgstr "మీరు ఏ మూల డ్రైవ్ నుండి బ్యాకప్ ఇమేజ్ సృష్టించాలనుకుంటున్నారో ఎంచుకోవడానికి కింది పెట్టెపై క్లిక్ చేయండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Connected directly to my computer"
-msgstr ""
+msgstr "నేరుగా నా కంప్యూటర్‌కు కనెక్ట్ చేయబడింది"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Shared over a network"
-msgstr ""
+msgstr "నెట్‌వర్క్‌లో షేర్ చేయబడింది"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Where would you like to save the image?"
-msgstr ""
+msgstr "ఇమేజ్‌ను ఎక్కడ సేవ్ చేయాలనుకుంటున్నారు?"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Windows shared folder (SMB/CIFS, Samba)"
-msgstr ""
+msgstr "Windows షేర్డ్ ఫోల్డర్ (SMB/CIFS, Samba)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Search network"
-msgstr ""
+msgstr "నెట్‌వర్క్‌లో వెతకండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Server"
-msgstr ""
+msgstr "సర్వర్"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Share location (UNC path)"
-msgstr ""
+msgstr "షేర్ చిరునామా (UNC పాత్)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Username"
-msgstr ""
+msgstr "వినియోగదారు పేరు"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Password"
-msgstr ""
+msgstr "పాస్‌వర్డ్"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Domain"
-msgstr ""
+msgstr "డొమైన్"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Version"
-msgstr ""
+msgstr "వెర్షన్"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "default (Negotiate highest SMB2+ supported by client and server)"
-msgstr ""
+msgstr "డిఫాల్ట్ (క్లయింట్, సర్వర్ రెండూ సపోర్ట్ చేసే అత్యంత కొత్త SMB2+ వెర్షన్‌ను ఎంచుకుంటుంది)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "1.0 (The classic CIFS/SMBv1 protocol)"
-msgstr ""
+msgstr "1.0 (పాత CIFS/SMBv1 ప్రోటోకాల్)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "2.0 (Introduced in Vista SP1, Windows Server 2008)"
-msgstr ""
+msgstr "2.0 (Vista SP1, Windows Server 2008 తో మొదలైంది)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "2.1 (Introduced in Windows 7, Windows Server 2008R2)"
-msgstr ""
+msgstr "2.1 (Windows 7, Windows Server 2008R2 తో మొదలైంది)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "3 (The SMBv3.0 protocol version and above)"
-msgstr ""
+msgstr "3 (SMBv3.0 ప్రోటోకాల్ వెర్షన్, ఆపై వెర్షన్‌లు)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "3.0 (Introduced in Windows 8, Windows Server 2012)"
-msgstr ""
+msgstr "3.0 (Windows 8, Windows Server 2012 తో మొదలైంది)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "3.0.2 (Introduced in Windows 8.1, Windows Server 2012R2)"
-msgstr ""
+msgstr "3.0.2 (Windows 8.1, Windows Server 2012R2 తో మొదలైంది)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "3.1.1 (Introduced in Windows 10, Windows Server 2016)"
-msgstr ""
+msgstr "3.1.1 (Windows 10, Windows Server 2016 తో మొదలైంది)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unspecified (Tries NFS v4.2 first, then negotiates with server down until finds a supported version)"
-msgstr ""
+msgstr "పేర్కొనలేదు (ముందుగా NFS v4.2 ప్రయత్నిస్తుంది, తర్వాత సపోర్ట్ ఉన్న వెర్షన్ దొరికే వరకు పాత వెర్షన్‌లను ప్రయత్నిస్తుంది)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "NFSv3"
-msgstr ""
+msgstr "NFSv3"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "NFSv4"
-msgstr ""
+msgstr "NFSv4"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Remote path"
-msgstr ""
+msgstr "రిమోట్ పాత్"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Exported path"
-msgstr ""
+msgstr "ఎక్స్‌పోర్ట్ చేసిన పాత్"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Identity File"
-msgstr ""
+msgstr "ఐడెంటిటీ ఫైల్ (SSH కీ)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Port"
-msgstr ""
+msgstr "పోర్ట్"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select network-shared storage location:"
-msgstr ""
+msgstr "నెట్‌వర్క్‌లో షేర్ చేసిన స్టోరేజ్‌ను ఎంచుకోండి:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the partition where the image files will be saved to"
-msgstr ""
+msgstr "ఇమేజ్ ఫైల్‌లు సేవ్ అయ్యే పార్టిషన్‌ను ఎంచుకోండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Partition"
-msgstr ""
+msgstr "పార్టిషన్"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Mounting…"
-msgstr ""
+msgstr "మౌంట్ చేస్తోంది…"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Close this popup to cancel the mount operation."
-msgstr ""
+msgstr "మౌంట్ చేయడాన్ని రద్దు చేయడానికి ఈ పాప్‌అప్‌ను మూసివేయండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Please ensure the username, password and other fields provided are correct, and try again."
-msgstr ""
+msgstr "దయచేసి వినియోగదారు పేరు, పాస్‌వర్డ్, ఇతర వివరాలు సరిగ్గా ఉన్నాయో చూసి మళ్లీ ప్రయత్నించండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Must provide either password or SSH identity file."
-msgstr ""
+msgstr "పాస్‌వర్డ్ లేదా SSH ఐడెంటిటీ ఫైల్‌లో ఏదో ఒకటి తప్పనిసరిగా ఇవ్వాలి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Scanning folder for backup images…"
-msgstr ""
+msgstr "ఫోల్డర్‌లో బ్యాకప్ ఇమేజ్‌ల కోసం వెతుకుతోంది…"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "({timeout_seconds} second timeout)"
-msgstr ""
+msgstr "(గడువు {timeout_seconds} సెకన్లు)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Close this popup to cancel scanning the selected folder and subfolders."
-msgstr ""
+msgstr "ఎంచుకున్న ఫోల్డర్, దాని సబ్‌ఫోల్డర్‌లలో వెతకడాన్ని రద్దు చేయడానికి ఈ పాప్‌అప్‌ను మూసివేయండి."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Scanning: {filename}"
-msgstr ""
+msgstr "స్కాన్ చేస్తోంది: {filename}"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Error processing the following images:"
-msgstr ""
+msgstr "ఈ ఇమేజ్‌లను ప్రాసెస్ చేయడంలో లోపం:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unable to fully process the image associated with the following partitions:"
-msgstr ""
+msgstr "ఈ పార్టిషన్‌లకు సంబంధించిన ఇమేజ్‌ను పూర్తిగా ప్రాసెస్ చేయడం సాధ్యం కాలేదు:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unable to fully process the following image:"
-msgstr ""
+msgstr "ఈ ఇమేజ్‌ను పూర్తిగా ప్రాసెస్ చేయడం సాధ్యం కాలేదు:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Cannot find partition's associated partclone image"
-msgstr ""
+msgstr "పార్టిషన్‌కు సంబంధించిన partclone ఇమేజ్ కనబడలేదు"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "This can happen when loading images which Clonezilla was unable to completely backup."
-msgstr ""
+msgstr "Clonezilla పూర్తిగా బ్యాకప్ చేయలేకపోయిన ఇమేజ్‌లను లోడ్ చేసినప్పుడు ఇలా జరగవచ్చు."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Note: This image format cannot distinguish between failed partclone backup and a user who chose not to backup a partition."
-msgstr ""
+msgstr "గమనిక: partclone బ్యాకప్ విఫలమైందా, లేక వినియోగదారే ఆ పార్టిషన్‌ను బ్యాకప్ చేయకూడదని ఎంచుకున్నారా అనేది ఈ ఇమేజ్ ఫార్మాట్ నుండి తెలుసుకోలేము."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Any other filesystems within the image should be restorable as normal."
-msgstr ""
+msgstr "ఇమేజ్‌లోని ఇతర ఫైల్ సిస్టమ్‌లను మామూలుగానే రీస్టోర్ చేయగలగాలి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Needs decryption"
-msgstr ""
+msgstr "డీక్రిప్ట్ చేయాలి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unknown filesystem"
-msgstr ""
+msgstr "తెలియని ఫైల్ సిస్టమ్"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The backup's extended partition information is empty. If the backup contains an extended partition this will not restore correctly. All data is still fully recoverable but manual intervention is required to fully restore data within the extended partition. Please consult {url} for information and assistance."
-msgstr ""
+msgstr "బ్యాకప్‌లోని ఎక్స్‌టెండెడ్ పార్టిషన్ సమాచారం ఖాళీగా ఉంది. బ్యాకప్‌లో ఎక్స్‌టెండెడ్ పార్టిషన్ ఉంటే, అది సరిగ్గా రీస్టోర్ కాదు. డేటా మొత్తాన్ని ఇప్పటికీ పూర్తిగా తిరిగి పొందవచ్చు, కానీ ఎక్స్‌టెండెడ్ పార్టిషన్‌లోని డేటాను పూర్తిగా రీస్టోర్ చేయడానికి కొంత పని మీరే స్వయంగా చేయాలి. సమాచారం, సహాయం కోసం దయచేసి {url} చూడండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The backup's bootloader data is shorter than expected. If the backup contained certain bootloaders like GRUB, during a restore operation Rescuezilla will try and re-install the bootloader."
-msgstr ""
+msgstr "బ్యాకప్‌లోని బూట్‌లోడర్ డేటా ఊహించిన దానికంటే చిన్నదిగా ఉంది. బ్యాకప్‌లో GRUB వంటి బూట్‌లోడర్‌లు ఉంటే, రీస్టోర్ చేసేటప్పుడు Rescuezilla బూట్‌లోడర్‌ను మళ్లీ ఇన్‌స్టాల్ చేయడానికి ప్రయత్నిస్తుంది."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 4: Select Destination Folder"
-msgstr ""
+msgstr "దశ 4: గమ్య ఫోల్డర్‌ను ఎంచుకోండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Click <b>Browse</b> to select the folder on the destination drive where your new backup image will be saved.\n"
 "\n"
 "The folder a backup is saved in is usually a description of the computer, e.g. <b>office1</b> or <b>zack-laptop</b>."
 msgstr ""
+"మీ కొత్త బ్యాకప్ ఇమేజ్ సేవ్ అయ్యే ఫోల్డర్‌ను గమ్య డ్రైవ్‌లో ఎంచుకోవడానికి <b>బ్రౌజ్ చేయండి</b> క్లిక్ చేయండి.\n"
+"\n"
+"బ్యాకప్ సేవ్ చేసే ఫోల్డర్ పేరు సాధారణంగా కంప్యూటర్‌ను వివరిస్తుంది, ఉదాహరణకు <b>office1</b> లేదా <b>zack-laptop</b>."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "You must select a folder inside {location}"
-msgstr ""
+msgstr "మీరు {location} లోపల ఉన్న ఫోల్డర్‌ను ఎంచుకోవాలి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Please select a different folder."
-msgstr ""
+msgstr "దయచేసి వేరే ఫోల్డర్‌ను ఎంచుకోండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The table below lists the backup images that are already in this folder (if any)."
-msgstr ""
+msgstr "ఈ ఫోల్డర్‌లో ఇప్పటికే ఉన్న బ్యాకప్ ఇమేజ్‌లు (ఉంటే) కింది పట్టికలో ఉన్నాయి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Browse…"
-msgstr ""
+msgstr "బ్రౌజ్ చేయండి…"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Filename"
-msgstr ""
+msgstr "ఫైల్ పేరు"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Size"
-msgstr ""
+msgstr "పరిమాణం"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Last modified"
-msgstr ""
+msgstr "చివరి మార్పు"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "When you are happy with the destination folder, click <b>Next</b>."
-msgstr ""
+msgstr "గమ్య ఫోల్డర్ సరిగ్గా ఉంటే <b>తర్వాత</b> క్లిక్ చేయండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 5: Name Your Backup"
-msgstr ""
+msgstr "దశ 5: మీ బ్యాకప్‌కు పేరు పెట్టండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Provide a unique name for this backup image, such as the date.  Today's date is automatically entered for you below.\n"
 "\n"
 "You may only use letters, numbers, and dashes in your backup name."
 msgstr ""
+"ఈ బ్యాకప్ ఇమేజ్‌కు ఇంతకుముందు ఉపయోగించని పేరు ఇవ్వండి, ఉదాహరణకు తేదీ.  ఈ రోజు తేదీ కింద ఆటోమేటిక్‌గా ఇవ్వబడింది.\n"
+"\n"
+"బ్యాకప్ పేరులో ఇంగ్లీషు అక్షరాలు, అంకెలు, డ్యాష్‌లు (-) మాత్రమే ఉపయోగించవచ్చు."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Optional: Provide a short description."
-msgstr ""
+msgstr "ఐచ్ఛికం: చిన్న వివరణ రాయండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 6: Customize Compression Settings"
-msgstr ""
+msgstr "దశ 6: కంప్రెషన్ సెట్టింగ్‌లను మార్చండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Customize image compression settings. <b>Don't make any changes if you are unsure.</b>"
-msgstr ""
+msgstr "ఇమేజ్ కంప్రెషన్ సెట్టింగ్‌లను మార్చండి. <b>మీకు ఖచ్చితంగా తెలియకపోతే ఏ మార్పులూ చేయవద్దు.</b>"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Compression format: "
-msgstr ""
+msgstr "కంప్రెషన్ ఫార్మాట్: "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "gzip"
-msgstr ""
+msgstr "gzip"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "default"
-msgstr ""
+msgstr "డిఫాల్ట్"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "zstandard"
-msgstr ""
+msgstr "zstandard"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Uncompressed (Suitable for use with Image Explorer)"
-msgstr ""
+msgstr "కంప్రెషన్ లేకుండా (Image Explorer తో ఉపయోగించడానికి అనుకూలం)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Compression level: "
-msgstr ""
+msgstr "కంప్రెషన్ స్థాయి: "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Fastest"
-msgstr ""
+msgstr "అత్యంత వేగం"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Best"
-msgstr ""
+msgstr "అత్యుత్తమం"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "When you are happy with the compression settings, click <b>Next</b>."
-msgstr ""
+msgstr "కంప్రెషన్ సెట్టింగ్‌లు సరిగ్గా ఉంటే <b>తర్వాత</b> క్లిక్ చేయండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 7: Confirm Backup Configuration"
-msgstr ""
+msgstr "దశ 7: బ్యాకప్ సెట్టింగ్‌లను నిర్ధారించండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Source drive"
-msgstr ""
+msgstr "మూల డ్రైవ్"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backing up the following partition(s)"
-msgstr ""
+msgstr "ఈ పార్టిషన్‌లు బ్యాకప్ చేయబడతాయి"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The backup image will be written into folder {dest_dir} on {description}"
-msgstr ""
+msgstr "బ్యాకప్ ఇమేజ్ {description} లోని {dest_dir} ఫోల్డర్‌లో రాయబడుతుంది"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Confirm the following backup configuration."
-msgstr ""
+msgstr "కింది బ్యాకప్ సెట్టింగ్‌లను నిర్ధారించండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "On successful completion of the task, perform the following action: "
-msgstr ""
+msgstr "పని విజయవంతంగా పూర్తయ్యాక ఇది చేయండి: "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Do nothing"
-msgstr ""
+msgstr "ఏమీ చేయవద్దు"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Shutdown"
-msgstr ""
+msgstr "షట్ డౌన్ చేయండి"
 
 msgid "Reboot"
 msgstr "రీబూట్ చేయండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Rescue: Ignore filesystem inconsistencies and bad sectors"
-msgstr ""
+msgstr "రెస్క్యూ: ఫైల్ సిస్టమ్ లోపాలను, చెడు సెక్టార్‌లను పట్టించుకోవద్దు"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "<b>Enabling \"Rescue\" may suppress important errors. Use with caution.</b>"
-msgstr ""
+msgstr "<b>\"రెస్క్యూ\"ను ఆన్ చేస్తే ముఖ్యమైన లోపాలు కనబడకుండా పోవచ్చు. జాగ్రత్తగా ఉపయోగించండి.</b>"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "To start the backup, click <b>Next</b>."
-msgstr ""
+msgstr "బ్యాకప్ ప్రారంభించడానికి <b>తర్వాత</b> క్లిక్ చేయండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 8: Creating Backup Image"
-msgstr ""
+msgstr "దశ 8: బ్యాకప్ ఇమేజ్‌ను సృష్టిస్తోంది"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backing up your system to the location you selected.  This may take an hour or more depending on the speed of your computer and the amount of data."
-msgstr ""
+msgstr "మీరు ఎంచుకున్న చోట మీ సిస్టమ్ బ్యాకప్‌ను సృష్టిస్తోంది.  మీ కంప్యూటర్ వేగం, డేటా పరిమాణాన్ని బట్టి దీనికి ఒక గంట లేదా అంతకంటే ఎక్కువ సమయం పట్టవచ్చు."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Saving: {file}"
-msgstr ""
+msgstr "సేవ్ చేస్తోంది: {file}"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backup {partition_name} containing filesystem {filesystem} to {destination}"
-msgstr ""
+msgstr "పార్టిషన్ {partition_name} (ఫైల్ సిస్టమ్ {filesystem}) ను బ్యాకప్ చేస్తోంది, గమ్యం: {destination}"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Summary of Backup"
-msgstr ""
+msgstr "బ్యాకప్ సారాంశం"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Confirm the backup summary."
-msgstr ""
+msgstr "బ్యాకప్ సారాంశాన్ని చూసుకోండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backup Summary"
-msgstr ""
+msgstr "బ్యాకప్ సారాంశం"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "An operation is in progress. Do you wish to cancel?"
-msgstr ""
+msgstr "ఒక పని ఇంకా జరుగుతోంది. దాన్ని రద్దు చేయాలనుకుంటున్నారా?"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Operation cancelled by user."
-msgstr ""
+msgstr "వినియోగదారు పనిని రద్దు చేశారు."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Rescue option is enabled."
-msgstr ""
+msgstr "రెస్క్యూ ఎంపిక ఆన్‌లో ఉంది."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Error creating backup: "
-msgstr ""
+msgstr "బ్యాకప్ సృష్టించడంలో లోపం: "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Failed to write destination file. Please confirm it is valid to create the provided file path, and try again."
-msgstr ""
+msgstr "గమ్య ఫైల్‌ను రాయడం విఫలమైంది. ఇచ్చిన పాత్‌లో ఫైల్‌ను సృష్టించవచ్చో లేదో చూసి, మళ్లీ ప్రయత్నించండి."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successful backup of swap partition {partition_name}"
-msgstr ""
+msgstr "స్వాప్ పార్టిషన్ {partition_name} బ్యాకప్ విజయవంతమైంది"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "<b>Failed to backup partition</b> {partition_name}"
-msgstr ""
+msgstr "<b>పార్టిషన్ బ్యాకప్ విఫలమైంది</b> {partition_name}"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successful backup of partition {partition_name}"
-msgstr ""
+msgstr "పార్టిషన్ {partition_name} బ్యాకప్ విజయవంతమైంది"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backup saved successfully."
-msgstr ""
+msgstr "బ్యాకప్ విజయవంతంగా సేవ్ అయింది."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backup succeeded with some errors:"
-msgstr ""
+msgstr "బ్యాకప్ కొన్ని లోపాలతో పూర్తయింది:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backup operation failed:"
-msgstr ""
+msgstr "బ్యాకప్ విఫలమైంది:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "User requested operation to stop."
-msgstr ""
+msgstr "వినియోగదారు పనిని ఆపమని కోరారు."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Operation took {num_minutes} minutes."
-msgstr ""
+msgstr "ఈ పనికి {num_minutes} నిమిషాలు పట్టింది."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "To start a new session, click <b>Next</b>"
-msgstr ""
+msgstr "కొత్త సెషన్‌ను ప్రారంభించడానికి <b>తర్వాత</b> క్లిక్ చేయండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 1: Select Image Location"
-msgstr ""
+msgstr "దశ 1: ఇమేజ్ ఉన్న చోటును ఎంచుకోండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Where are the image files stored?"
-msgstr ""
+msgstr "ఇమేజ్ ఫైల్‌లు ఎక్కడ ఉన్నాయి?"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the partition which contains the image files:"
-msgstr ""
+msgstr "ఇమేజ్ ఫైల్‌లు ఉన్న పార్టిషన్‌ను ఎంచుకోండి:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 2: Select Backup Image"
-msgstr ""
+msgstr "దశ 2: బ్యాకప్ ఇమేజ్‌ను ఎంచుకోండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Click <b>Browse</b> to select the folder containing image files."
-msgstr ""
+msgstr "ఇమేజ్ ఫైల్‌లు ఉన్న ఫోల్డర్‌ను ఎంచుకోవడానికి <b>బ్రౌజ్ చేయండి</b> క్లిక్ చేయండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the image file to restore."
-msgstr ""
+msgstr "రీస్టోర్ చేయాల్సిన ఇమేజ్ ఫైల్‌ను ఎంచుకోండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 3: Select Drive To Restore"
-msgstr ""
+msgstr "దశ 3: ఏ డ్రైవ్‌పైకి రీస్టోర్ చేయాలో ఎంచుకోండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the destination drive to restore with the selected image."
-msgstr ""
+msgstr "ఎంచుకున్న ఇమేజ్‌ను ఏ గమ్య డ్రైవ్‌కు రీస్టోర్ చేయాలో ఎంచుకోండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 4: Select Partitions to Restore"
-msgstr ""
+msgstr "దశ 4: రీస్టోర్ చేయాల్సిన పార్టిషన్‌లను ఎంచుకోండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select which partitions from the backup image to restore, and whether to overwrite the partition table. <b>Leave everything selected to completely restore the destination drive.</b>"
-msgstr ""
+msgstr "బ్యాకప్ ఇమేజ్‌లోని ఏ పార్టిషన్‌లను రీస్టోర్ చేయాలో, పార్టిషన్ టేబుల్‌ను ఓవర్‌రైట్ చేయాలో వద్దో ఎంచుకోండి. <b>గమ్య డ్రైవ్‌ను పూర్తిగా రీస్టోర్ చేయడానికి అన్నింటినీ ఎంచుకుని ఉంచండి.</b>"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Selected image"
-msgstr ""
+msgstr "ఎంచుకున్న ఇమేజ్"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Destination partition"
-msgstr ""
+msgstr "గమ్య పార్టిషన్"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Overwrite partition table"
-msgstr ""
+msgstr "పార్టిషన్ టేబుల్‌ను ఓవర్‌రైట్ చేయండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "You will be overwriting the partition table."
-msgstr ""
+msgstr "మీరు పార్టిషన్ టేబుల్‌ను ఓవర్‌రైట్ చేయబోతున్నారు."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The \"destination partition\" column has been updated using the information stored within the backup image.\n\n<b>If partitions have been resized, new partitions added, or additional operating systems installed <i>since the backup image was created</i>, then the destination drive's partition table will not match the backup image, and overwriting the destination drive's partition table will render these resized and additional partitions permanently inaccessible.</b> If you have not modified the partition table in such a way since creating this backup then overwriting the partition table is completely safe and will have no negative effects."
 msgstr ""
+"బ్యాకప్ ఇమేజ్‌లో ఉన్న సమాచారంతో \"గమ్య పార్టిషన్\" కాలమ్ అప్‌డేట్ చేయబడింది.\n"
+"\n"
+"<b><i>బ్యాకప్ ఇమేజ్ సృష్టించిన తర్వాత</i> పార్టిషన్‌ల పరిమాణం మార్చి ఉంటే, కొత్త పార్టిషన్‌లు చేర్చి ఉంటే, లేదా మరిన్ని ఆపరేటింగ్ సిస్టమ్‌లు ఇన్‌స్టాల్ చేసి ఉంటే, గమ్య డ్రైవ్ పార్టిషన్ టేబుల్ బ్యాకప్ ఇమేజ్‌తో సరిపోలదు. అప్పుడు గమ్య డ్రైవ్ పార్టిషన్ టేబుల్‌ను ఓవర్‌రైట్ చేస్తే, పరిమాణం మార్చిన పార్టిషన్‌లు, కొత్తగా చేర్చిన పార్టిషన్‌లు శాశ్వతంగా అందుబాటులో లేకుండా పోతాయి.</b> ఈ బ్యాకప్ సృష్టించిన తర్వాత పార్టిషన్ టేబుల్‌లో అలాంటి మార్పులేవీ చేయకపోతే, పార్టిషన్ టేబుల్‌ను ఓవర్‌రైట్ చేయడం పూర్తిగా సురక్షితం, దానివల్ల ఎలాంటి చెడు ప్రభావం ఉండదు."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "You will <b>not</b> be overwriting the partition table."
-msgstr ""
+msgstr "మీరు పార్టిషన్ టేబుల్‌ను ఓవర్‌రైట్ <b>చేయబోవడం లేదు</b>."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The source does not contain a partition table."
-msgstr ""
+msgstr "మూలంలో పార్టిషన్ టేబుల్ లేదు."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The \"destination partition\" column has been updated with destination drive's existing partition table information.\n\n<b>The destination partition column can be modified as a dropdown menu. Incorrectly mapping the destination partitions may cause operating systems to no longer boot.</b> If you are unsure of the mapping, consider if it's more suitable to instead overwrite the partition table."
 msgstr ""
+"గమ్య డ్రైవ్‌లో ప్రస్తుతం ఉన్న పార్టిషన్ టేబుల్ సమాచారంతో \"గమ్య పార్టిషన్\" కాలమ్ అప్‌డేట్ చేయబడింది.\n"
+"\n"
+"<b>గమ్య పార్టిషన్ కాలమ్‌ను డ్రాప్-డౌన్ మెనూతో మార్చవచ్చు. గమ్య పార్టిషన్‌లను తప్పుగా జత చేస్తే ఆపరేటింగ్ సిస్టమ్‌లు ఇక బూట్ కాకపోవచ్చు.</b> ఏది దేనితో జత చేయాలో మీకు ఖచ్చితంగా తెలియకపోతే, దానికి బదులుగా పార్టిషన్ టేబుల్‌ను ఓవర్‌రైట్ చేయడం మంచిదేమో ఆలోచించండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "No destination partition selected. Use the destination partition drop-down menu to select the destination"
-msgstr ""
+msgstr "గమ్య పార్టిషన్ ఏదీ ఎంచుకోలేదు. గమ్యాన్ని ఎంచుకోవడానికి గమ్య పార్టిషన్ డ్రాప్-డౌన్ మెనూను ఉపయోగించండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Not restoring this partition"
-msgstr ""
+msgstr "ఈ పార్టిషన్ రీస్టోర్ చేయబడదు"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "When you are ready to continue, click <b>Next</b>."
-msgstr ""
+msgstr "మీరు కొనసాగడానికి సిద్ధంగా ఉన్నప్పుడు <b>తర్వాత</b> క్లిక్ చేయండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Scanning and unmounting any Logical Volume Manager (LVM) Logical Volumes…"
-msgstr ""
+msgstr "Logical Volume Manager (LVM) లాజికల్ వాల్యూమ్‌లను వెతికి అన్‌మౌంట్ చేస్తోంది…"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The source partition table's final partition ({source}: {source_size} bytes) must refer to a region completely within the destination disk ({destination_size} bytes)."
-msgstr ""
+msgstr "మూల పార్టిషన్ టేబుల్‌లోని చివరి పార్టిషన్ ({source}: {source_size} బైట్‌లు) పూర్తిగా గమ్య డిస్క్ ({destination_size} బైట్‌లు) లోపల ఉండాలి."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Rescuezilla cannot yet automatically shrink partitions to restore from large disks to smaller disks. The final partition currently must always completely reside within the destination disk.\n"
 "\n"
 "Currently the only way to restore to disks smaller than original is to first use GParted Partition Editor to shrink the final partition of the original disk before making a new backup image. Please read the following instructions for more information:\n"
 "\n"
 "{url}"
 msgstr ""
+"పెద్ద డిస్క్‌ల నుండి చిన్న డిస్క్‌లకు రీస్టోర్ చేయడానికి Rescuezilla ఇంకా పార్టిషన్‌లను ఆటోమేటిక్‌గా చిన్నవిగా చేయలేదు. ప్రస్తుతం చివరి పార్టిషన్ ఎల్లప్పుడూ పూర్తిగా గమ్య డిస్క్ లోపల ఉండాలి.\n"
+"\n"
+"అసలు డిస్క్ కంటే చిన్న డిస్క్‌కు రీస్టోర్ చేయడానికి ప్రస్తుతం ఒకే మార్గం ఉంది: కొత్త బ్యాకప్ ఇమేజ్ సృష్టించే ముందు GParted Partition Editor తో అసలు డిస్క్‌లోని చివరి పార్టిషన్‌ను చిన్నదిగా చేయండి. మరింత సమాచారం కోసం దయచేసి ఈ సూచనలను చదవండి:\n"
+"\n"
+"{url}"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 5: Confirm Restore Configuration"
-msgstr ""
+msgstr "దశ 5: రీస్టోర్ సెట్టింగ్‌లను నిర్ధారించండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Confirm the following restore configuration."
-msgstr ""
+msgstr "కింది రీస్టోర్ సెట్టింగ్‌లను నిర్ధారించండి."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Are you sure you want to restore the backup to {destination_drive}? Doing so will permanently overwrite data on this drive!"
-msgstr ""
+msgstr "మీరు ఖచ్చితంగా బ్యాకప్‌ను {destination_drive} కు రీస్టోర్ చేయాలనుకుంటున్నారా? అలా చేస్తే ఆ గమ్య డ్రైవ్‌లో ప్రస్తుతం ఉన్న డేటా ఓవర్‌రైట్ అయి శాశ్వతంగా చెరిగిపోతుంది!"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Source image"
-msgstr ""
+msgstr "మూల ఇమేజ్"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Destination drive"
-msgstr ""
+msgstr "గమ్య డ్రైవ్"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Restoring the following partitions"
-msgstr ""
+msgstr "ఈ పార్టిషన్‌లు రీస్టోర్ చేయబడతాయి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "WILL BE OVERWRITING PARTITION TABLE"
-msgstr ""
+msgstr "హెచ్చరిక: పార్టిషన్ టేబుల్ ఓవర్‌రైట్ చేయబడుతుంది"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Will <b>NOT</b> be overwriting partition table"
-msgstr ""
+msgstr "పార్టిషన్ టేబుల్ ఓవర్‌రైట్ <b>చేయబడదు</b>"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "To start the restore, click <b>Next</b>."
-msgstr ""
+msgstr "రీస్టోర్ ప్రారంభించడానికి <b>తర్వాత</b> క్లిక్ చేయండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Restoring From Backup"
-msgstr ""
+msgstr "బ్యాకప్ నుండి రీస్టోర్ చేస్తోంది"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Restoring your system from the image you selected.  This may take an hour or more depending on the speed of your computer and the amount of data."
-msgstr ""
+msgstr "మీరు ఎంచుకున్న ఇమేజ్ నుండి మీ సిస్టమ్‌ను రీస్టోర్ చేస్తోంది.  మీ కంప్యూటర్ వేగం, డేటా పరిమాణాన్ని బట్టి దీనికి ఒక గంట లేదా అంతకంటే ఎక్కువ సమయం పట్టవచ్చు."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Refreshing partition table"
-msgstr ""
+msgstr "పార్టిషన్ టేబుల్‌ను రిఫ్రెష్ చేస్తోంది"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Restoring {description} to {destination_partition} ({destination_description})"
-msgstr ""
+msgstr "{description} ను {destination_partition} ({destination_description}) కు రీస్టోర్ చేస్తోంది"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Synchronizing disks…"
-msgstr ""
+msgstr "డిస్క్‌లను సింక్రనైజ్ చేస్తోంది…"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Querying hard drive geometry of {device}"
-msgstr ""
+msgstr "{device} హార్డ్ డ్రైవ్ జ్యామితి సమాచారాన్ని పొందుతోంది"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Probing {device} with {app}"
-msgstr ""
+msgstr "{app} తో {device} ను పరిశీలిస్తోంది"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Growing filesystem {partition} ({filesystem}). This may take a while…"
-msgstr ""
+msgstr "ఫైల్ సిస్టమ్ {partition} ({filesystem}) ను పెద్దదిగా చేస్తోంది. దీనికి కొంత సమయం పట్టవచ్చు…"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Resizing partition {partition} ({filesystem}) failed: {msg}"
-msgstr ""
+msgstr "పార్టిషన్ {partition} ({filesystem}) పరిమాణాన్ని మార్చడం విఫలమైంది: {msg}"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successfully adjusted NTFS filesystem geometry of {ntfs_device} using values from {geometry_source}"
-msgstr ""
+msgstr "{geometry_source} నుండి తీసుకున్న విలువలతో {ntfs_device} NTFS ఫైల్ సిస్టమ్ జ్యామితి విజయవంతంగా సరిచేయబడింది"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Failed to adjust NTFS filesystem geometry of {ntfs_device}"
-msgstr ""
+msgstr "{ntfs_device} NTFS ఫైల్ సిస్టమ్ జ్యామితిని సరిచేయడం విఫలమైంది"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Removing udev MAC address records (if any)"
-msgstr ""
+msgstr "udev MAC చిరునామా రికార్డులను తొలగిస్తోంది (ఉంటే)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Re-installing syslinux (if any)"
-msgstr ""
+msgstr "syslinux ను మళ్లీ ఇన్‌స్టాల్ చేస్తోంది (ఉంటే)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successfully re-installed syslinux bootloader"
-msgstr ""
+msgstr "syslinux బూట్‌లోడర్ విజయవంతంగా మళ్లీ ఇన్‌స్టాల్ అయింది"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Re-installing GRUB bootloader (if any)"
-msgstr ""
+msgstr "GRUB బూట్‌లోడర్‌ను మళ్లీ ఇన్‌స్టాల్ చేస్తోంది (ఉంటే)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successfully re-installed GRUB bootloader"
-msgstr ""
+msgstr "GRUB బూట్‌లోడర్ విజయవంతంగా మళ్లీ ఇన్‌స్టాల్ అయింది"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Did not update GRUB bootloader (if any)"
-msgstr ""
+msgstr "GRUB బూట్‌లోడర్ (ఉంటే) అప్‌డేట్ చేయబడలేదు"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Updating initramfs (if any)"
-msgstr ""
+msgstr "initramfs ను అప్‌డేట్ చేస్తోంది (ఉంటే)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successfully updated initramfs"
-msgstr ""
+msgstr "initramfs విజయవంతంగా అప్‌డేట్ అయింది"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Updating EFI NVRAM…"
-msgstr ""
+msgstr "EFI NVRAM ను అప్‌డేట్ చేస్తోంది…"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successfully updated EFI NVRAM"
-msgstr ""
+msgstr "EFI NVRAM విజయవంతంగా అప్‌డేట్ అయింది"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Error restoring image: "
-msgstr ""
+msgstr "ఇమేజ్‌ను రీస్టోర్ చేయడంలో లోపం: "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Could not restore sfdisk partition table as file has zero length: "
-msgstr ""
+msgstr "ఫైల్ ఖాళీగా (పొడవు సున్నా) ఉన్నందున sfdisk పార్టిషన్ టేబుల్‌ను రీస్టోర్ చేయడం సాధ్యం కాలేదు: "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successfully restored partition table."
-msgstr ""
+msgstr "పార్టిషన్ టేబుల్ విజయవంతంగా రీస్టోర్ అయింది."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Failed to refresh the devices' partition table. This can happen if another process is accessing the partition table."
-msgstr ""
+msgstr "పరికరం పార్టిషన్ టేబుల్‌ను రిఫ్రెష్ చేయడం విఫలమైంది. మరో ప్రాసెస్ పార్టిషన్ టేబుల్‌ను ఉపయోగిస్తుంటే ఇలా జరగవచ్చు."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unable to restore partition {destination_partition} because there is no saved image associated with: {description}."
-msgstr ""
+msgstr "పార్టిషన్ {destination_partition} ను రీస్టోర్ చేయడం సాధ్యం కాలేదు, ఎందుకంటే దీనికి సంబంధించిన సేవ్ చేసిన ఇమేజ్ లేదు: {description}."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "This may occur if Clonezilla was originally unable to backup this partition."
-msgstr ""
+msgstr "Clonezilla మొదట్లోనే ఈ పార్టిషన్‌ను బ్యాకప్ చేయలేకపోయి ఉంటే ఇలా జరగవచ్చు."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Error restoring partition {image_key} to {destination_partition}."
-msgstr ""
+msgstr "పార్టిషన్ {image_key} ను {destination_partition} కు రీస్టోర్ చేయడంలో లోపం."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successfully restored image partition {image} to {destination_partition}"
-msgstr ""
+msgstr "ఇమేజ్ పార్టిషన్ {image} విజయవంతంగా {destination_partition} కు రీస్టోర్ అయింది"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Summary of Restore"
-msgstr ""
+msgstr "రీస్టోర్ సారాంశం"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Restore Summary"
-msgstr ""
+msgstr "రీస్టోర్ సారాంశం"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Confirm the restore summary."
-msgstr ""
+msgstr "రీస్టోర్ సారాంశాన్ని చూసుకోండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backup restored successfully."
-msgstr ""
+msgstr "బ్యాకప్ విజయవంతంగా రీస్టోర్ అయింది."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Image Explorer\n"
 "      (beta)"
 msgstr ""
+"Image Explorer\n"
+"      (బీటా)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Image Explorer (beta)"
-msgstr ""
+msgstr "Image Explorer (బీటా)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the image file to explore"
-msgstr ""
+msgstr "లోపల చూడాల్సిన ఇమేజ్ ఫైల్‌ను ఎంచుకోండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 3: Select Partition to Explore"
-msgstr ""
+msgstr "దశ 3: చూడాల్సిన పార్టిషన్‌ను ఎంచుకోండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the partition to access files from."
-msgstr ""
+msgstr "ఏ పార్టిషన్‌లోని ఫైల్‌లు కావాలో ఆ పార్టిషన్‌ను ఎంచుకోండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Click <b>Mount</b> to mount the backup image (as read-only)."
-msgstr ""
+msgstr "బ్యాకప్ ఇమేజ్‌ను మౌంట్ చేయడానికి <b>మౌంట్ చేయండి</b> క్లిక్ చేయండి (చదవడానికి మాత్రమే)."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Mount"
-msgstr ""
+msgstr "మౌంట్ చేయండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Mounting as read-only…"
-msgstr ""
+msgstr "చదవడానికి మాత్రమే మౌంట్ చేస్తోంది…"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unmount"
-msgstr ""
+msgstr "అన్‌మౌంట్ చేయండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Once the partition has been mounted, click <b>Open in file manager</b> to access your files."
-msgstr ""
+msgstr "పార్టిషన్ మౌంట్ అయిన తర్వాత, మీ ఫైల్‌లను చూడటానికి <b>ఫైల్ మేనేజర్‌లో తెరవండి</b> క్లిక్ చేయండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Open in file manager"
-msgstr ""
+msgstr "ఫైల్ మేనేజర్‌లో తెరవండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Verify"
-msgstr ""
+msgstr "తనిఖీ"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select one or more images to verify."
-msgstr ""
+msgstr "తనిఖీ చేయడానికి ఒకటి లేదా అంతకంటే ఎక్కువ ఇమేజ్‌లను ఎంచుకోండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "To begin verification, click <b>Next</b>."
-msgstr ""
+msgstr "తనిఖీ ప్రారంభించడానికి <b>తర్వాత</b> క్లిక్ చేయండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Verifying Image"
-msgstr ""
+msgstr "ఇమేజ్‌ను తనిఖీ చేస్తోంది"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Verifying the selected image(s)."
-msgstr ""
+msgstr "ఎంచుకున్న ఇమేజ్‌లను తనిఖీ చేస్తోంది."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Verifying {image_name}"
-msgstr ""
+msgstr "{image_name} ను తనిఖీ చేస్తోంది"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Summary of Verification"
-msgstr ""
+msgstr "తనిఖీ సారాంశం"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Confirm the verification summary."
-msgstr ""
+msgstr "తనిఖీ సారాంశాన్ని చూసుకోండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Verification Summary"
-msgstr ""
+msgstr "తనిఖీ సారాంశం"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "To verify another image, click <b>Back</b>."
-msgstr ""
+msgstr "మరో ఇమేజ్‌ను తనిఖీ చేయడానికి <b>వెనుకకు</b> క్లిక్ చేయండి."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "✔"
-msgstr ""
+msgstr "✔"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "❌"
-msgstr ""
+msgstr "❌"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "MBR backup appears correct."
-msgstr ""
+msgstr "MBR బ్యాకప్ సరిగ్గా ఉన్నట్లు కనిపిస్తోంది."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "No partition table found."
-msgstr ""
+msgstr "పార్టిషన్ టేబుల్ కనబడలేదు."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Sfdisk partition table file is empty or missing."
-msgstr ""
+msgstr "Sfdisk పార్టిషన్ టేబుల్ ఫైల్ ఖాళీగా ఉంది లేదా లేదు."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Sfdisk partition table file is present."
-msgstr ""
+msgstr "Sfdisk పార్టిషన్ టేబుల్ ఫైల్ ఉంది."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unable to verify."
-msgstr ""
+msgstr "తనిఖీ చేయడం సాధ్యం కాలేదు."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "{partition}: filesystem image successfully verified."
-msgstr ""
+msgstr "{partition}: ఫైల్ సిస్టమ్ ఇమేజ్ విజయవంతంగా తనిఖీ చేయబడింది."

@@ -19,11 +19,15 @@ msgstr "సెషన్ ముగింపు"
 msgid "Cancel"
 msgstr "రద్దు చేయి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Shutdown"
-msgstr ""
+msgstr "షట్ డౌన్ చేయండి"
 
 msgid "Reboot"
 msgstr "రీబూట్ చేయండి"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Choose action."
-msgstr ""
+msgstr "చర్యను ఎంచుకోండి."
