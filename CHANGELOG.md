@@ -5,6 +5,18 @@
 * Upgraded to latest partclone `0.3.55` (released November 2026) from partclone `0.3.47` (released May 2026)
 * Added fonts for the remaining missing writing systems, including Bengali and Hindi
 * Fixed Arabic, Hebrew, Persian and Telugu text being displayed as boxes by adding fonts
+* Prefilled AI-generated, context-aware translations for eight widely spoken languages that had little or no human translation, yet have strong machine translation support
+    * Marked with a "✨" in the boot menu and on the welcome page, with a notice on every page that links to [Weblate](https://hosted.weblate.org/projects/rescuezilla/) so that users can review and correct issues
+    * Existing translations are untouched, including all 33 other languages with complete or near-complete human translations
+    * Languages:
+        * Bengali/বাংলা (bn-BD)
+        * Filipino (fil-PH)
+        * Hindi/हिन्दी (hi-IN)
+        * Marathi/मराठी (mr-IN)
+        * Persian/فارسی (fa-IR)
+        * Swahili/Kiswahili (sw-KE)
+        * Telugu/తెలుగు (te-IN)
+        * Urdu/اردو (ur-PK)
 
 # Rescuezilla v2.6.2 (2026-05-15)
 

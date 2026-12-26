@@ -46,6 +46,7 @@ from utility import (
     Utility,
     AreYouSureModalPopup,
     _,
+    get_ai_translated_language,
 )
 from wizard_state import (
     Mode,
@@ -59,7 +60,7 @@ from wizard_state import (
 import gi
 
 gi.require_version("Gtk", "3.0")
-from gi.repository import Gtk, GObject  # noqa: E402
+from gi.repository import GLib, Gtk, GObject  # noqa: E402
 
 
 class Handler:
@@ -111,6 +112,9 @@ class Handler:
         self.image_explorer_partition_selection_list = self.builder.get_object(
             "image_explorer_partition_selection_list"
         )
+        self.ai_translated_language = get_ai_translated_language()
+        if self.ai_translated_language is not None:
+            self.display_ai_translation_notice()
         self.set_support_information_linkbutton_visible(False)
         self.set_patreon_call_to_action_visible(True)
         # TODO: Remove the need to set this variable to None
@@ -321,8 +325,47 @@ class Handler:
             is_visible
         )
 
+    # Tell users that the translation is AI-generated, and link to the website where they can correct it. This replaces the
+    # Patreon call-to-action on every page. The notice is in English too, for users who cannot understand the translation.
+    def display_ai_translation_notice(self):
+        welcome_title = self.builder.get_object("welcome_title")
+        welcome_title.set_text(welcome_title.get_text() + " ✨")
+
+        english_notice = "✨ means the translation is an AI-generated draft. Please visit Weblate to review and correct translations"
+        notice = english_notice
+        translated_notice = _(
+            "✨ means the translation is an AI-generated draft. Please visit Weblate to review and correct translations"
+        )
+        if translated_notice != english_notice:
+            notice = translated_notice + "\n" + english_notice
+        for page in [
+            "welcome",
+            "backup_step8",
+            "backup_step9",
+            "restore_step6",
+            "restore_step7",
+            "verify_step3",
+            "verify_step4",
+            "clone_step6",
+            "clone_step7",
+            "image_explorer_step3",
+        ]:
+            linkbutton = self.builder.get_object(page + "_patreon_linkbutton")
+            linkbutton.set_uri(
+                "https://hosted.weblate.org/translate/rescuezilla/-/"
+                + self.ai_translated_language
+                + "/?q=state:needs-editing"
+            )
+            label = linkbutton.get_child()
+            label.set_justify(Gtk.Justification.CENTER)
+            label.set_markup("<b>" + GLib.markup_escape_text(notice) + "</b>")
+            linkbutton.set_visible(True)
+
     # Ask users to contribute on the crowdfunding website Patreon.
     def set_patreon_call_to_action_visible(self, is_visible):
+        if self.ai_translated_language is not None:
+            # The AI translation notice has replaced the call-to-action, and is always visible
+            return
         self.builder.get_object("welcome_patreon_linkbutton").set_visible(is_visible)
         self.builder.get_object("backup_step9_patreon_linkbutton").set_visible(
             is_visible

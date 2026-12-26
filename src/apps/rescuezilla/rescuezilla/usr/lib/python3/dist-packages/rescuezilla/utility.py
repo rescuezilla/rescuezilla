@@ -47,6 +47,24 @@ def _(string):
     return gettext.gettext(string)
 
 
+# Languages where most of the translation is AI-generated, and not reviewed by a person yet. Keep this consistent with
+# the languages marked "✨" in the GRUB boot menu (src/livecd/image/boot/grub/grub.cfg).
+#
+# Only the PO files of these languages contain the notice about this ("✨ means the translation is..."). Do not add it to
+# the PO files of other languages, otherwise Weblate asks their translators to translate a text which is never displayed.
+AI_TRANSLATED_LANGUAGES = ["bn", "fa", "fil", "hi", "mr", "sw", "te", "ur"]
+
+
+def get_ai_translated_language():
+    """Return the code of the language in use (eg, "hi") if its translation is AI-generated, otherwise None."""
+    # Path is eg, /usr/share/locale/hi/LC_MESSAGES/rescuezilla.mo
+    mo_path = gettext.find("rescuezilla")
+    if mo_path is None:
+        return None
+    language = os.path.basename(os.path.dirname(os.path.dirname(mo_path)))
+    return language if language in AI_TRANSLATED_LANGUAGES else None
+
+
 class PleaseWaitModalPopup:
     def __init__(self, builder, title, message, on_close_callback=None):
         self._main_window = builder.get_object("main_window")
