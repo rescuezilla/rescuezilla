@@ -216,10 +216,6 @@ msgid "Description"
 msgstr "Opis"
 
 #, python-brace-format
-msgid "Drive {drive_number}, Partition {partition_number}"
-msgstr "Dysk {drive_number}, Partycja {partition_number}"
-
-#, python-brace-format
 msgid "Drive {drive_number}"
 msgstr "Dysk {drive_number}"
 
