@@ -12,7 +12,7 @@ jobs:
     with:
       variant: stonking-arm64
       iso-filename: rescuezilla.arm64.stonking.iso
-      artifact-name: rescuezilla-${{ github.ref_name }}-arm64.stonking.emulated.iso
+      artifact-name: rescuezilla-${{ github.ref_name }}-arm64.stonking.experimental.emulated.iso
       runs-on: ubuntu-latest
       install-qemu-user-static: true
       # GitHub-hosted runners allow up to 6 hours per job

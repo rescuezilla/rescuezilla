@@ -53,19 +53,19 @@ jobs:
       # Release asset name ("64bit" for AMD64, as before)
       artifact-name: rescuezilla-${{ github.ref_name }}-64bit.${{ matrix.variant }}.iso
 
-  # Native ARM64 build on GitHub's ARM64 runner. Not released yet, so it's a separate job that the release job doesn't
-  # wait for: an ARM64 build failure doesn't block a release.
+  # Native ARM64 build on GitHub's ARM64 runner. It's experimental, so it's a separate job: the release job waits for it,
+  # but an ARM64 build failure doesn't block a release.
   iso-arm64:
     uses: ./.github/workflows/build-iso.yml
     with:
       variant: stonking-arm64
       iso-filename: rescuezilla.arm64.stonking.iso
-      artifact-name: rescuezilla-${{ github.ref_name }}-arm64.stonking.iso
+      artifact-name: rescuezilla-${{ github.ref_name }}-arm64.stonking.experimental.iso
       runs-on: ubuntu-24.04-arm
 
   release:
-    needs: [checks, deb, iso]
-    # The checks job only runs (and so is only required to succeed) on a tag push
+    needs: [checks, deb, iso, iso-arm64]
+    # The checks job only runs (and so is only required to succeed) on a tag push. The iso-arm64 job may fail.
     if: ${{ !cancelled() && needs.deb.result == 'success' && needs.iso.result == 'success' && (needs.checks.result == 'success' || needs.checks.result == 'skipped') }}
     runs-on: ubuntu-latest
     permissions:
@@ -97,14 +97,11 @@ jobs:
           path: completed-artifacts/
           merge-multiple: true
 
-      # The ARM64 ISO image isn't released yet, so leave it out of the checksums and release assets (it remains
-      # downloadable as a workflow artifact). It's only present if the iso-arm64 job finished first, as the release job
-      # doesn't wait for it.
-      - run: |
-          shopt -s nullglob
-          mkdir unreleased-artifacts/
-          for iso in completed-artifacts/rescuezilla-*-arm64.*.iso; do mv "$iso" unreleased-artifacts/; done
-          ls -la completed-artifacts/ unreleased-artifacts/
+      - name: Warn if the experimental ARM64 ISO is missing
+        run: |
+          ls -la completed-artifacts/
+          compgen -G "completed-artifacts/rescuezilla-*-arm64.*.experimental.iso" \
+            || echo "::warning::The ARM64 ISO failed to build, so it is not included"
 
       - name: Create checksums for ISO images
         run: cd completed-artifacts && sudo ../src/scripts/create-iso-checksums.sh rescuezilla_${{env.DEB_VERSION}}-1_all.deb  rescuezilla-${{github.ref_name}}-*.iso
