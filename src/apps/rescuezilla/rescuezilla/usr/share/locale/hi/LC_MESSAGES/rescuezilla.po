@@ -17,73 +17,122 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: Weblate 4.10.1\n"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Welcome"
-msgstr ""
+msgstr "स्वागत है"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select an Option"
-msgstr ""
+msgstr "एक विकल्प चुनें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Easily create a backup image of your computer, or completely restore from one.  Click an option to begin:"
-msgstr ""
+msgstr "अपने कंप्यूटर की बैकअप इमेज आसानी से बनाएँ, या किसी इमेज से उसे पूरी तरह रीस्टोर करें।  शुरू करने के लिए किसी विकल्प पर क्लिक करें:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backup"
-msgstr ""
+msgstr "बैकअप"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Restore"
-msgstr ""
+msgstr "रीस्टोर"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Verify Image"
-msgstr ""
+msgstr "इमेज जाँचें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Need help? Start by checking the Rescuezilla frequently asked questions, then proceed to the Rescuezilla forum."
-msgstr ""
+msgstr "मदद चाहिए? पहले Rescuezilla के अक्सर पूछे जाने वाले सवाल देखें, फिर Rescuezilla फ़ोरम पर जाएँ।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Consider contributing $1/month on the crowdfunding website Patreon so Rescuezilla can continue to be developed."
-msgstr ""
+msgstr "क्राउडफ़ंडिंग वेबसाइट Patreon पर $1/माह का योगदान देने पर विचार करें, ताकि Rescuezilla का विकास जारी रह सके।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "✨ means the translation is an AI-generated draft. Please visit Weblate to review and correct translations"
+msgstr "✨ का मतलब है कि यह अनुवाद AI से बना ड्राफ़्ट है। अनुवाद जाँचने और सुधारने के लिए कृपया Weblate पर जाएँ"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Back"
-msgstr ""
+msgstr "पीछे"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Next >"
-msgstr ""
+msgstr "आगे >"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Please wait…"
-msgstr ""
+msgstr "कृपया प्रतीक्षा करें…"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Identifying disk drives…"
-msgstr ""
+msgstr "डिस्क ड्राइव पहचानी जा रही हैं…"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unmounting: {path}"
-msgstr ""
+msgstr "अनमाउंट किया जा रहा है: {path}"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unable to unmount {path}"
-msgstr ""
+msgstr "{path} को अनमाउंट नहीं किया जा सका"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Running: {app}"
-msgstr ""
+msgstr "चल रहा है: {app}"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Running {app} on {device}"
-msgstr ""
+msgstr "{device} पर {app} चल रहा है"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Failed to run command: "
-msgstr ""
+msgstr "कमांड नहीं चलाई जा सकी: "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Error querying drives: "
-msgstr ""
+msgstr "ड्राइव की जानकारी लेने में त्रुटि: "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Clone"
-msgstr ""
+msgstr "क्लोन"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 1: Understanding Cloning"
-msgstr ""
+msgstr "चरण 1: क्लोनिंग को समझना"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Please understand how \"cloning\" differs from \"imaging\"."
-msgstr ""
+msgstr "कृपया समझ लें कि \"क्लोनिंग\" और \"इमेजिंग\" में क्या अंतर है।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "This mode is for \"disk cloning\". Cloning means copying one drive and directly overwriting another drive. This is a direct one-step operation with no temporary storage required.\n"
 "\n"
 "Cloning is different to \"disk imaging\". Imaging means copying everything from one drive into very large files stored inside a folder on an external drive. Multiple images can be saved on the same external drive. These images can be restored back to the original disk, or to additional disks. In other words, for \"imaging\" the backup operation copies your drive to <i>files</i> that need to be stored on a drive at least temporarily before it can be restored.\n"
@@ -91,740 +140,1230 @@ msgid "This mode is for \"disk cloning\". Cloning means copying one drive and di
 ""
 "To use the \"imaging\" wizards, click <b>Back</b> and select <b>Backup</b> or <b>Restore</b>."
 msgstr ""
+"यह मोड \"डिस्क क्लोनिंग\" के लिए है। क्लोनिंग का मतलब है एक ड्राइव को कॉपी करके सीधे दूसरी ड्राइव पर लिखना, जिससे दूसरी ड्राइव का मौजूदा डेटा मिट जाता है। यह काम सीधे एक ही चरण में होता है और इसमें अस्थायी स्टोरेज की ज़रूरत नहीं होती।\n"
+"\n"
+"क्लोनिंग \"डिस्क इमेजिंग\" से अलग है। इमेजिंग का मतलब है एक ड्राइव की हर चीज़ को बहुत बड़ी फ़ाइलों में कॉपी करना, जो किसी बाहरी ड्राइव के फ़ोल्डर में रखी जाती हैं। एक ही बाहरी ड्राइव पर कई इमेज सहेजी जा सकती हैं। इन इमेज को मूल डिस्क पर या दूसरी डिस्क पर रीस्टोर किया जा सकता है। दूसरे शब्दों में, \"इमेजिंग\" में बैकअप आपकी ड्राइव को <i>फ़ाइलों</i> में कॉपी करता है, जिन्हें रीस्टोर करने से पहले कम से कम कुछ समय के लिए किसी ड्राइव पर रखना ज़रूरी होता है।\n"
+"\n"
+"\"इमेजिंग\" विज़ार्ड का उपयोग करने के लिए <b>पीछे</b> पर क्लिक करें और <b>बैकअप</b> या <b>रीस्टोर</b> चुनें।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "To begin the \"cloning\" wizard, click <b>Next</b>"
-msgstr ""
+msgstr "\"क्लोनिंग\" विज़ार्ड शुरू करने के लिए <b>आगे</b> पर क्लिक करें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 2: Select Source Drive"
-msgstr ""
+msgstr "चरण 2: स्रोत ड्राइव चुनें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the <b>source drive</b> to clone."
-msgstr ""
+msgstr "वह <b>स्रोत ड्राइव</b> चुनें जिसे क्लोन करना है।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the <b>destination drive</b> to overwrite."
-msgstr ""
+msgstr "वह <b>गंतव्य ड्राइव</b> चुनें जिसे ओवरराइट करना है।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 4: Select Partitions to Clone"
-msgstr ""
+msgstr "चरण 4: क्लोन करने के लिए पार्टीशन चुनें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select which partitions from the source drive to clone, and whether to overwrite the partition table. <b>Leave everything selected to completely clone the source drive to the destination drive.</b>"
-msgstr ""
+msgstr "चुनें कि स्रोत ड्राइव के कौन से पार्टीशन क्लोन करने हैं, और पार्टीशन टेबल को ओवरराइट करना है या नहीं। <b>स्रोत ड्राइव को गंतव्य ड्राइव पर पूरी तरह क्लोन करने के लिए सब कुछ चुना रहने दें।</b>"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 5: Confirm Cloning Configuration"
-msgstr ""
+msgstr "चरण 5: क्लोनिंग की सेटिंग की पुष्टि करें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Confirm the following cloning configuration."
-msgstr ""
+msgstr "क्लोनिंग की नीचे दी गई सेटिंग की पुष्टि करें।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Cloning the following partitions"
-msgstr ""
+msgstr "ये पार्टीशन क्लोन किए जाएँगे"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "To start cloning, click <b>Next</b>."
-msgstr ""
+msgstr "क्लोनिंग शुरू करने के लिए <b>आगे</b> पर क्लिक करें।"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Are you sure you want to clone the drive to {destination_drive}? Doing so will permanently overwrite data on this drive!"
-msgstr ""
+msgstr "क्या आप वाकई {destination_drive} पर ड्राइव क्लोन करना चाहते हैं? ऐसा करने पर उस गंतव्य ड्राइव का मौजूदा डेटा ओवरराइट होकर हमेशा के लिए मिट जाएगा!"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 6: Cloning Disk"
-msgstr ""
+msgstr "चरण 6: डिस्क क्लोन की जा रही है"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Cloning the drive you selected.  This may take an hour or more depending on the speed of your computer and the amount of data."
-msgstr ""
+msgstr "आपकी चुनी हुई ड्राइव क्लोन की जा रही है।  आपके कंप्यूटर की गति और डेटा की मात्रा के अनुसार इसमें एक घंटा या उससे अधिक समय लग सकता है।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Summary of Clone"
-msgstr ""
+msgstr "क्लोन का सारांश"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Clone Summary"
-msgstr ""
+msgstr "क्लोन सारांश"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Confirm the clone summary."
-msgstr ""
+msgstr "क्लोन का सारांश देख लें।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unable to shutdown Image Explorer"
-msgstr ""
+msgstr "Image Explorer को बंद नहीं किया जा सका"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 1: Select Drive To Backup"
-msgstr ""
+msgstr "चरण 1: बैकअप के लिए ड्राइव चुनें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the <b>source drive</b> that you would like to create a backup image from."
-msgstr ""
+msgstr "वह <b>स्रोत ड्राइव</b> चुनें जिसकी बैकअप इमेज आप बनाना चाहते हैं।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Drive"
-msgstr ""
+msgstr "ड्राइव"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Capacity"
-msgstr ""
+msgstr "क्षमता"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Drive Model"
-msgstr ""
+msgstr "ड्राइव मॉडल"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Serial Number"
-msgstr ""
+msgstr "सीरियल नंबर"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Partitions"
-msgstr ""
+msgstr "पार्टीशन"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Show hidden devices (for advanced users)"
-msgstr ""
+msgstr "छिपे हुए डिवाइस दिखाएँ (अनुभवी उपयोगकर्ताओं के लिए)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 2: Select Partitions to Save"
-msgstr ""
+msgstr "चरण 2: सहेजने के लिए पार्टीशन चुनें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select which partitions to create a backup of. <b>Leave all partitions selected if you are unsure.</b>"
-msgstr ""
+msgstr "चुनें कि किन पार्टीशन का बैकअप बनाना है। <b>अगर आपको पक्का पता नहीं है, तो सभी पार्टीशन चुने रहने दें।</b>"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Save"
-msgstr ""
+msgstr "सहेजें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "विवरण"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Drive {drive_number}"
-msgstr ""
+msgstr "ड्राइव {drive_number}"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Partition {partition_number}"
-msgstr ""
+msgstr "पार्टीशन {partition_number}"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 3: Select Destination Drive"
-msgstr ""
+msgstr "चरण 3: गंतव्य ड्राइव चुनें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Click on the box below to select the source drive that you would like to create a backup image from."
-msgstr ""
+msgstr "नीचे दिए गए बॉक्स पर क्लिक करके वह स्रोत ड्राइव चुनें जिसकी बैकअप इमेज आप बनाना चाहते हैं।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Connected directly to my computer"
-msgstr ""
+msgstr "सीधे मेरे कंप्यूटर से जुड़ी हुई"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Shared over a network"
-msgstr ""
+msgstr "नेटवर्क पर शेयर की हुई"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Where would you like to save the image?"
-msgstr ""
+msgstr "आप इमेज कहाँ सहेजना चाहते हैं?"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Windows shared folder (SMB/CIFS, Samba)"
-msgstr ""
+msgstr "Windows शेयर्ड फ़ोल्डर (SMB/CIFS, Samba)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Search network"
-msgstr ""
+msgstr "नेटवर्क में खोजें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Server"
-msgstr ""
+msgstr "सर्वर"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Share location (UNC path)"
-msgstr ""
+msgstr "शेयर का पता (UNC पाथ)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Username"
-msgstr ""
+msgstr "उपयोगकर्ता नाम"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Password"
-msgstr ""
+msgstr "पासवर्ड"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Domain"
-msgstr ""
+msgstr "डोमेन"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Version"
-msgstr ""
+msgstr "संस्करण"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "default (Negotiate highest SMB2+ supported by client and server)"
-msgstr ""
+msgstr "डिफ़ॉल्ट (क्लाइंट और सर्वर दोनों में समर्थित सबसे नया SMB2+ संस्करण अपने-आप चुनें)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "1.0 (The classic CIFS/SMBv1 protocol)"
-msgstr ""
+msgstr "1.0 (पुराना मूल CIFS/SMBv1 प्रोटोकॉल)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "2.0 (Introduced in Vista SP1, Windows Server 2008)"
-msgstr ""
+msgstr "2.0 (Vista SP1, Windows Server 2008 से शुरू)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "2.1 (Introduced in Windows 7, Windows Server 2008R2)"
-msgstr ""
+msgstr "2.1 (Windows 7, Windows Server 2008R2 से शुरू)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "3 (The SMBv3.0 protocol version and above)"
-msgstr ""
+msgstr "3 (SMBv3.0 प्रोटोकॉल संस्करण और उससे नए)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "3.0 (Introduced in Windows 8, Windows Server 2012)"
-msgstr ""
+msgstr "3.0 (Windows 8, Windows Server 2012 से शुरू)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "3.0.2 (Introduced in Windows 8.1, Windows Server 2012R2)"
-msgstr ""
+msgstr "3.0.2 (Windows 8.1, Windows Server 2012R2 से शुरू)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "3.1.1 (Introduced in Windows 10, Windows Server 2016)"
-msgstr ""
+msgstr "3.1.1 (Windows 10, Windows Server 2016 से शुरू)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unspecified (Tries NFS v4.2 first, then negotiates with server down until finds a supported version)"
-msgstr ""
+msgstr "अनिर्दिष्ट (पहले NFS v4.2 आज़माता है, फिर समर्थित संस्करण मिलने तक पुराने संस्करण आज़माता है)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "NFSv3"
-msgstr ""
+msgstr "NFSv3"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "NFSv4"
-msgstr ""
+msgstr "NFSv4"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Remote path"
-msgstr ""
+msgstr "रिमोट पाथ"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Exported path"
-msgstr ""
+msgstr "एक्सपोर्ट किया गया पाथ"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Identity File"
-msgstr ""
+msgstr "पहचान फ़ाइल (SSH कुंजी)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Port"
-msgstr ""
+msgstr "पोर्ट"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select network-shared storage location:"
-msgstr ""
+msgstr "नेटवर्क पर शेयर किया हुआ स्टोरेज चुनें:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the partition where the image files will be saved to"
-msgstr ""
+msgstr "वह पार्टीशन चुनें जहाँ इमेज फ़ाइलें सहेजी जाएँगी"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Partition"
-msgstr ""
+msgstr "पार्टीशन"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Mounting…"
-msgstr ""
+msgstr "माउंट किया जा रहा है…"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Close this popup to cancel the mount operation."
-msgstr ""
+msgstr "माउंट करना रद्द करने के लिए यह पॉपअप बंद करें।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Please ensure the username, password and other fields provided are correct, and try again."
-msgstr ""
+msgstr "कृपया जाँच लें कि उपयोगकर्ता नाम, पासवर्ड और बाकी जानकारी सही है, और फिर से कोशिश करें।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Must provide either password or SSH identity file."
-msgstr ""
+msgstr "पासवर्ड या SSH पहचान फ़ाइल में से कोई एक देना ज़रूरी है।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Scanning folder for backup images…"
-msgstr ""
+msgstr "फ़ोल्डर में बैकअप इमेज खोजी जा रही हैं…"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "({timeout_seconds} second timeout)"
-msgstr ""
+msgstr "(समय सीमा {timeout_seconds} सेकंड)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Close this popup to cancel scanning the selected folder and subfolders."
-msgstr ""
+msgstr "चुने हुए फ़ोल्डर और उसके सबफ़ोल्डर में खोज रद्द करने के लिए यह पॉपअप बंद करें।"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Scanning: {filename}"
-msgstr ""
+msgstr "स्कैन किया जा रहा है: {filename}"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Error processing the following images:"
-msgstr ""
+msgstr "इन इमेज को प्रोसेस करने में त्रुटि हुई:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unable to fully process the image associated with the following partitions:"
-msgstr ""
+msgstr "इन पार्टीशन से जुड़ी इमेज को पूरी तरह प्रोसेस नहीं किया जा सका:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unable to fully process the following image:"
-msgstr ""
+msgstr "इस इमेज को पूरी तरह प्रोसेस नहीं किया जा सका:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Cannot find partition's associated partclone image"
-msgstr ""
+msgstr "पार्टीशन से जुड़ी partclone इमेज नहीं मिली"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "This can happen when loading images which Clonezilla was unable to completely backup."
-msgstr ""
+msgstr "ऐसा तब हो सकता है जब लोड की जा रही इमेज का पूरा बैकअप Clonezilla नहीं बना पाया था।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Note: This image format cannot distinguish between failed partclone backup and a user who chose not to backup a partition."
-msgstr ""
+msgstr "ध्यान दें: इस इमेज फ़ॉर्मैट से यह पता नहीं चल सकता कि partclone बैकअप विफल हुआ था या उपयोगकर्ता ने खुद उस पार्टीशन का बैकअप न बनाना चुना था।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Any other filesystems within the image should be restorable as normal."
-msgstr ""
+msgstr "इमेज में मौजूद बाकी फ़ाइल सिस्टम सामान्य रूप से रीस्टोर हो जाने चाहिए।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Needs decryption"
-msgstr ""
+msgstr "डिक्रिप्ट करना ज़रूरी है"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unknown filesystem"
-msgstr ""
+msgstr "अज्ञात फ़ाइल सिस्टम"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The backup's extended partition information is empty. If the backup contains an extended partition this will not restore correctly. All data is still fully recoverable but manual intervention is required to fully restore data within the extended partition. Please consult {url} for information and assistance."
-msgstr ""
+msgstr "बैकअप में एक्सटेंडेड पार्टीशन की जानकारी खाली है। अगर बैकअप में कोई एक्सटेंडेड पार्टीशन है, तो वह सही तरह से रीस्टोर नहीं होगा। सारा डेटा अब भी पूरी तरह वापस पाया जा सकता है, लेकिन एक्सटेंडेड पार्टीशन के डेटा को पूरी तरह रीस्टोर करने के लिए कुछ काम खुद करना होगा। जानकारी और मदद के लिए कृपया {url} देखें।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The backup's bootloader data is shorter than expected. If the backup contained certain bootloaders like GRUB, during a restore operation Rescuezilla will try and re-install the bootloader."
-msgstr ""
+msgstr "बैकअप का बूटलोडर डेटा अपेक्षा से छोटा है। अगर बैकअप में GRUB जैसे कुछ बूटलोडर थे, तो रीस्टोर करते समय Rescuezilla बूटलोडर को फिर से इंस्टॉल करने की कोशिश करेगा।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 4: Select Destination Folder"
-msgstr ""
+msgstr "चरण 4: गंतव्य फ़ोल्डर चुनें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Click <b>Browse</b> to select the folder on the destination drive where your new backup image will be saved.\n"
 "\n"
 "The folder a backup is saved in is usually a description of the computer, e.g. <b>office1</b> or <b>zack-laptop</b>."
 msgstr ""
+"<b>ब्राउज़ करें</b> पर क्लिक करके गंतव्य ड्राइव पर वह फ़ोल्डर चुनें जहाँ आपकी नई बैकअप इमेज सहेजी जाएगी।\n"
+"\n"
+"जिस फ़ोल्डर में बैकअप सहेजा जाता है, उसका नाम आम तौर पर कंप्यूटर के बारे में बताता है, जैसे <b>office1</b> या <b>zack-laptop</b>।"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "You must select a folder inside {location}"
-msgstr ""
+msgstr "आपको {location} के अंदर का कोई फ़ोल्डर चुनना होगा"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Please select a different folder."
-msgstr ""
+msgstr "कृपया कोई दूसरा फ़ोल्डर चुनें।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The table below lists the backup images that are already in this folder (if any)."
-msgstr ""
+msgstr "नीचे दी गई तालिका में वे बैकअप इमेज हैं जो इस फ़ोल्डर में पहले से मौजूद हैं (अगर कोई हों)।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Browse…"
-msgstr ""
+msgstr "ब्राउज़ करें…"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Filename"
-msgstr ""
+msgstr "फ़ाइल का नाम"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Size"
-msgstr ""
+msgstr "आकार"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Last modified"
-msgstr ""
+msgstr "पिछला बदलाव"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "When you are happy with the destination folder, click <b>Next</b>."
-msgstr ""
+msgstr "जब गंतव्य फ़ोल्डर ठीक लगे, तो <b>आगे</b> पर क्लिक करें।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 5: Name Your Backup"
-msgstr ""
+msgstr "चरण 5: अपने बैकअप को नाम दें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Provide a unique name for this backup image, such as the date.  Today's date is automatically entered for you below.\n"
 "\n"
 "You may only use letters, numbers, and dashes in your backup name."
 msgstr ""
+"इस बैकअप इमेज को कोई ऐसा नाम दें जो पहले से इस्तेमाल न हुआ हो, जैसे तारीख।  आज की तारीख नीचे अपने-आप भर दी गई है।\n"
+"\n"
+"बैकअप के नाम में केवल अक्षर, अंक और डैश (-) का उपयोग करें।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Optional: Provide a short description."
-msgstr ""
+msgstr "वैकल्पिक: एक छोटा विवरण लिखें।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 6: Customize Compression Settings"
-msgstr ""
+msgstr "चरण 6: कंप्रेशन सेटिंग बदलें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Customize image compression settings. <b>Don't make any changes if you are unsure.</b>"
-msgstr ""
+msgstr "इमेज की कंप्रेशन सेटिंग बदलें। <b>अगर आपको पक्का पता नहीं है, तो कोई बदलाव न करें।</b>"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Compression format: "
-msgstr ""
+msgstr "कंप्रेशन फ़ॉर्मैट: "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "gzip"
-msgstr ""
+msgstr "gzip"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "default"
-msgstr ""
+msgstr "डिफ़ॉल्ट"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "zstandard"
-msgstr ""
+msgstr "zstandard"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Uncompressed (Suitable for use with Image Explorer)"
-msgstr ""
+msgstr "बिना कंप्रेशन (Image Explorer के साथ उपयोग के लिए उपयुक्त)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Compression level: "
-msgstr ""
+msgstr "कंप्रेशन स्तर: "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Fastest"
-msgstr ""
+msgstr "सबसे तेज़"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Best"
-msgstr ""
+msgstr "सबसे अच्छा"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "When you are happy with the compression settings, click <b>Next</b>."
-msgstr ""
+msgstr "जब कंप्रेशन सेटिंग ठीक लगे, तो <b>आगे</b> पर क्लिक करें।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 7: Confirm Backup Configuration"
-msgstr ""
+msgstr "चरण 7: बैकअप की सेटिंग की पुष्टि करें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Source drive"
-msgstr ""
+msgstr "स्रोत ड्राइव"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backing up the following partition(s)"
-msgstr ""
+msgstr "इन पार्टीशन का बैकअप बनाया जाएगा"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The backup image will be written into folder {dest_dir} on {description}"
-msgstr ""
+msgstr "बैकअप इमेज {description} पर फ़ोल्डर {dest_dir} में लिखी जाएगी"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Confirm the following backup configuration."
-msgstr ""
+msgstr "बैकअप की नीचे दी गई सेटिंग की पुष्टि करें।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "On successful completion of the task, perform the following action: "
-msgstr ""
+msgstr "काम सफलतापूर्वक पूरा होने पर यह करें: "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Do nothing"
-msgstr ""
+msgstr "कुछ न करें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Shutdown"
-msgstr ""
+msgstr "शट डाउन करें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Reboot"
-msgstr ""
+msgstr "रीस्टार्ट करें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Rescue: Ignore filesystem inconsistencies and bad sectors"
-msgstr ""
+msgstr "रेस्क्यू: फ़ाइल सिस्टम की गड़बड़ियों और खराब सेक्टर को अनदेखा करें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "<b>Enabling \"Rescue\" may suppress important errors. Use with caution.</b>"
-msgstr ""
+msgstr "<b>\"रेस्क्यू\" चालू करने पर महत्वपूर्ण त्रुटियाँ छिप सकती हैं। सावधानी से उपयोग करें।</b>"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "To start the backup, click <b>Next</b>."
-msgstr ""
+msgstr "बैकअप शुरू करने के लिए <b>आगे</b> पर क्लिक करें।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 8: Creating Backup Image"
-msgstr ""
+msgstr "चरण 8: बैकअप इमेज बनाई जा रही है"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backing up your system to the location you selected.  This may take an hour or more depending on the speed of your computer and the amount of data."
-msgstr ""
+msgstr "आपके सिस्टम का बैकअप आपकी चुनी हुई जगह पर बनाया जा रहा है।  आपके कंप्यूटर की गति और डेटा की मात्रा के अनुसार इसमें एक घंटा या उससे अधिक समय लग सकता है।"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Saving: {file}"
-msgstr ""
+msgstr "सहेजा जा रहा है: {file}"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backup {partition_name} containing filesystem {filesystem} to {destination}"
-msgstr ""
+msgstr "पार्टीशन {partition_name} (फ़ाइल सिस्टम {filesystem}) का बैकअप बनाया जा रहा है, गंतव्य: {destination}"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Summary of Backup"
-msgstr ""
+msgstr "बैकअप का सारांश"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Confirm the backup summary."
-msgstr ""
+msgstr "बैकअप का सारांश देख लें।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backup Summary"
-msgstr ""
+msgstr "बैकअप सारांश"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "An operation is in progress. Do you wish to cancel?"
-msgstr ""
+msgstr "एक काम अभी चल रहा है। क्या आप उसे रद्द करना चाहते हैं?"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Operation cancelled by user."
-msgstr ""
+msgstr "उपयोगकर्ता ने काम रद्द कर दिया।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Rescue option is enabled."
-msgstr ""
+msgstr "रेस्क्यू विकल्प चालू है।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Error creating backup: "
-msgstr ""
+msgstr "बैकअप बनाने में त्रुटि: "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Failed to write destination file. Please confirm it is valid to create the provided file path, and try again."
-msgstr ""
+msgstr "गंतव्य फ़ाइल नहीं लिखी जा सकी। कृपया पक्का करें कि दिए गए पाथ पर फ़ाइल बनाई जा सकती है, और फिर से कोशिश करें।"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successful backup of swap partition {partition_name}"
-msgstr ""
+msgstr "स्वैप पार्टीशन {partition_name} का बैकअप सफल रहा"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "<b>Failed to backup partition</b> {partition_name}"
-msgstr ""
+msgstr "<b>पार्टीशन का बैकअप विफल रहा</b> {partition_name}"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successful backup of partition {partition_name}"
-msgstr ""
+msgstr "पार्टीशन {partition_name} का बैकअप सफल रहा"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backup saved successfully."
-msgstr ""
+msgstr "बैकअप सफलतापूर्वक सहेजा गया।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backup succeeded with some errors:"
-msgstr ""
+msgstr "बैकअप कुछ त्रुटियों के साथ पूरा हुआ:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backup operation failed:"
-msgstr ""
+msgstr "बैकअप विफल रहा:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "User requested operation to stop."
-msgstr ""
+msgstr "उपयोगकर्ता ने काम रोकने का अनुरोध किया।"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Operation took {num_minutes} minutes."
-msgstr ""
+msgstr "इस काम में {num_minutes} मिनट लगे।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "To start a new session, click <b>Next</b>"
-msgstr ""
+msgstr "नया सत्र शुरू करने के लिए <b>आगे</b> पर क्लिक करें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 1: Select Image Location"
-msgstr ""
+msgstr "चरण 1: इमेज की जगह चुनें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Where are the image files stored?"
-msgstr ""
+msgstr "इमेज फ़ाइलें कहाँ रखी हैं?"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the partition which contains the image files:"
-msgstr ""
+msgstr "वह पार्टीशन चुनें जिसमें इमेज फ़ाइलें हैं:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 2: Select Backup Image"
-msgstr ""
+msgstr "चरण 2: बैकअप इमेज चुनें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Click <b>Browse</b> to select the folder containing image files."
-msgstr ""
+msgstr "<b>ब्राउज़ करें</b> पर क्लिक करके वह फ़ोल्डर चुनें जिसमें इमेज फ़ाइलें हैं।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the image file to restore."
-msgstr ""
+msgstr "वह इमेज फ़ाइल चुनें जिसे रीस्टोर करना है।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 3: Select Drive To Restore"
-msgstr ""
+msgstr "चरण 3: वह ड्राइव चुनें जिस पर रीस्टोर करना है"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the destination drive to restore with the selected image."
-msgstr ""
+msgstr "वह गंतव्य ड्राइव चुनें जिस पर चुनी हुई इमेज रीस्टोर करनी है।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 4: Select Partitions to Restore"
-msgstr ""
+msgstr "चरण 4: रीस्टोर करने के लिए पार्टीशन चुनें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select which partitions from the backup image to restore, and whether to overwrite the partition table. <b>Leave everything selected to completely restore the destination drive.</b>"
-msgstr ""
+msgstr "चुनें कि बैकअप इमेज के कौन से पार्टीशन रीस्टोर करने हैं, और पार्टीशन टेबल को ओवरराइट करना है या नहीं। <b>गंतव्य ड्राइव को पूरी तरह रीस्टोर करने के लिए सब कुछ चुना रहने दें।</b>"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Selected image"
-msgstr ""
+msgstr "चुनी हुई इमेज"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Destination partition"
-msgstr ""
+msgstr "गंतव्य पार्टीशन"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Overwrite partition table"
-msgstr ""
+msgstr "पार्टीशन टेबल ओवरराइट करें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "You will be overwriting the partition table."
-msgstr ""
+msgstr "आप पार्टीशन टेबल को ओवरराइट करने जा रहे हैं।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The \"destination partition\" column has been updated using the information stored within the backup image.\n\n<b>If partitions have been resized, new partitions added, or additional operating systems installed <i>since the backup image was created</i>, then the destination drive's partition table will not match the backup image, and overwriting the destination drive's partition table will render these resized and additional partitions permanently inaccessible.</b> If you have not modified the partition table in such a way since creating this backup then overwriting the partition table is completely safe and will have no negative effects."
 msgstr ""
+"\"गंतव्य पार्टीशन\" कॉलम को बैकअप इमेज में सहेजी गई जानकारी से अपडेट किया गया है।\n"
+"\n"
+"<b>अगर <i>बैकअप इमेज बनने के बाद</i> पार्टीशन का आकार बदला गया है, नए पार्टीशन जोड़े गए हैं या और ऑपरेटिंग सिस्टम इंस्टॉल किए गए हैं, तो गंतव्य ड्राइव की पार्टीशन टेबल बैकअप इमेज से मेल नहीं खाएगी। ऐसे में गंतव्य ड्राइव की पार्टीशन टेबल को ओवरराइट करने पर आकार बदले गए और नए जोड़े गए पार्टीशन हमेशा के लिए पहुँच से बाहर हो जाएँगे।</b> अगर यह बैकअप बनाने के बाद आपने पार्टीशन टेबल में ऐसा कोई बदलाव नहीं किया है, तो पार्टीशन टेबल को ओवरराइट करना पूरी तरह सुरक्षित है और इसका कोई बुरा असर नहीं होगा।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "You will <b>not</b> be overwriting the partition table."
-msgstr ""
+msgstr "आप पार्टीशन टेबल को ओवरराइट <b>नहीं</b> करने जा रहे हैं।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The source does not contain a partition table."
-msgstr ""
+msgstr "स्रोत में कोई पार्टीशन टेबल नहीं है।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The \"destination partition\" column has been updated with destination drive's existing partition table information.\n\n<b>The destination partition column can be modified as a dropdown menu. Incorrectly mapping the destination partitions may cause operating systems to no longer boot.</b> If you are unsure of the mapping, consider if it's more suitable to instead overwrite the partition table."
 msgstr ""
+"\"गंतव्य पार्टीशन\" कॉलम को गंतव्य ड्राइव की मौजूदा पार्टीशन टेबल की जानकारी से अपडेट किया गया है।\n"
+"\n"
+"<b>गंतव्य पार्टीशन कॉलम को ड्रॉप-डाउन मेनू से बदला जा सकता है। गंतव्य पार्टीशन का गलत मिलान करने पर ऑपरेटिंग सिस्टम बूट होना बंद कर सकते हैं।</b> अगर आपको मिलान के बारे में पक्का पता नहीं है, तो सोचें कि क्या इसके बजाय पार्टीशन टेबल को ओवरराइट करना ज़्यादा सही रहेगा।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "No destination partition selected. Use the destination partition drop-down menu to select the destination"
-msgstr ""
+msgstr "कोई गंतव्य पार्टीशन नहीं चुना गया। गंतव्य चुनने के लिए गंतव्य पार्टीशन के ड्रॉप-डाउन मेनू का उपयोग करें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Not restoring this partition"
-msgstr ""
+msgstr "यह पार्टीशन रीस्टोर नहीं होगा"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "When you are ready to continue, click <b>Next</b>."
-msgstr ""
+msgstr "जब आप आगे बढ़ने के लिए तैयार हों, तो <b>आगे</b> पर क्लिक करें।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Scanning and unmounting any Logical Volume Manager (LVM) Logical Volumes…"
-msgstr ""
+msgstr "Logical Volume Manager (LVM) के लॉजिकल वॉल्यूम खोजे और अनमाउंट किए जा रहे हैं…"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The source partition table's final partition ({source}: {source_size} bytes) must refer to a region completely within the destination disk ({destination_size} bytes)."
-msgstr ""
+msgstr "स्रोत पार्टीशन टेबल का आखिरी पार्टीशन ({source}: {source_size} बाइट) पूरी तरह गंतव्य डिस्क ({destination_size} बाइट) के अंदर होना चाहिए।"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Rescuezilla cannot yet automatically shrink partitions to restore from large disks to smaller disks. The final partition currently must always completely reside within the destination disk.\n"
 "\n"
 "Currently the only way to restore to disks smaller than original is to first use GParted Partition Editor to shrink the final partition of the original disk before making a new backup image. Please read the following instructions for more information:\n"
 "\n"
 "{url}"
 msgstr ""
+"Rescuezilla अभी बड़ी डिस्क से छोटी डिस्क पर रीस्टोर करने के लिए पार्टीशन को अपने-आप छोटा नहीं कर सकता। अभी आखिरी पार्टीशन का पूरी तरह गंतव्य डिस्क के अंदर होना हमेशा ज़रूरी है।\n"
+"\n"
+"मूल डिस्क से छोटी डिस्क पर रीस्टोर करने का अभी एक ही तरीका है: नई बैकअप इमेज बनाने से पहले GParted Partition Editor से मूल डिस्क के आखिरी पार्टीशन को छोटा करें। अधिक जानकारी के लिए कृपया ये निर्देश पढ़ें:\n"
+"\n"
+"{url}"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 5: Confirm Restore Configuration"
-msgstr ""
+msgstr "चरण 5: रीस्टोर की सेटिंग की पुष्टि करें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Confirm the following restore configuration."
-msgstr ""
+msgstr "रीस्टोर की नीचे दी गई सेटिंग की पुष्टि करें।"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Are you sure you want to restore the backup to {destination_drive}? Doing so will permanently overwrite data on this drive!"
-msgstr ""
+msgstr "क्या आप वाकई {destination_drive} पर बैकअप रीस्टोर करना चाहते हैं? ऐसा करने पर उस गंतव्य ड्राइव का मौजूदा डेटा ओवरराइट होकर हमेशा के लिए मिट जाएगा!"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Source image"
-msgstr ""
+msgstr "स्रोत इमेज"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Destination drive"
-msgstr ""
+msgstr "गंतव्य ड्राइव"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Restoring the following partitions"
-msgstr ""
+msgstr "ये पार्टीशन रीस्टोर किए जाएँगे"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "WILL BE OVERWRITING PARTITION TABLE"
-msgstr ""
+msgstr "चेतावनी: पार्टीशन टेबल ओवरराइट की जाएगी"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Will <b>NOT</b> be overwriting partition table"
-msgstr ""
+msgstr "पार्टीशन टेबल ओवरराइट <b>नहीं</b> की जाएगी"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "To start the restore, click <b>Next</b>."
-msgstr ""
+msgstr "रीस्टोर शुरू करने के लिए <b>आगे</b> पर क्लिक करें।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Restoring From Backup"
-msgstr ""
+msgstr "बैकअप से रीस्टोर किया जा रहा है"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Restoring your system from the image you selected.  This may take an hour or more depending on the speed of your computer and the amount of data."
-msgstr ""
+msgstr "आपकी चुनी हुई इमेज से आपका सिस्टम रीस्टोर किया जा रहा है।  आपके कंप्यूटर की गति और डेटा की मात्रा के अनुसार इसमें एक घंटा या उससे अधिक समय लग सकता है।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Refreshing partition table"
-msgstr ""
+msgstr "पार्टीशन टेबल रीफ़्रेश की जा रही है"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Restoring {description} to {destination_partition} ({destination_description})"
-msgstr ""
+msgstr "{description} को {destination_partition} ({destination_description}) पर रीस्टोर किया जा रहा है"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Synchronizing disks…"
-msgstr ""
+msgstr "डिस्क सिंक्रनाइज़ की जा रही हैं…"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Querying hard drive geometry of {device}"
-msgstr ""
+msgstr "{device} की हार्ड ड्राइव ज्यामिति की जानकारी ली जा रही है"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Probing {device} with {app}"
-msgstr ""
+msgstr "{app} से {device} की जाँच की जा रही है"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Growing filesystem {partition} ({filesystem}). This may take a while…"
-msgstr ""
+msgstr "फ़ाइल सिस्टम {partition} ({filesystem}) को बड़ा किया जा रहा है। इसमें कुछ समय लग सकता है…"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Resizing partition {partition} ({filesystem}) failed: {msg}"
-msgstr ""
+msgstr "पार्टीशन {partition} ({filesystem}) का आकार नहीं बदला जा सका: {msg}"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successfully adjusted NTFS filesystem geometry of {ntfs_device} using values from {geometry_source}"
-msgstr ""
+msgstr "{geometry_source} के मानों से {ntfs_device} की NTFS फ़ाइल सिस्टम ज्यामिति सफलतापूर्वक ठीक की गई"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Failed to adjust NTFS filesystem geometry of {ntfs_device}"
-msgstr ""
+msgstr "{ntfs_device} की NTFS फ़ाइल सिस्टम ज्यामिति ठीक नहीं की जा सकी"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Removing udev MAC address records (if any)"
-msgstr ""
+msgstr "udev के MAC पता रिकॉर्ड हटाए जा रहे हैं (अगर कोई हों)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Re-installing syslinux (if any)"
-msgstr ""
+msgstr "syslinux फिर से इंस्टॉल किया जा रहा है (अगर मौजूद हो)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successfully re-installed syslinux bootloader"
-msgstr ""
+msgstr "syslinux बूटलोडर सफलतापूर्वक फिर से इंस्टॉल किया गया"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Re-installing GRUB bootloader (if any)"
-msgstr ""
+msgstr "GRUB बूटलोडर फिर से इंस्टॉल किया जा रहा है (अगर मौजूद हो)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successfully re-installed GRUB bootloader"
-msgstr ""
+msgstr "GRUB बूटलोडर सफलतापूर्वक फिर से इंस्टॉल किया गया"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Did not update GRUB bootloader (if any)"
-msgstr ""
+msgstr "GRUB बूटलोडर (अगर मौजूद हो) अपडेट नहीं किया गया"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Updating initramfs (if any)"
-msgstr ""
+msgstr "initramfs अपडेट किया जा रहा है (अगर मौजूद हो)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successfully updated initramfs"
-msgstr ""
+msgstr "initramfs सफलतापूर्वक अपडेट किया गया"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Updating EFI NVRAM…"
-msgstr ""
+msgstr "EFI NVRAM अपडेट किया जा रहा है…"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successfully updated EFI NVRAM"
-msgstr ""
+msgstr "EFI NVRAM सफलतापूर्वक अपडेट किया गया"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Error restoring image: "
-msgstr ""
+msgstr "इमेज रीस्टोर करने में त्रुटि: "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Could not restore sfdisk partition table as file has zero length: "
-msgstr ""
+msgstr "sfdisk पार्टीशन टेबल रीस्टोर नहीं की जा सकी, क्योंकि फ़ाइल खाली है (लंबाई शून्य): "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successfully restored partition table."
-msgstr ""
+msgstr "पार्टीशन टेबल सफलतापूर्वक रीस्टोर की गई।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Failed to refresh the devices' partition table. This can happen if another process is accessing the partition table."
-msgstr ""
+msgstr "डिवाइस की पार्टीशन टेबल रीफ़्रेश नहीं की जा सकी। ऐसा तब हो सकता है जब कोई दूसरी प्रक्रिया पार्टीशन टेबल का उपयोग कर रही हो।"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unable to restore partition {destination_partition} because there is no saved image associated with: {description}."
-msgstr ""
+msgstr "पार्टीशन {destination_partition} रीस्टोर नहीं किया जा सका, क्योंकि इससे जुड़ी कोई सहेजी हुई इमेज नहीं है: {description}।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "This may occur if Clonezilla was originally unable to backup this partition."
-msgstr ""
+msgstr "ऐसा तब हो सकता है जब Clonezilla मूल रूप से इस पार्टीशन का बैकअप नहीं बना पाया था।"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Error restoring partition {image_key} to {destination_partition}."
-msgstr ""
+msgstr "पार्टीशन {image_key} को {destination_partition} पर रीस्टोर करने में त्रुटि।"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successfully restored image partition {image} to {destination_partition}"
-msgstr ""
+msgstr "इमेज पार्टीशन {image} को {destination_partition} पर सफलतापूर्वक रीस्टोर किया गया"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Summary of Restore"
-msgstr ""
+msgstr "रीस्टोर का सारांश"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Restore Summary"
-msgstr ""
+msgstr "रीस्टोर सारांश"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Confirm the restore summary."
-msgstr ""
+msgstr "रीस्टोर का सारांश देख लें।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backup restored successfully."
-msgstr ""
+msgstr "बैकअप सफलतापूर्वक रीस्टोर किया गया।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Image Explorer\n"
 "      (beta)"
 msgstr ""
+"Image Explorer\n"
+"      (बीटा)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Image Explorer (beta)"
-msgstr ""
+msgstr "Image Explorer (बीटा)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the image file to explore"
-msgstr ""
+msgstr "वह इमेज फ़ाइल चुनें जिसे खोलकर देखना है"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 3: Select Partition to Explore"
-msgstr ""
+msgstr "चरण 3: देखने के लिए पार्टीशन चुनें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the partition to access files from."
-msgstr ""
+msgstr "वह पार्टीशन चुनें जिसकी फ़ाइलें आपको चाहिए।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Click <b>Mount</b> to mount the backup image (as read-only)."
-msgstr ""
+msgstr "बैकअप इमेज को माउंट करने के लिए <b>माउंट करें</b> पर क्लिक करें (केवल पढ़ने के लिए)।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Mount"
-msgstr ""
+msgstr "माउंट करें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Mounting as read-only…"
-msgstr ""
+msgstr "केवल पढ़ने के लिए माउंट किया जा रहा है…"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unmount"
-msgstr ""
+msgstr "अनमाउंट करें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Once the partition has been mounted, click <b>Open in file manager</b> to access your files."
-msgstr ""
+msgstr "पार्टीशन माउंट हो जाने के बाद, अपनी फ़ाइलें देखने के लिए <b>फ़ाइल मैनेजर में खोलें</b> पर क्लिक करें।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Open in file manager"
-msgstr ""
+msgstr "फ़ाइल मैनेजर में खोलें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Verify"
-msgstr ""
+msgstr "जाँचें"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select one or more images to verify."
-msgstr ""
+msgstr "जाँचने के लिए एक या अधिक इमेज चुनें।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "To begin verification, click <b>Next</b>."
-msgstr ""
+msgstr "जाँच शुरू करने के लिए <b>आगे</b> पर क्लिक करें।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Verifying Image"
-msgstr ""
+msgstr "इमेज की जाँच की जा रही है"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Verifying the selected image(s)."
-msgstr ""
+msgstr "चुनी हुई इमेज की जाँच की जा रही है।"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Verifying {image_name}"
-msgstr ""
+msgstr "{image_name} की जाँच की जा रही है"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Summary of Verification"
-msgstr ""
+msgstr "जाँच का सारांश"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Confirm the verification summary."
-msgstr ""
+msgstr "जाँच का सारांश देख लें।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Verification Summary"
-msgstr ""
+msgstr "जाँच सारांश"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "To verify another image, click <b>Back</b>."
-msgstr ""
+msgstr "कोई और इमेज जाँचने के लिए <b>पीछे</b> पर क्लिक करें।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "✔"
-msgstr ""
+msgstr "✔"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "❌"
-msgstr ""
+msgstr "❌"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "MBR backup appears correct."
-msgstr ""
+msgstr "MBR बैकअप सही लग रहा है।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "No partition table found."
-msgstr ""
+msgstr "कोई पार्टीशन टेबल नहीं मिली।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Sfdisk partition table file is empty or missing."
-msgstr ""
+msgstr "Sfdisk पार्टीशन टेबल फ़ाइल खाली है या मौजूद नहीं है।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Sfdisk partition table file is present."
-msgstr ""
+msgstr "Sfdisk पार्टीशन टेबल फ़ाइल मौजूद है।"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unable to verify."
-msgstr ""
+msgstr "जाँच नहीं की जा सकी।"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "{partition}: filesystem image successfully verified."
-msgstr ""
+msgstr "{partition}: फ़ाइल सिस्टम इमेज की जाँच सफल रही।"
