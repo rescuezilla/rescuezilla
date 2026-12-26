@@ -1,0 +1,33 @@
+msgid ""
+msgstr ""
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: mr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "End Session"
+msgstr "सत्र संपवा"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Cancel"
+msgstr "रद्द करा"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Shutdown"
+msgstr "शट डाउन करा"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Reboot"
+msgstr "रीस्टार्ट करा"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Choose action."
+msgstr "कृती निवडा."
