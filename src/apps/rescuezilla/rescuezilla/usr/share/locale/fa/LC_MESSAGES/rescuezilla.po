@@ -54,6 +54,11 @@ msgstr ""
 "در نظر بگیرید که میتوانید با ماهانه 1 دلار در وب سایت سرمایه گذاری جمعی "
 "Patreon مشارکت کنید تا Rescuezilla بتواند به توسعه خود ادامه دهد."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "✨ means the translation is an AI-generated draft. Please visit Weblate to review and correct translations"
+msgstr "✨ یعنی این ترجمه پیش‌نویسی است که هوش مصنوعی تولید کرده است. لطفاً برای بازبینی و اصلاح ترجمه‌ها به Weblate مراجعه کنید"
+
 msgid "Back"
 msgstr "قبلی"
 
@@ -121,8 +126,10 @@ msgstr ""
 msgid "To begin the \"cloning\" wizard, click <b>Next</b>"
 msgstr "برای شروع کردن ویزارد «کلونینگ» لطفا دکمه <b>بعدی</b> را فشار دهید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 2: Select Source Drive"
-msgstr ""
+msgstr "مرحله ۲: انتخاب درایو مبدا"
 
 msgid "Select the <b>source drive</b> to clone."
 msgstr "درایو مبدا را جهت کپی برداری مشخص کنید"
@@ -133,338 +140,558 @@ msgstr "درایو مقصد را برای بازنشانی اطلاعات مشخ
 msgid "Step 4: Select Partitions to Clone"
 msgstr "مرحله۴: انتخاب پارتیشن جهت ایجاد نسخه کپی"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select which partitions from the source drive to clone, and whether to overwrite the partition table. <b>Leave everything selected to completely clone the source drive to the destination drive.</b>"
-msgstr ""
+msgstr "انتخاب کنید کدام پارتیشن‌های درایو مبدا کپی شوند و آیا جدول پارتیشن بازنویسی شود یا نه. <b>برای کپی کامل درایو مبدا روی درایو مقصد، همه موارد را انتخاب‌شده باقی بگذارید.</b>"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 5: Confirm Cloning Configuration"
-msgstr ""
+msgstr "مرحله ۵: تایید تنظیمات کپی"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Confirm the following cloning configuration."
-msgstr ""
+msgstr "تنظیمات زیر را برای کپی تایید کنید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Cloning the following partitions"
-msgstr ""
+msgstr "این پارتیشن‌ها کپی می‌شوند"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "To start cloning, click <b>Next</b>."
-msgstr ""
+msgstr "برای شروع کپی، روی <b>بعدی</b> کلیک کنید."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Are you sure you want to clone the drive to {destination_drive}? Doing so will permanently overwrite data on this drive!"
-msgstr ""
+msgstr "آیا مطمئن هستید که می‌خواهید درایو را روی ‎{destination_drive} کپی کنید؟ با این کار، اطلاعات فعلی آن درایو مقصد بازنویسی و برای همیشه پاک می‌شود!"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 6: Cloning Disk"
-msgstr ""
+msgstr "مرحله ۶: در حال کپی دیسک"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Cloning the drive you selected.  This may take an hour or more depending on the speed of your computer and the amount of data."
-msgstr ""
+msgstr "درایوی که انتخاب کرده‌اید در حال کپی شدن است.  بسته به سرعت رایانه و حجم اطلاعات، این کار ممکن است یک ساعت یا بیشتر طول بکشد."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Summary of Clone"
-msgstr ""
+msgstr "خلاصه کپی"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Clone Summary"
-msgstr ""
+msgstr "خلاصه کپی"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Confirm the clone summary."
-msgstr ""
+msgstr "خلاصه کپی را بررسی کنید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unable to shutdown Image Explorer"
-msgstr ""
+msgstr "بستن Image Explorer ممکن نشد"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 1: Select Drive To Backup"
-msgstr ""
+msgstr "مرحله ۱: انتخاب درایو برای پشتیبان‌گیری"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the <b>source drive</b> that you would like to create a backup image from."
-msgstr ""
+msgstr "<b>درایو مبدا</b> را برای ساخت ایمیج پشتیبان انتخاب کنید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Drive"
-msgstr ""
+msgstr "درایو"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Capacity"
-msgstr ""
+msgstr "ظرفیت"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Drive Model"
-msgstr ""
+msgstr "مدل درایو"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Serial Number"
-msgstr ""
+msgstr "شماره سریال"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Partitions"
-msgstr ""
+msgstr "پارتیشن‌ها"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Show hidden devices (for advanced users)"
-msgstr ""
+msgstr "نمایش دستگاه‌های مخفی (برای کاربران حرفه‌ای)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 2: Select Partitions to Save"
-msgstr ""
+msgstr "مرحله ۲: انتخاب پارتیشن‌ها برای ذخیره"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select which partitions to create a backup of. <b>Leave all partitions selected if you are unsure.</b>"
-msgstr ""
+msgstr "انتخاب کنید از کدام پارتیشن‌ها پشتیبان گرفته شود. <b>اگر مطمئن نیستید، همه پارتیشن‌ها را انتخاب‌شده باقی بگذارید.</b>"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Save"
-msgstr ""
+msgstr "ذخیره"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "توضیحات"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Drive {drive_number}"
-msgstr ""
+msgstr "درایو {drive_number}"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Partition {partition_number}"
-msgstr ""
+msgstr "پارتیشن {partition_number}"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 3: Select Destination Drive"
-msgstr ""
+msgstr "مرحله ۳: انتخاب درایو مقصد"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Click on the box below to select the source drive that you would like to create a backup image from."
-msgstr ""
+msgstr "روی کادر زیر کلیک کنید و درایو مبدا را برای ساخت ایمیج پشتیبان انتخاب کنید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Connected directly to my computer"
-msgstr ""
+msgstr "مستقیماً به رایانه من وصل است"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Shared over a network"
-msgstr ""
+msgstr "در شبکه به اشتراک گذاشته شده است"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Where would you like to save the image?"
-msgstr ""
+msgstr "ایمیج را کجا می‌خواهید ذخیره کنید؟"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Windows shared folder (SMB/CIFS, Samba)"
-msgstr ""
+msgstr "پوشه اشتراکی Windows (SMB/CIFS, Samba)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Search network"
-msgstr ""
+msgstr "جستجوی شبکه"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Server"
-msgstr ""
+msgstr "سرور"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Share location (UNC path)"
-msgstr ""
+msgstr "نشانی اشتراک (مسیر UNC)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Username"
-msgstr ""
+msgstr "نام کاربری"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Password"
-msgstr ""
+msgstr "رمز عبور"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Domain"
-msgstr ""
+msgstr "دامنه"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Version"
-msgstr ""
+msgstr "نسخه"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "default (Negotiate highest SMB2+ supported by client and server)"
-msgstr ""
+msgstr "پیش‌فرض (انتخاب خودکار جدیدترین نسخه SMB2+ که کلاینت و سرور هر دو پشتیبانی می‌کنند)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "1.0 (The classic CIFS/SMBv1 protocol)"
-msgstr ""
+msgstr "1.0 (پروتکل قدیمی CIFS/SMBv1)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "2.0 (Introduced in Vista SP1, Windows Server 2008)"
-msgstr ""
+msgstr "2.0 (از Vista SP1 و Windows Server 2008 به بعد)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "2.1 (Introduced in Windows 7, Windows Server 2008R2)"
-msgstr ""
+msgstr "2.1 (از Windows 7 و Windows Server 2008R2 به بعد)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "3 (The SMBv3.0 protocol version and above)"
-msgstr ""
+msgstr "3 (نسخه SMBv3.0 پروتکل و بالاتر)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "3.0 (Introduced in Windows 8, Windows Server 2012)"
-msgstr ""
+msgstr "3.0 (از Windows 8 و Windows Server 2012 به بعد)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "3.0.2 (Introduced in Windows 8.1, Windows Server 2012R2)"
-msgstr ""
+msgstr "3.0.2 (از Windows 8.1 و Windows Server 2012R2 به بعد)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "3.1.1 (Introduced in Windows 10, Windows Server 2016)"
-msgstr ""
+msgstr "3.1.1 (از Windows 10 و Windows Server 2016 به بعد)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unspecified (Tries NFS v4.2 first, then negotiates with server down until finds a supported version)"
-msgstr ""
+msgstr "نامشخص (ابتدا NFS v4.2 را امتحان می‌کند، سپس نسخه‌های قدیمی‌تر را تا پیدا شدن نسخه‌ای که پشتیبانی شود)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "NFSv3"
-msgstr ""
+msgstr "NFSv3"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "NFSv4"
-msgstr ""
+msgstr "NFSv4"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Remote path"
-msgstr ""
+msgstr "مسیر راه دور"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Exported path"
-msgstr ""
+msgstr "مسیر اکسپورت‌شده"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Identity File"
-msgstr ""
+msgstr "فایل هویت (کلید SSH)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Port"
-msgstr ""
+msgstr "پورت"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select network-shared storage location:"
-msgstr ""
+msgstr "محل ذخیره‌سازی اشتراکی در شبکه را انتخاب کنید:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the partition where the image files will be saved to"
-msgstr ""
+msgstr "پارتیشنی را که فایل‌های ایمیج در آن ذخیره می‌شوند انتخاب کنید"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Partition"
-msgstr ""
+msgstr "پارتیشن"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Mounting…"
-msgstr ""
+msgstr "در حال اتصال (مونت)…"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Close this popup to cancel the mount operation."
-msgstr ""
+msgstr "برای لغو اتصال (مونت)، این پنجره را ببندید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Please ensure the username, password and other fields provided are correct, and try again."
-msgstr ""
+msgstr "لطفا مطمئن شوید نام کاربری، رمز عبور و بقیه اطلاعات درست هستند و دوباره تلاش کنید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Must provide either password or SSH identity file."
-msgstr ""
+msgstr "باید رمز عبور یا فایل هویت SSH را وارد کنید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Scanning folder for backup images…"
-msgstr ""
+msgstr "در حال جستجوی ایمیج‌های پشتیبان در پوشه…"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "({timeout_seconds} second timeout)"
-msgstr ""
+msgstr "(مهلت: {timeout_seconds} ثانیه)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Close this popup to cancel scanning the selected folder and subfolders."
-msgstr ""
+msgstr "برای لغو جستجو در پوشه انتخاب‌شده و زیرپوشه‌های آن، این پنجره را ببندید."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Scanning: {filename}"
-msgstr ""
+msgstr "در حال اسکن: ‎{filename}"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Error processing the following images:"
-msgstr ""
+msgstr "خطا در پردازش این ایمیج‌ها:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unable to fully process the image associated with the following partitions:"
-msgstr ""
+msgstr "ایمیج مربوط به این پارتیشن‌ها به طور کامل پردازش نشد:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unable to fully process the following image:"
-msgstr ""
+msgstr "این ایمیج به طور کامل پردازش نشد:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Cannot find partition's associated partclone image"
-msgstr ""
+msgstr "ایمیج partclone مربوط به پارتیشن پیدا نشد"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "This can happen when loading images which Clonezilla was unable to completely backup."
-msgstr ""
+msgstr "این مشکل ممکن است هنگام بارگذاری ایمیج‌هایی پیش بیاید که Clonezilla نتوانسته از آن‌ها پشتیبان کامل بگیرد."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Note: This image format cannot distinguish between failed partclone backup and a user who chose not to backup a partition."
-msgstr ""
+msgstr "توجه: از روی این قالب ایمیج نمی‌توان تشخیص داد که پشتیبان‌گیری partclone ناموفق بوده یا کاربر خودش نخواسته از آن پارتیشن پشتیبان بگیرد."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Any other filesystems within the image should be restorable as normal."
-msgstr ""
+msgstr "بقیه فایل‌سیستم‌های داخل ایمیج باید به طور عادی قابل بازیابی باشند."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Needs decryption"
-msgstr ""
+msgstr "نیاز به رمزگشایی دارد"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unknown filesystem"
-msgstr ""
+msgstr "فایل‌سیستم ناشناخته"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The backup's extended partition information is empty. If the backup contains an extended partition this will not restore correctly. All data is still fully recoverable but manual intervention is required to fully restore data within the extended partition. Please consult {url} for information and assistance."
-msgstr ""
+msgstr "اطلاعات پارتیشن توسعه‌یافته (extended) در پشتیبان خالی است. اگر پشتیبان شامل پارتیشن توسعه‌یافته باشد، آن پارتیشن درست بازیابی نمی‌شود. همه اطلاعات هنوز کاملا قابل بازیابی است، اما برای بازیابی کامل اطلاعات داخل پارتیشن توسعه‌یافته باید بخشی از کار را به صورت دستی انجام دهید. برای اطلاعات بیشتر و کمک، {url} را ببینید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The backup's bootloader data is shorter than expected. If the backup contained certain bootloaders like GRUB, during a restore operation Rescuezilla will try and re-install the bootloader."
-msgstr ""
+msgstr "اطلاعات بوت‌لودر در پشتیبان کوتاه‌تر از حد انتظار است. اگر پشتیبان شامل بوت‌لودرهایی مانند GRUB بوده باشد، Rescuezilla هنگام بازیابی سعی می‌کند بوت‌لودر را دوباره نصب کند."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 4: Select Destination Folder"
-msgstr ""
+msgstr "مرحله ۴: انتخاب پوشه مقصد"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Click <b>Browse</b> to select the folder on the destination drive where your new backup image will be saved.\n"
 "\n"
 "The folder a backup is saved in is usually a description of the computer, e.g. <b>office1</b> or <b>zack-laptop</b>."
 msgstr ""
+"روی <b>مرور</b> کلیک کنید و پوشه‌ای را در درایو مقصد انتخاب کنید که ایمیج پشتیبان جدید در آن ذخیره می‌شود.\n"
+"\n"
+"نام پوشه پشتیبان معمولا رایانه را توصیف می‌کند، مثلا <b>office1</b> یا <b>zack-laptop</b>."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "You must select a folder inside {location}"
-msgstr ""
+msgstr "باید پوشه‌ای داخل ‎{location} انتخاب کنید"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Please select a different folder."
-msgstr ""
+msgstr "لطفا پوشه دیگری انتخاب کنید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The table below lists the backup images that are already in this folder (if any)."
-msgstr ""
+msgstr "جدول زیر ایمیج‌های پشتیبانی را نشان می‌دهد که از قبل در این پوشه هستند (اگر وجود داشته باشند)."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Browse…"
-msgstr ""
+msgstr "مرور…"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Filename"
-msgstr ""
+msgstr "نام فایل"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Size"
-msgstr ""
+msgstr "اندازه"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Last modified"
-msgstr ""
+msgstr "آخرین تغییر"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "When you are happy with the destination folder, click <b>Next</b>."
-msgstr ""
+msgstr "وقتی پوشه مقصد درست بود، روی <b>بعدی</b> کلیک کنید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 5: Name Your Backup"
-msgstr ""
+msgstr "مرحله ۵: نام‌گذاری پشتیبان"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Provide a unique name for this backup image, such as the date.  Today's date is automatically entered for you below.\n"
 "\n"
 "You may only use letters, numbers, and dashes in your backup name."
 msgstr ""
+"برای این ایمیج پشتیبان نامی انتخاب کنید که قبلا استفاده نشده باشد، مثلا تاریخ.  تاریخ امروز به طور خودکار در زیر وارد شده است.\n"
+"\n"
+"در نام پشتیبان فقط می‌توانید از حروف انگلیسی، عدد و خط تیره (-) استفاده کنید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Optional: Provide a short description."
-msgstr ""
+msgstr "اختیاری: توضیح کوتاهی بنویسید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 6: Customize Compression Settings"
-msgstr ""
+msgstr "مرحله ۶: تغییر تنظیمات فشرده‌سازی"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Customize image compression settings. <b>Don't make any changes if you are unsure.</b>"
-msgstr ""
+msgstr "تنظیمات فشرده‌سازی ایمیج را تغییر دهید. <b>اگر مطمئن نیستید، چیزی را تغییر ندهید.</b>"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Compression format: "
-msgstr ""
+msgstr "قالب فشرده‌سازی: "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "gzip"
-msgstr ""
+msgstr "gzip"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "default"
-msgstr ""
+msgstr "پیش‌فرض"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "zstandard"
-msgstr ""
+msgstr "zstandard"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Uncompressed (Suitable for use with Image Explorer)"
-msgstr ""
+msgstr "بدون فشرده‌سازی (مناسب برای استفاده با Image Explorer)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Compression level: "
-msgstr ""
+msgstr "سطح فشرده‌سازی: "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Fastest"
-msgstr ""
+msgstr "سریع‌ترین"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Best"
-msgstr ""
+msgstr "بهترین"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "When you are happy with the compression settings, click <b>Next</b>."
-msgstr ""
+msgstr "وقتی تنظیمات فشرده‌سازی درست بود، روی <b>بعدی</b> کلیک کنید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 7: Confirm Backup Configuration"
-msgstr ""
+msgstr "مرحله ۷: تایید تنظیمات پشتیبان‌گیری"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Source drive"
-msgstr ""
+msgstr "درایو مبدا"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backing up the following partition(s)"
-msgstr ""
+msgstr "از این پارتیشن‌ها پشتیبان گرفته می‌شود"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The backup image will be written into folder {dest_dir} on {description}"
-msgstr ""
+msgstr "ایمیج پشتیبان در پوشه ‎{dest_dir} روی {description} نوشته می‌شود"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Confirm the following backup configuration."
-msgstr ""
+msgstr "تنظیمات زیر را برای پشتیبان‌گیری تایید کنید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "On successful completion of the task, perform the following action: "
-msgstr ""
+msgstr "پس از پایان موفق کار، این اقدام انجام شود: "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Do nothing"
-msgstr ""
+msgstr "هیچ کاری انجام نشود"
 
 msgid "Shutdown"
 msgstr "خاموش کردن"
@@ -472,363 +699,594 @@ msgstr "خاموش کردن"
 msgid "Reboot"
 msgstr "ری استارت"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Rescue: Ignore filesystem inconsistencies and bad sectors"
-msgstr ""
+msgstr "نجات: نادیده گرفتن ناسازگاری‌های فایل‌سیستم و سکتورهای خراب"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "<b>Enabling \"Rescue\" may suppress important errors. Use with caution.</b>"
-msgstr ""
+msgstr "<b>فعال کردن «نجات» ممکن است خطاهای مهم را پنهان کند. با احتیاط استفاده کنید.</b>"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "To start the backup, click <b>Next</b>."
-msgstr ""
+msgstr "برای شروع پشتیبان‌گیری، روی <b>بعدی</b> کلیک کنید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 8: Creating Backup Image"
-msgstr ""
+msgstr "مرحله ۸: در حال ساخت ایمیج پشتیبان"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backing up your system to the location you selected.  This may take an hour or more depending on the speed of your computer and the amount of data."
-msgstr ""
+msgstr "در حال پشتیبان‌گیری از سیستم شما در محلی که انتخاب کرده‌اید.  بسته به سرعت رایانه و حجم اطلاعات، این کار ممکن است یک ساعت یا بیشتر طول بکشد."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Saving: {file}"
-msgstr ""
+msgstr "در حال ذخیره: ‎{file}"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backup {partition_name} containing filesystem {filesystem} to {destination}"
-msgstr ""
+msgstr "در حال پشتیبان‌گیری از پارتیشن ‎{partition_name} (فایل‌سیستم {filesystem})، مقصد: ‎{destination}"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Summary of Backup"
-msgstr ""
+msgstr "خلاصه پشتیبان‌گیری"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Confirm the backup summary."
-msgstr ""
+msgstr "خلاصه پشتیبان‌گیری را بررسی کنید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backup Summary"
-msgstr ""
+msgstr "خلاصه پشتیبان‌گیری"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "An operation is in progress. Do you wish to cancel?"
-msgstr ""
+msgstr "کاری در حال انجام است. آیا می‌خواهید آن را لغو کنید؟"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Operation cancelled by user."
-msgstr ""
+msgstr "کاربر کار را لغو کرد."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Rescue option is enabled."
-msgstr ""
+msgstr "گزینه نجات فعال است."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Error creating backup: "
-msgstr ""
+msgstr "خطا در ساخت پشتیبان: "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Failed to write destination file. Please confirm it is valid to create the provided file path, and try again."
-msgstr ""
+msgstr "نوشتن فایل مقصد ممکن نشد. لطفا مطمئن شوید که ساخت فایل در مسیر داده‌شده امکان‌پذیر است و دوباره تلاش کنید."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successful backup of swap partition {partition_name}"
-msgstr ""
+msgstr "پشتیبان‌گیری از پارتیشن swap با نام ‎{partition_name} موفق بود"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "<b>Failed to backup partition</b> {partition_name}"
-msgstr ""
+msgstr "<b>پشتیبان‌گیری از پارتیشن ناموفق بود</b> ‎{partition_name}"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successful backup of partition {partition_name}"
-msgstr ""
+msgstr "پشتیبان‌گیری از پارتیشن ‎{partition_name} موفق بود"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backup saved successfully."
-msgstr ""
+msgstr "پشتیبان با موفقیت ذخیره شد."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backup succeeded with some errors:"
-msgstr ""
+msgstr "پشتیبان‌گیری با چند خطا انجام شد:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backup operation failed:"
-msgstr ""
+msgstr "پشتیبان‌گیری ناموفق بود:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "User requested operation to stop."
-msgstr ""
+msgstr "کاربر درخواست توقف کار را داد."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Operation took {num_minutes} minutes."
-msgstr ""
+msgstr "این کار {num_minutes} دقیقه طول کشید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "To start a new session, click <b>Next</b>"
-msgstr ""
+msgstr "برای شروع یک نشست جدید، روی <b>بعدی</b> کلیک کنید"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 1: Select Image Location"
-msgstr ""
+msgstr "مرحله ۱: انتخاب محل ایمیج"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Where are the image files stored?"
-msgstr ""
+msgstr "فایل‌های ایمیج کجا ذخیره شده‌اند؟"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the partition which contains the image files:"
-msgstr ""
+msgstr "پارتیشنی را که فایل‌های ایمیج در آن است انتخاب کنید:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 2: Select Backup Image"
-msgstr ""
+msgstr "مرحله ۲: انتخاب ایمیج پشتیبان"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Click <b>Browse</b> to select the folder containing image files."
-msgstr ""
+msgstr "روی <b>مرور</b> کلیک کنید و پوشه‌ای را که فایل‌های ایمیج در آن است انتخاب کنید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the image file to restore."
-msgstr ""
+msgstr "فایل ایمیجی را که می‌خواهید بازیابی شود انتخاب کنید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 3: Select Drive To Restore"
-msgstr ""
+msgstr "مرحله ۳: انتخاب درایوی که بازیابی روی آن انجام می‌شود"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the destination drive to restore with the selected image."
-msgstr ""
+msgstr "درایو مقصد را که ایمیج انتخاب‌شده روی آن بازیابی می‌شود انتخاب کنید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 4: Select Partitions to Restore"
-msgstr ""
+msgstr "مرحله ۴: انتخاب پارتیشن‌ها برای بازیابی"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select which partitions from the backup image to restore, and whether to overwrite the partition table. <b>Leave everything selected to completely restore the destination drive.</b>"
-msgstr ""
+msgstr "انتخاب کنید کدام پارتیشن‌های ایمیج پشتیبان بازیابی شوند و آیا جدول پارتیشن بازنویسی شود یا نه. <b>برای بازیابی کامل درایو مقصد، همه موارد را انتخاب‌شده باقی بگذارید.</b>"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Selected image"
-msgstr ""
+msgstr "ایمیج انتخاب‌شده"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Destination partition"
-msgstr ""
+msgstr "پارتیشن مقصد"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Overwrite partition table"
-msgstr ""
+msgstr "بازنویسی جدول پارتیشن"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "You will be overwriting the partition table."
-msgstr ""
+msgstr "جدول پارتیشن را بازنویسی خواهید کرد."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The \"destination partition\" column has been updated using the information stored within the backup image.\n\n<b>If partitions have been resized, new partitions added, or additional operating systems installed <i>since the backup image was created</i>, then the destination drive's partition table will not match the backup image, and overwriting the destination drive's partition table will render these resized and additional partitions permanently inaccessible.</b> If you have not modified the partition table in such a way since creating this backup then overwriting the partition table is completely safe and will have no negative effects."
 msgstr ""
+"ستون «پارتیشن مقصد» با اطلاعات ذخیره‌شده در ایمیج پشتیبان به‌روز شده است.\n"
+"\n"
+"<b>اگر <i>بعد از ساخت ایمیج پشتیبان</i> اندازه پارتیشن‌ها تغییر کرده، پارتیشن جدیدی اضافه شده یا سیستم‌عامل دیگری نصب شده باشد، جدول پارتیشن درایو مقصد با ایمیج پشتیبان مطابقت نخواهد داشت. در این حالت، بازنویسی جدول پارتیشن درایو مقصد باعث می‌شود پارتیشن‌هایی که اندازه آن‌ها تغییر کرده یا تازه اضافه شده‌اند برای همیشه از دسترس خارج شوند.</b> اگر بعد از ساخت این پشتیبان چنین تغییری در جدول پارتیشن نداده‌اید، بازنویسی جدول پارتیشن کاملا بی‌خطر است و هیچ اثر بدی ندارد."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "You will <b>not</b> be overwriting the partition table."
-msgstr ""
+msgstr "جدول پارتیشن را بازنویسی <b>نخواهید</b> کرد."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The source does not contain a partition table."
-msgstr ""
+msgstr "مبدا جدول پارتیشن ندارد."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The \"destination partition\" column has been updated with destination drive's existing partition table information.\n\n<b>The destination partition column can be modified as a dropdown menu. Incorrectly mapping the destination partitions may cause operating systems to no longer boot.</b> If you are unsure of the mapping, consider if it's more suitable to instead overwrite the partition table."
 msgstr ""
+"ستون «پارتیشن مقصد» با اطلاعات جدول پارتیشن فعلی درایو مقصد به‌روز شده است.\n"
+"\n"
+"<b>ستون پارتیشن مقصد را می‌توان از منوی کشویی تغییر داد. اگر پارتیشن‌های مقصد اشتباه تعیین شوند، ممکن است سیستم‌عامل‌ها دیگر بوت نشوند.</b> اگر درباره تعیین پارتیشن‌ها مطمئن نیستید، فکر کنید که آیا بهتر است به جای آن جدول پارتیشن بازنویسی شود."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "No destination partition selected. Use the destination partition drop-down menu to select the destination"
-msgstr ""
+msgstr "هیچ پارتیشن مقصدی انتخاب نشده است. برای انتخاب مقصد از منوی کشویی پارتیشن مقصد استفاده کنید"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Not restoring this partition"
-msgstr ""
+msgstr "این پارتیشن بازیابی نخواهد شد"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "When you are ready to continue, click <b>Next</b>."
-msgstr ""
+msgstr "وقتی برای ادامه آماده بودید، روی <b>بعدی</b> کلیک کنید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Scanning and unmounting any Logical Volume Manager (LVM) Logical Volumes…"
-msgstr ""
+msgstr "در حال جستجو و جداسازی (آنمونت) والیوم‌های منطقی Logical Volume Manager (LVM)…"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The source partition table's final partition ({source}: {source_size} bytes) must refer to a region completely within the destination disk ({destination_size} bytes)."
-msgstr ""
+msgstr "آخرین پارتیشن جدول پارتیشن مبدا (‎{source}: {source_size} بایت) باید به طور کامل داخل دیسک مقصد ({destination_size} بایت) جا بگیرد."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Rescuezilla cannot yet automatically shrink partitions to restore from large disks to smaller disks. The final partition currently must always completely reside within the destination disk.\n"
 "\n"
 "Currently the only way to restore to disks smaller than original is to first use GParted Partition Editor to shrink the final partition of the original disk before making a new backup image. Please read the following instructions for more information:\n"
 "\n"
 "{url}"
 msgstr ""
+"Rescuezilla هنوز نمی‌تواند برای بازیابی از دیسک بزرگ به دیسک کوچک‌تر، پارتیشن‌ها را خودکار کوچک کند. فعلا آخرین پارتیشن همیشه باید به طور کامل داخل دیسک مقصد جا بگیرد.\n"
+"\n"
+"فعلا تنها راه بازیابی روی دیسکی کوچک‌تر از دیسک اصلی این است که قبل از ساخت ایمیج پشتیبان جدید، آخرین پارتیشن دیسک اصلی را با GParted Partition Editor کوچک کنید. برای اطلاعات بیشتر، لطفا این راهنما را بخوانید:\n"
+"\n"
+"{url}"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 5: Confirm Restore Configuration"
-msgstr ""
+msgstr "مرحله ۵: تایید تنظیمات بازیابی"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Confirm the following restore configuration."
-msgstr ""
+msgstr "تنظیمات زیر را برای بازیابی تایید کنید."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Are you sure you want to restore the backup to {destination_drive}? Doing so will permanently overwrite data on this drive!"
-msgstr ""
+msgstr "آیا مطمئن هستید که می‌خواهید پشتیبان را روی ‎{destination_drive} بازیابی کنید؟ با این کار، اطلاعات فعلی آن درایو مقصد بازنویسی و برای همیشه پاک می‌شود!"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Source image"
-msgstr ""
+msgstr "ایمیج مبدا"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Destination drive"
-msgstr ""
+msgstr "درایو مقصد"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Restoring the following partitions"
-msgstr ""
+msgstr "این پارتیشن‌ها بازیابی می‌شوند"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "WILL BE OVERWRITING PARTITION TABLE"
-msgstr ""
+msgstr "هشدار: جدول پارتیشن بازنویسی خواهد شد"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Will <b>NOT</b> be overwriting partition table"
-msgstr ""
+msgstr "جدول پارتیشن بازنویسی <b>نخواهد</b> شد"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "To start the restore, click <b>Next</b>."
-msgstr ""
+msgstr "برای شروع بازیابی، روی <b>بعدی</b> کلیک کنید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Restoring From Backup"
-msgstr ""
+msgstr "در حال بازیابی از پشتیبان"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Restoring your system from the image you selected.  This may take an hour or more depending on the speed of your computer and the amount of data."
-msgstr ""
+msgstr "در حال بازیابی سیستم شما از ایمیجی که انتخاب کرده‌اید.  بسته به سرعت رایانه و حجم اطلاعات، این کار ممکن است یک ساعت یا بیشتر طول بکشد."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Refreshing partition table"
-msgstr ""
+msgstr "در حال بازخوانی جدول پارتیشن"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Restoring {description} to {destination_partition} ({destination_description})"
-msgstr ""
+msgstr "در حال بازیابی {description} روی ‎{destination_partition} ({destination_description})"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Synchronizing disks…"
-msgstr ""
+msgstr "در حال همگام‌سازی دیسک‌ها…"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Querying hard drive geometry of {device}"
-msgstr ""
+msgstr "در حال دریافت مشخصات هندسی هارد ‎{device}"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Probing {device} with {app}"
-msgstr ""
+msgstr "در حال بررسی ‎{device} با {app}"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Growing filesystem {partition} ({filesystem}). This may take a while…"
-msgstr ""
+msgstr "در حال بزرگ کردن فایل‌سیستم ‎{partition} ({filesystem}). ممکن است کمی طول بکشد…"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Resizing partition {partition} ({filesystem}) failed: {msg}"
-msgstr ""
+msgstr "تغییر اندازه پارتیشن ‎{partition} ({filesystem}) ناموفق بود: {msg}"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successfully adjusted NTFS filesystem geometry of {ntfs_device} using values from {geometry_source}"
-msgstr ""
+msgstr "هندسه فایل‌سیستم NTFS در ‎{ntfs_device} با مقادیر ‎{geometry_source} با موفقیت اصلاح شد"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Failed to adjust NTFS filesystem geometry of {ntfs_device}"
-msgstr ""
+msgstr "اصلاح هندسه فایل‌سیستم NTFS در ‎{ntfs_device} ناموفق بود"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Removing udev MAC address records (if any)"
-msgstr ""
+msgstr "در حال حذف سوابق نشانی MAC در udev (اگر وجود داشته باشند)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Re-installing syslinux (if any)"
-msgstr ""
+msgstr "در حال نصب دوباره syslinux (اگر وجود داشته باشد)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successfully re-installed syslinux bootloader"
-msgstr ""
+msgstr "بوت‌لودر syslinux با موفقیت دوباره نصب شد"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Re-installing GRUB bootloader (if any)"
-msgstr ""
+msgstr "در حال نصب دوباره بوت‌لودر GRUB (اگر وجود داشته باشد)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successfully re-installed GRUB bootloader"
-msgstr ""
+msgstr "بوت‌لودر GRUB با موفقیت دوباره نصب شد"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Did not update GRUB bootloader (if any)"
-msgstr ""
+msgstr "بوت‌لودر GRUB (اگر وجود داشته باشد) به‌روز نشد"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Updating initramfs (if any)"
-msgstr ""
+msgstr "در حال به‌روزرسانی initramfs (اگر وجود داشته باشد)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successfully updated initramfs"
-msgstr ""
+msgstr "initramfs با موفقیت به‌روز شد"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Updating EFI NVRAM…"
-msgstr ""
+msgstr "در حال به‌روزرسانی EFI NVRAM…"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successfully updated EFI NVRAM"
-msgstr ""
+msgstr "EFI NVRAM با موفقیت به‌روز شد"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Error restoring image: "
-msgstr ""
+msgstr "خطا در بازیابی ایمیج: "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Could not restore sfdisk partition table as file has zero length: "
-msgstr ""
+msgstr "جدول پارتیشن sfdisk بازیابی نشد، چون فایل خالی است (طول صفر): "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successfully restored partition table."
-msgstr ""
+msgstr "جدول پارتیشن با موفقیت بازیابی شد."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Failed to refresh the devices' partition table. This can happen if another process is accessing the partition table."
-msgstr ""
+msgstr "بازخوانی جدول پارتیشن دستگاه ناموفق بود. این مشکل وقتی پیش می‌آید که برنامه دیگری در حال استفاده از جدول پارتیشن باشد."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unable to restore partition {destination_partition} because there is no saved image associated with: {description}."
-msgstr ""
+msgstr "پارتیشن ‎{destination_partition} بازیابی نشد، چون هیچ ایمیج ذخیره‌شده‌ای برای آن وجود ندارد: {description}."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "This may occur if Clonezilla was originally unable to backup this partition."
-msgstr ""
+msgstr "این مشکل ممکن است وقتی پیش بیاید که Clonezilla از ابتدا نتوانسته از این پارتیشن پشتیبان بگیرد."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Error restoring partition {image_key} to {destination_partition}."
-msgstr ""
+msgstr "خطا در بازیابی پارتیشن {image_key} روی ‎{destination_partition}."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successfully restored image partition {image} to {destination_partition}"
-msgstr ""
+msgstr "پارتیشن {image} از ایمیج با موفقیت روی ‎{destination_partition} بازیابی شد"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Summary of Restore"
-msgstr ""
+msgstr "خلاصه بازیابی"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Restore Summary"
-msgstr ""
+msgstr "خلاصه بازیابی"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Confirm the restore summary."
-msgstr ""
+msgstr "خلاصه بازیابی را بررسی کنید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backup restored successfully."
-msgstr ""
+msgstr "پشتیبان با موفقیت بازیابی شد."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Image Explorer\n"
 "      (beta)"
 msgstr ""
+"Image Explorer\n"
+"      (بتا)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Image Explorer (beta)"
-msgstr ""
+msgstr "Image Explorer (بتا)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the image file to explore"
-msgstr ""
+msgstr "فایل ایمیجی را که می‌خواهید محتوای آن را ببینید انتخاب کنید"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 3: Select Partition to Explore"
-msgstr ""
+msgstr "مرحله ۳: انتخاب پارتیشن برای مشاهده"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the partition to access files from."
-msgstr ""
+msgstr "پارتیشنی را که فایل‌های آن را می‌خواهید انتخاب کنید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Click <b>Mount</b> to mount the backup image (as read-only)."
-msgstr ""
+msgstr "برای اتصال ایمیج پشتیبان (فقط خواندنی) روی <b>اتصال (مونت)</b> کلیک کنید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Mount"
-msgstr ""
+msgstr "اتصال (مونت)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Mounting as read-only…"
-msgstr ""
+msgstr "در حال اتصال (مونت) به صورت فقط خواندنی…"
 
 msgid "Unmount"
 msgstr "جداسازی"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Once the partition has been mounted, click <b>Open in file manager</b> to access your files."
-msgstr ""
+msgstr "بعد از اتصال پارتیشن، برای دسترسی به فایل‌هایتان روی <b>باز کردن در مدیر فایل</b> کلیک کنید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Open in file manager"
-msgstr ""
+msgstr "باز کردن در مدیر فایل"
 
 msgid "Verify"
 msgstr "تصدیق کردن"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select one or more images to verify."
-msgstr ""
+msgstr "یک یا چند ایمیج را برای بررسی انتخاب کنید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "To begin verification, click <b>Next</b>."
-msgstr ""
+msgstr "برای شروع بررسی، روی <b>بعدی</b> کلیک کنید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Verifying Image"
-msgstr ""
+msgstr "در حال بررسی ایمیج"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Verifying the selected image(s)."
-msgstr ""
+msgstr "در حال بررسی ایمیج‌های انتخاب‌شده."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Verifying {image_name}"
-msgstr ""
+msgstr "در حال بررسی {image_name}"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Summary of Verification"
-msgstr ""
+msgstr "خلاصه بررسی"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Confirm the verification summary."
-msgstr ""
+msgstr "خلاصه بررسی را ببینید."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Verification Summary"
-msgstr ""
+msgstr "خلاصه بررسی"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "To verify another image, click <b>Back</b>."
-msgstr ""
+msgstr "برای بررسی ایمیج دیگر، روی <b>قبلی</b> کلیک کنید."
 
 msgid "✔"
 msgstr "✔"
@@ -836,21 +1294,33 @@ msgstr "✔"
 msgid "❌"
 msgstr "❌"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "MBR backup appears correct."
-msgstr ""
+msgstr "به نظر می‌رسد پشتیبان MBR درست است."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "No partition table found."
-msgstr ""
+msgstr "جدول پارتیشن پیدا نشد."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Sfdisk partition table file is empty or missing."
-msgstr ""
+msgstr "فایل جدول پارتیشن sfdisk خالی است یا وجود ندارد."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Sfdisk partition table file is present."
-msgstr ""
+msgstr "فایل جدول پارتیشن sfdisk وجود دارد."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unable to verify."
-msgstr ""
+msgstr "بررسی ممکن نشد."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "{partition}: filesystem image successfully verified."
-msgstr ""
+msgstr "‎{partition}: ایمیج فایل‌سیستم با موفقیت بررسی شد."
