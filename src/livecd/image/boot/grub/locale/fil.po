@@ -1,0 +1,43 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2021-03-02 00:00+0000\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: fil\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Start Rescuezilla"
+msgstr "Simulan ang Rescuezilla"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Graphical fallback mode"
+msgstr "Graphical fallback mode"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Load USB into RAM"
+msgstr "I-load ang USB sa RAM"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Check USB for defects"
+msgstr "Suriin kung may sira ang USB"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Enter BIOS Setup"
+msgstr "Buksan ang BIOS Setup"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Memory test"
+msgstr "Pagsusuri ng memory"
+

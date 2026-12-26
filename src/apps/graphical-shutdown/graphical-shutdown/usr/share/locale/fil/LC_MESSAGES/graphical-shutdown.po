@@ -1,0 +1,33 @@
+msgid ""
+msgstr ""
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: fil\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "End Session"
+msgstr "Tapusin ang Session"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Cancel"
+msgstr "Kanselahin"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Shutdown"
+msgstr "I-shut down"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Reboot"
+msgstr "I-restart"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Choose action."
+msgstr "Pumili ng gagawin."

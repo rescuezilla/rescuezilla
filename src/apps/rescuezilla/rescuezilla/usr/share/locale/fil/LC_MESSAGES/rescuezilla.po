@@ -1,0 +1,1363 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2021-03-02 00:00+0000\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: fil\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Welcome"
+msgstr "Maligayang pagdating"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Select an Option"
+msgstr "Pumili ng Opsyon"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Easily create a backup image of your computer, or completely restore from one.  Click an option to begin:"
+msgstr "Madaling gumawa ng backup image ng iyong computer, o ganap itong i-restore mula sa isang image.  Mag-click ng opsyon para magsimula:"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Backup"
+msgstr "Backup"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Restore"
+msgstr "I-restore"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Verify Image"
+msgstr "Suriin ang Image"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Need help? Start by checking the Rescuezilla frequently asked questions, then proceed to the Rescuezilla forum."
+msgstr "Kailangan ng tulong? Tingnan muna ang mga madalas itanong tungkol sa Rescuezilla, pagkatapos ay pumunta sa forum ng Rescuezilla."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Consider contributing $1/month on the crowdfunding website Patreon so Rescuezilla can continue to be developed."
+msgstr "Pag-isipang mag-ambag ng $1 bawat buwan sa crowdfunding website na Patreon para maipagpatuloy ang pag-develop ng Rescuezilla."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "✨ means the translation is an AI-generated draft. Please visit Weblate to review and correct translations"
+msgstr "✨ ay nangangahulugang draft na gawa ng AI ang salin. Pakibisita ang Weblate para suriin at itama ang mga salin"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Back"
+msgstr "Bumalik"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Next >"
+msgstr "Susunod >"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Please wait…"
+msgstr "Mangyaring maghintay…"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Identifying disk drives…"
+msgstr "Kinikilala ang mga disk drive…"
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Unmounting: {path}"
+msgstr "Ina-unmount: {path}"
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Unable to unmount {path}"
+msgstr "Hindi ma-unmount ang {path}"
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Running: {app}"
+msgstr "Pinapatakbo: {app}"
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Running {app} on {device}"
+msgstr "Pinapatakbo ang {app} sa {device}"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Failed to run command: "
+msgstr "Hindi napatakbo ang command: "
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Error querying drives: "
+msgstr "Error sa pagkuha ng impormasyon ng mga drive: "
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Clone"
+msgstr "I-clone"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Step 1: Understanding Cloning"
+msgstr "Hakbang 1: Unawain ang Pag-clone"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Please understand how \"cloning\" differs from \"imaging\"."
+msgstr "Pakiunawa kung paano naiiba ang \"pag-clone\" sa \"pag-image\"."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "This mode is for \"disk cloning\". Cloning means copying one drive and directly overwriting another drive. This is a direct one-step operation with no temporary storage required.\n"
+"\n"
+"Cloning is different to \"disk imaging\". Imaging means copying everything from one drive into very large files stored inside a folder on an external drive. Multiple images can be saved on the same external drive. These images can be restored back to the original disk, or to additional disks. In other words, for \"imaging\" the backup operation copies your drive to <i>files</i> that need to be stored on a drive at least temporarily before it can be restored.\n"
+"\n"
+""
+"To use the \"imaging\" wizards, click <b>Back</b> and select <b>Backup</b> or <b>Restore</b>."
+msgstr ""
+"Ang mode na ito ay para sa \"pag-clone ng disk\". Ang pag-clone ay ang pagkopya ng isang drive at direktang pag-overwrite sa isa pang drive, kaya mabubura ang kasalukuyang data ng isa pang drive na iyon. Direkta itong ginagawa sa iisang hakbang at hindi kailangan ng pansamantalang storage.\n"
+"\n"
+"Iba ang pag-clone sa \"pag-image ng disk\". Ang pag-image ay ang pagkopya ng lahat ng laman ng isang drive papunta sa napakalalaking file na nakalagay sa isang folder sa external drive. Maraming image ang puwedeng i-save sa iisang external drive. Puwedeng i-restore ang mga image na ito sa orihinal na disk, o sa ibang disk. Sa madaling salita, sa \"pag-image\", kinokopya ng backup ang iyong drive bilang mga <i>file</i>, na kailangang nakalagay muna sa isang drive kahit pansamantala bago i-restore.\n"
+"\n"
+"Para gamitin ang wizard ng \"pag-image\", i-click ang <b>Bumalik</b> at piliin ang <b>Backup</b> o <b>I-restore</b>."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "To begin the \"cloning\" wizard, click <b>Next</b>"
+msgstr "Para simulan ang wizard ng \"pag-clone\", i-click ang <b>Susunod</b>"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Step 2: Select Source Drive"
+msgstr "Hakbang 2: Piliin ang Source Drive"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Select the <b>source drive</b> to clone."
+msgstr "Piliin ang <b>source drive</b> na iko-clone."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Select the <b>destination drive</b> to overwrite."
+msgstr "Piliin ang <b>destination drive</b> na io-overwrite."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Step 4: Select Partitions to Clone"
+msgstr "Hakbang 4: Piliin ang mga Partition na Iko-clone"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Select which partitions from the source drive to clone, and whether to overwrite the partition table. <b>Leave everything selected to completely clone the source drive to the destination drive.</b>"
+msgstr "Piliin kung aling mga partition ng source drive ang iko-clone, at kung io-overwrite ang partition table. <b>Hayaang nakapili ang lahat para ganap na ma-clone ang source drive papunta sa destination drive.</b>"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Step 5: Confirm Cloning Configuration"
+msgstr "Hakbang 5: Kumpirmahin ang mga Setting ng Pag-clone"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Confirm the following cloning configuration."
+msgstr "Kumpirmahin ang mga sumusunod na setting ng pag-clone."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Cloning the following partitions"
+msgstr "Iko-clone ang mga sumusunod na partition"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "To start cloning, click <b>Next</b>."
+msgstr "Para simulan ang pag-clone, i-click ang <b>Susunod</b>."
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Are you sure you want to clone the drive to {destination_drive}? Doing so will permanently overwrite data on this drive!"
+msgstr "Sigurado ka bang gusto mong i-clone ang drive papunta sa {destination_drive}? Kapag ginawa ito, mao-overwrite at permanenteng mabubura ang kasalukuyang data sa destination drive na iyon!"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Step 6: Cloning Disk"
+msgstr "Hakbang 6: Kino-clone ang Disk"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Cloning the drive you selected.  This may take an hour or more depending on the speed of your computer and the amount of data."
+msgstr "Kino-clone ang drive na pinili mo.  Maaari itong tumagal nang isang oras o higit pa depende sa bilis ng iyong computer at sa dami ng data."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Summary of Clone"
+msgstr "Buod ng Pag-clone"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Clone Summary"
+msgstr "Buod ng Pag-clone"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Confirm the clone summary."
+msgstr "Tingnan ang buod ng pag-clone."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Unable to shutdown Image Explorer"
+msgstr "Hindi maisara ang Image Explorer"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Step 1: Select Drive To Backup"
+msgstr "Hakbang 1: Piliin ang Drive na Iba-backup"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Select the <b>source drive</b> that you would like to create a backup image from."
+msgstr "Piliin ang <b>source drive</b> na gusto mong gawan ng backup image."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Drive"
+msgstr "Drive"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Capacity"
+msgstr "Kapasidad"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Drive Model"
+msgstr "Modelo ng Drive"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Serial Number"
+msgstr "Serial Number"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Partitions"
+msgstr "Mga Partition"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Show hidden devices (for advanced users)"
+msgstr "Ipakita ang mga nakatagong device (para sa mga bihasang user)"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Step 2: Select Partitions to Save"
+msgstr "Hakbang 2: Piliin ang mga Partition na Ise-save"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Select which partitions to create a backup of. <b>Leave all partitions selected if you are unsure.</b>"
+msgstr "Piliin kung aling mga partition ang iba-backup. <b>Hayaang nakapili ang lahat ng partition kung hindi ka sigurado.</b>"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Save"
+msgstr "I-save"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Description"
+msgstr "Paglalarawan"
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Drive {drive_number}"
+msgstr "Drive {drive_number}"
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Partition {partition_number}"
+msgstr "Partition {partition_number}"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Step 3: Select Destination Drive"
+msgstr "Hakbang 3: Piliin ang Destination Drive"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Click on the box below to select the source drive that you would like to create a backup image from."
+msgstr "I-click ang kahon sa ibaba para piliin ang source drive na gusto mong gawan ng backup image."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Connected directly to my computer"
+msgstr "Direktang nakakonekta sa aking computer"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Shared over a network"
+msgstr "Naka-share sa network"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Where would you like to save the image?"
+msgstr "Saan mo gustong i-save ang image?"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Windows shared folder (SMB/CIFS, Samba)"
+msgstr "Naka-share na folder sa Windows (SMB/CIFS, Samba)"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Search network"
+msgstr "Maghanap sa network"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Server"
+msgstr "Server"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Share location (UNC path)"
+msgstr "Lokasyon ng share (UNC path)"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Username"
+msgstr "Username"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Password"
+msgstr "Password"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Domain"
+msgstr "Domain"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Version"
+msgstr "Bersyon"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "default (Negotiate highest SMB2+ supported by client and server)"
+msgstr "default (Pipiliin ang pinakabagong SMB2+ na suportado ng client at server)"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "1.0 (The classic CIFS/SMBv1 protocol)"
+msgstr "1.0 (Ang lumang CIFS/SMBv1 protocol)"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "2.0 (Introduced in Vista SP1, Windows Server 2008)"
+msgstr "2.0 (Nagsimula sa Vista SP1, Windows Server 2008)"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "2.1 (Introduced in Windows 7, Windows Server 2008R2)"
+msgstr "2.1 (Nagsimula sa Windows 7, Windows Server 2008R2)"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "3 (The SMBv3.0 protocol version and above)"
+msgstr "3 (Bersyong SMBv3.0 ng protocol at mas bago)"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "3.0 (Introduced in Windows 8, Windows Server 2012)"
+msgstr "3.0 (Nagsimula sa Windows 8, Windows Server 2012)"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "3.0.2 (Introduced in Windows 8.1, Windows Server 2012R2)"
+msgstr "3.0.2 (Nagsimula sa Windows 8.1, Windows Server 2012R2)"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "3.1.1 (Introduced in Windows 10, Windows Server 2016)"
+msgstr "3.1.1 (Nagsimula sa Windows 10, Windows Server 2016)"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Unspecified (Tries NFS v4.2 first, then negotiates with server down until finds a supported version)"
+msgstr "Hindi tinukoy (NFS v4.2 muna, pagkatapos ay mga mas lumang bersyon hanggang may gumana)"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "NFSv3"
+msgstr "NFSv3"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "NFSv4"
+msgstr "NFSv4"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Remote path"
+msgstr "Remote path"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Exported path"
+msgstr "Na-export na path"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Identity File"
+msgstr "Identity File (SSH key)"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Port"
+msgstr "Port"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Select network-shared storage location:"
+msgstr "Piliin ang storage na naka-share sa network:"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Select the partition where the image files will be saved to"
+msgstr "Piliin ang partition kung saan ise-save ang mga image file"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Partition"
+msgstr "Partition"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Mounting…"
+msgstr "Mina-mount…"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Close this popup to cancel the mount operation."
+msgstr "Isara ang popup na ito para kanselahin ang pag-mount."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Please ensure the username, password and other fields provided are correct, and try again."
+msgstr "Pakitiyak na tama ang username, password at iba pang impormasyong inilagay, at subukan ulit."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Must provide either password or SSH identity file."
+msgstr "Kailangang maglagay ng password o SSH identity file."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Scanning folder for backup images…"
+msgstr "Naghahanap ng mga backup image sa folder…"
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "({timeout_seconds} second timeout)"
+msgstr "({timeout_seconds} segundong limitasyon)"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Close this popup to cancel scanning the selected folder and subfolders."
+msgstr "Isara ang popup na ito para kanselahin ang paghahanap sa napiling folder at mga subfolder nito."
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Scanning: {filename}"
+msgstr "Ini-scan: {filename}"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Error processing the following images:"
+msgstr "Nagka-error sa pagproseso ng mga sumusunod na image:"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Unable to fully process the image associated with the following partitions:"
+msgstr "Hindi ganap na maproseso ang image na kaugnay ng mga sumusunod na partition:"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Unable to fully process the following image:"
+msgstr "Hindi ganap na maproseso ang sumusunod na image:"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Cannot find partition's associated partclone image"
+msgstr "Hindi mahanap ang partclone image ng partition"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "This can happen when loading images which Clonezilla was unable to completely backup."
+msgstr "Maaari itong mangyari kapag naglo-load ng mga image na hindi ganap na na-backup ng Clonezilla."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Note: This image format cannot distinguish between failed partclone backup and a user who chose not to backup a partition."
+msgstr "Paalala: Hindi matutukoy sa format ng image na ito kung nabigo ang partclone backup o kung pinili ng user na huwag i-backup ang isang partition."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Any other filesystems within the image should be restorable as normal."
+msgstr "Dapat ay mare-restore pa rin nang normal ang iba pang filesystem sa loob ng image."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Needs decryption"
+msgstr "Kailangang i-decrypt"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Unknown filesystem"
+msgstr "Hindi kilalang filesystem"
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "The backup's extended partition information is empty. If the backup contains an extended partition this will not restore correctly. All data is still fully recoverable but manual intervention is required to fully restore data within the extended partition. Please consult {url} for information and assistance."
+msgstr "Walang laman ang impormasyon ng extended partition sa backup. Kung may extended partition ang backup, hindi ito mare-restore nang tama. Mababawi pa rin nang buo ang lahat ng data, pero may mga hakbang na kailangan mong gawin nang mano-mano para ganap na ma-restore ang data sa loob ng extended partition. Pakitingnan ang {url} para sa impormasyon at tulong."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "The backup's bootloader data is shorter than expected. If the backup contained certain bootloaders like GRUB, during a restore operation Rescuezilla will try and re-install the bootloader."
+msgstr "Mas maikli kaysa sa inaasahan ang bootloader data ng backup. Kung may ilang partikular na bootloader ang backup gaya ng GRUB, susubukan ng Rescuezilla na i-install ulit ang bootloader habang nagre-restore."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Step 4: Select Destination Folder"
+msgstr "Hakbang 4: Piliin ang Destination Folder"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Click <b>Browse</b> to select the folder on the destination drive where your new backup image will be saved.\n"
+"\n"
+"The folder a backup is saved in is usually a description of the computer, e.g. <b>office1</b> or <b>zack-laptop</b>."
+msgstr ""
+"I-click ang <b>Mag-browse</b> para piliin ang folder sa destination drive kung saan ise-save ang bago mong backup image.\n"
+"\n"
+"Karaniwang inilalarawan ng pangalan ng folder ng backup ang computer, hal. <b>office1</b> o <b>zack-laptop</b>."
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "You must select a folder inside {location}"
+msgstr "Dapat kang pumili ng folder sa loob ng {location}"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Please select a different folder."
+msgstr "Pumili ng ibang folder."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "The table below lists the backup images that are already in this folder (if any)."
+msgstr "Nakalista sa talahanayan sa ibaba ang mga backup image na nasa folder na ito (kung mayroon)."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Browse…"
+msgstr "Mag-browse…"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Filename"
+msgstr "Pangalan ng file"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Size"
+msgstr "Laki"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Last modified"
+msgstr "Huling binago"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "When you are happy with the destination folder, click <b>Next</b>."
+msgstr "Kapag tama na ang destination folder, i-click ang <b>Susunod</b>."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Step 5: Name Your Backup"
+msgstr "Hakbang 5: Pangalanan ang Iyong Backup"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Provide a unique name for this backup image, such as the date.  Today's date is automatically entered for you below.\n"
+"\n"
+"You may only use letters, numbers, and dashes in your backup name."
+msgstr ""
+"Bigyan ang backup image na ito ng pangalang hindi pa nagagamit, gaya ng petsa.  Awtomatikong inilagay sa ibaba ang petsa ngayon.\n"
+"\n"
+"Mga letra, numero, at gitling (-) lang ang puwedeng gamitin sa pangalan ng backup."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Optional: Provide a short description."
+msgstr "Opsyonal: Maglagay ng maikling paglalarawan."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Step 6: Customize Compression Settings"
+msgstr "Hakbang 6: Baguhin ang mga Setting ng Compression"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Customize image compression settings. <b>Don't make any changes if you are unsure.</b>"
+msgstr "Baguhin ang mga setting ng compression ng image. <b>Huwag baguhin ang anuman kung hindi ka sigurado.</b>"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Compression format: "
+msgstr "Format ng compression: "
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "gzip"
+msgstr "gzip"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "default"
+msgstr "default"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "zstandard"
+msgstr "zstandard"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Uncompressed (Suitable for use with Image Explorer)"
+msgstr "Walang compression (Bagay gamitin sa Image Explorer)"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Compression level: "
+msgstr "Antas ng compression: "
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Fastest"
+msgstr "Pinakamabilis"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Best"
+msgstr "Pinakamahusay"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "When you are happy with the compression settings, click <b>Next</b>."
+msgstr "Kapag tama na ang mga setting ng compression, i-click ang <b>Susunod</b>."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Step 7: Confirm Backup Configuration"
+msgstr "Hakbang 7: Kumpirmahin ang mga Setting ng Backup"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Source drive"
+msgstr "Source drive"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Backing up the following partition(s)"
+msgstr "Iba-backup ang mga sumusunod na partition"
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "The backup image will be written into folder {dest_dir} on {description}"
+msgstr "Isusulat ang backup image sa folder na {dest_dir} sa {description}"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Confirm the following backup configuration."
+msgstr "Kumpirmahin ang mga sumusunod na setting ng backup."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "On successful completion of the task, perform the following action: "
+msgstr "Kapag matagumpay na natapos ang gawain, gawin ito: "
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Do nothing"
+msgstr "Walang gagawin"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Shutdown"
+msgstr "I-shut down"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Reboot"
+msgstr "I-restart"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Rescue: Ignore filesystem inconsistencies and bad sectors"
+msgstr "Rescue: Balewalain ang mga problema sa filesystem at mga bad sector"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "<b>Enabling \"Rescue\" may suppress important errors. Use with caution.</b>"
+msgstr "<b>Kapag in-on ang \"Rescue\", maaaring hindi lumabas ang mahahalagang error. Mag-ingat sa paggamit.</b>"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "To start the backup, click <b>Next</b>."
+msgstr "Para simulan ang backup, i-click ang <b>Susunod</b>."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Step 8: Creating Backup Image"
+msgstr "Hakbang 8: Ginagawa ang Backup Image"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Backing up your system to the location you selected.  This may take an hour or more depending on the speed of your computer and the amount of data."
+msgstr "Bina-backup ang iyong system sa lokasyong pinili mo.  Maaari itong tumagal nang isang oras o higit pa depende sa bilis ng iyong computer at sa dami ng data."
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Saving: {file}"
+msgstr "Sine-save: {file}"
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Backup {partition_name} containing filesystem {filesystem} to {destination}"
+msgstr "Bina-backup ang partition na {partition_name} (filesystem na {filesystem}) papunta sa {destination}"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Summary of Backup"
+msgstr "Buod ng Backup"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Confirm the backup summary."
+msgstr "Tingnan ang buod ng backup."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Backup Summary"
+msgstr "Buod ng Backup"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "An operation is in progress. Do you wish to cancel?"
+msgstr "May ginagawa pa. Gusto mo ba itong kanselahin?"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Operation cancelled by user."
+msgstr "Kinansela ng user ang gawain."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Rescue option is enabled."
+msgstr "Naka-on ang opsyong rescue."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Error creating backup: "
+msgstr "Error sa paggawa ng backup: "
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Failed to write destination file. Please confirm it is valid to create the provided file path, and try again."
+msgstr "Hindi naisulat ang destination file. Pakitiyak na puwedeng gumawa ng file sa ibinigay na path, at subukan ulit."
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Successful backup of swap partition {partition_name}"
+msgstr "Matagumpay na na-backup ang swap partition na {partition_name}"
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "<b>Failed to backup partition</b> {partition_name}"
+msgstr "<b>Hindi na-backup ang partition</b> {partition_name}"
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Successful backup of partition {partition_name}"
+msgstr "Matagumpay na na-backup ang partition na {partition_name}"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Backup saved successfully."
+msgstr "Matagumpay na na-save ang backup."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Backup succeeded with some errors:"
+msgstr "Natapos ang backup pero may ilang error:"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Backup operation failed:"
+msgstr "Nabigo ang backup:"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "User requested operation to stop."
+msgstr "Hiniling ng user na ihinto ang gawain."
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Operation took {num_minutes} minutes."
+msgstr "Inabot ng {num_minutes} minuto ang gawain."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "To start a new session, click <b>Next</b>"
+msgstr "Para magsimula ng bagong session, i-click ang <b>Susunod</b>"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Step 1: Select Image Location"
+msgstr "Hakbang 1: Piliin ang Lokasyon ng Image"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Where are the image files stored?"
+msgstr "Saan nakalagay ang mga image file?"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Select the partition which contains the image files:"
+msgstr "Piliin ang partition kung nasaan ang mga image file:"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Step 2: Select Backup Image"
+msgstr "Hakbang 2: Piliin ang Backup Image"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Click <b>Browse</b> to select the folder containing image files."
+msgstr "I-click ang <b>Mag-browse</b> para piliin ang folder kung nasaan ang mga image file."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Select the image file to restore."
+msgstr "Piliin ang image file na ire-restore."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Step 3: Select Drive To Restore"
+msgstr "Hakbang 3: Piliin ang Drive na Paglalagyan ng Restore"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Select the destination drive to restore with the selected image."
+msgstr "Piliin ang destination drive kung saan ire-restore ang napiling image."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Step 4: Select Partitions to Restore"
+msgstr "Hakbang 4: Piliin ang mga Partition na Ire-restore"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Select which partitions from the backup image to restore, and whether to overwrite the partition table. <b>Leave everything selected to completely restore the destination drive.</b>"
+msgstr "Piliin kung aling mga partition ng backup image ang ire-restore, at kung io-overwrite ang partition table. <b>Hayaang nakapili ang lahat para ganap na ma-restore ang destination drive.</b>"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Selected image"
+msgstr "Napiling image"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Destination partition"
+msgstr "Destination partition"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Overwrite partition table"
+msgstr "I-overwrite ang partition table"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "You will be overwriting the partition table."
+msgstr "Io-overwrite mo ang partition table."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "The \"destination partition\" column has been updated using the information stored within the backup image.\n\n<b>If partitions have been resized, new partitions added, or additional operating systems installed <i>since the backup image was created</i>, then the destination drive's partition table will not match the backup image, and overwriting the destination drive's partition table will render these resized and additional partitions permanently inaccessible.</b> If you have not modified the partition table in such a way since creating this backup then overwriting the partition table is completely safe and will have no negative effects."
+msgstr ""
+"Na-update ang column na \"destination partition\" gamit ang impormasyong naka-save sa backup image.\n"
+"\n"
+"<b>Kung may mga partition na binago ang laki, may mga idinagdag na bagong partition, o may mga in-install na iba pang operating system <i>mula nang gawin ang backup image</i>, hindi tutugma sa backup image ang partition table ng destination drive, at kapag in-overwrite ang partition table ng destination drive, hindi na kailanman maa-access ang mga partition na binago ang laki at mga idinagdag.</b> Kung wala kang ginawang ganitong pagbabago sa partition table mula nang gawin ang backup na ito, ganap na ligtas ang pag-overwrite sa partition table at wala itong masamang epekto."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "You will <b>not</b> be overwriting the partition table."
+msgstr "<b>Hindi</b> mo io-overwrite ang partition table."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "The source does not contain a partition table."
+msgstr "Walang partition table ang source."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "The \"destination partition\" column has been updated with destination drive's existing partition table information.\n\n<b>The destination partition column can be modified as a dropdown menu. Incorrectly mapping the destination partitions may cause operating systems to no longer boot.</b> If you are unsure of the mapping, consider if it's more suitable to instead overwrite the partition table."
+msgstr ""
+"Na-update ang column na \"destination partition\" gamit ang impormasyon ng kasalukuyang partition table ng destination drive.\n"
+"\n"
+"<b>Puwedeng baguhin ang column na destination partition gamit ang dropdown menu. Kapag mali ang pagtutugma ng mga destination partition, maaaring hindi na mag-boot ang mga operating system.</b> Kung hindi ka sigurado sa pagtutugma, pag-isipan kung mas angkop na i-overwrite na lang ang partition table."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "No destination partition selected. Use the destination partition drop-down menu to select the destination"
+msgstr "Walang napiling destination partition. Gamitin ang dropdown menu ng destination partition para piliin ang destination"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Not restoring this partition"
+msgstr "Hindi ire-restore ang partition na ito"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "When you are ready to continue, click <b>Next</b>."
+msgstr "Kapag handa ka nang magpatuloy, i-click ang <b>Susunod</b>."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Scanning and unmounting any Logical Volume Manager (LVM) Logical Volumes…"
+msgstr "Hinahanap at ina-unmount ang anumang Logical Volume ng Logical Volume Manager (LVM)…"
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "The source partition table's final partition ({source}: {source_size} bytes) must refer to a region completely within the destination disk ({destination_size} bytes)."
+msgstr "Ang huling partition ng partition table ng source ({source}: {source_size} byte) ay dapat na buong nasa loob ng destination disk ({destination_size} byte)."
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Rescuezilla cannot yet automatically shrink partitions to restore from large disks to smaller disks. The final partition currently must always completely reside within the destination disk.\n"
+"\n"
+"Currently the only way to restore to disks smaller than original is to first use GParted Partition Editor to shrink the final partition of the original disk before making a new backup image. Please read the following instructions for more information:\n"
+"\n"
+"{url}"
+msgstr ""
+"Hindi pa kayang awtomatikong paliitin ng Rescuezilla ang mga partition para mag-restore mula sa malaking disk papunta sa mas maliit na disk. Sa ngayon, dapat laging buong nasa loob ng destination disk ang huling partition.\n"
+"\n"
+"Sa ngayon, ang tanging paraan para mag-restore sa disk na mas maliit kaysa sa orihinal ay gamitin muna ang GParted Partition Editor para paliitin ang huling partition ng orihinal na disk bago gumawa ng bagong backup image. Pakibasa ang mga sumusunod na tagubilin para sa higit pang impormasyon:\n"
+"\n"
+"{url}"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Step 5: Confirm Restore Configuration"
+msgstr "Hakbang 5: Kumpirmahin ang mga Setting ng Pag-restore"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Confirm the following restore configuration."
+msgstr "Kumpirmahin ang mga sumusunod na setting ng pag-restore."
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Are you sure you want to restore the backup to {destination_drive}? Doing so will permanently overwrite data on this drive!"
+msgstr "Sigurado ka bang gusto mong i-restore ang backup papunta sa {destination_drive}? Kapag ginawa ito, mao-overwrite at permanenteng mabubura ang kasalukuyang data sa destination drive na iyon!"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Source image"
+msgstr "Source image"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Destination drive"
+msgstr "Destination drive"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Restoring the following partitions"
+msgstr "Ire-restore ang mga sumusunod na partition"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "WILL BE OVERWRITING PARTITION TABLE"
+msgstr "BABALA: IO-OVERWRITE ANG PARTITION TABLE"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Will <b>NOT</b> be overwriting partition table"
+msgstr "<b>HINDI</b> io-overwrite ang partition table"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "To start the restore, click <b>Next</b>."
+msgstr "Para simulan ang pag-restore, i-click ang <b>Susunod</b>."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Restoring From Backup"
+msgstr "Nagre-restore Mula sa Backup"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Restoring your system from the image you selected.  This may take an hour or more depending on the speed of your computer and the amount of data."
+msgstr "Nire-restore ang iyong system mula sa image na pinili mo.  Maaari itong tumagal nang isang oras o higit pa depende sa bilis ng iyong computer at sa dami ng data."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Refreshing partition table"
+msgstr "Nire-refresh ang partition table"
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Restoring {description} to {destination_partition} ({destination_description})"
+msgstr "Nire-restore ang {description} papunta sa {destination_partition} ({destination_description})"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Synchronizing disks…"
+msgstr "Sini-synchronize ang mga disk…"
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Querying hard drive geometry of {device}"
+msgstr "Kinukuha ang impormasyon ng hard drive geometry ng {device}"
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Probing {device} with {app}"
+msgstr "Sinusuri ang {device} gamit ang {app}"
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Growing filesystem {partition} ({filesystem}). This may take a while…"
+msgstr "Pinalalaki ang filesystem na {partition} ({filesystem}). Maaari itong magtagal…"
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Resizing partition {partition} ({filesystem}) failed: {msg}"
+msgstr "Hindi nabago ang laki ng partition na {partition} ({filesystem}): {msg}"
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Successfully adjusted NTFS filesystem geometry of {ntfs_device} using values from {geometry_source}"
+msgstr "Matagumpay na naitama ang NTFS filesystem geometry ng {ntfs_device} gamit ang mga value mula sa {geometry_source}"
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Failed to adjust NTFS filesystem geometry of {ntfs_device}"
+msgstr "Hindi naitama ang NTFS filesystem geometry ng {ntfs_device}"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Removing udev MAC address records (if any)"
+msgstr "Inaalis ang mga udev record ng MAC address (kung mayroon)"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Re-installing syslinux (if any)"
+msgstr "Ini-install ulit ang syslinux (kung mayroon)"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Successfully re-installed syslinux bootloader"
+msgstr "Matagumpay na na-install ulit ang syslinux bootloader"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Re-installing GRUB bootloader (if any)"
+msgstr "Ini-install ulit ang GRUB bootloader (kung mayroon)"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Successfully re-installed GRUB bootloader"
+msgstr "Matagumpay na na-install ulit ang GRUB bootloader"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Did not update GRUB bootloader (if any)"
+msgstr "Hindi in-update ang GRUB bootloader (kung mayroon)"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Updating initramfs (if any)"
+msgstr "Ina-update ang initramfs (kung mayroon)"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Successfully updated initramfs"
+msgstr "Matagumpay na na-update ang initramfs"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Updating EFI NVRAM…"
+msgstr "Ina-update ang EFI NVRAM…"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Successfully updated EFI NVRAM"
+msgstr "Matagumpay na na-update ang EFI NVRAM"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Error restoring image: "
+msgstr "Error sa pag-restore ng image: "
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Could not restore sfdisk partition table as file has zero length: "
+msgstr "Hindi na-restore ang sfdisk partition table dahil walang laman ang file (zero ang haba): "
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Successfully restored partition table."
+msgstr "Matagumpay na na-restore ang partition table."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Failed to refresh the devices' partition table. This can happen if another process is accessing the partition table."
+msgstr "Hindi na-refresh ang partition table ng device. Maaari itong mangyari kung may ibang prosesong gumagamit ng partition table."
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Unable to restore partition {destination_partition} because there is no saved image associated with: {description}."
+msgstr "Hindi ma-restore ang partition na {destination_partition} dahil walang naka-save na image na kaugnay ng: {description}."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "This may occur if Clonezilla was originally unable to backup this partition."
+msgstr "Maaari itong mangyari kung sa simula pa lang ay hindi na-backup ng Clonezilla ang partition na ito."
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Error restoring partition {image_key} to {destination_partition}."
+msgstr "Error sa pag-restore ng partition na {image_key} papunta sa {destination_partition}."
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Successfully restored image partition {image} to {destination_partition}"
+msgstr "Matagumpay na na-restore ang image partition na {image} papunta sa {destination_partition}"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Summary of Restore"
+msgstr "Buod ng Pag-restore"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Restore Summary"
+msgstr "Buod ng Pag-restore"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Confirm the restore summary."
+msgstr "Tingnan ang buod ng pag-restore."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Backup restored successfully."
+msgstr "Matagumpay na na-restore ang backup."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Image Explorer\n"
+"      (beta)"
+msgstr ""
+"Image Explorer\n"
+"      (beta)"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Image Explorer (beta)"
+msgstr "Image Explorer (beta)"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Select the image file to explore"
+msgstr "Piliin ang image file na titingnan"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Step 3: Select Partition to Explore"
+msgstr "Hakbang 3: Piliin ang Partition na Titingnan"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Select the partition to access files from."
+msgstr "Piliin ang partition kung nasaan ang mga file na kailangan mo."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Click <b>Mount</b> to mount the backup image (as read-only)."
+msgstr "I-click ang <b>I-mount</b> para i-mount ang backup image (read-only)."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Mount"
+msgstr "I-mount"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Mounting as read-only…"
+msgstr "Mina-mount bilang read-only…"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Unmount"
+msgstr "I-unmount"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Once the partition has been mounted, click <b>Open in file manager</b> to access your files."
+msgstr "Kapag na-mount na ang partition, i-click ang <b>Buksan sa file manager</b> para ma-access ang iyong mga file."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Open in file manager"
+msgstr "Buksan sa file manager"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Verify"
+msgstr "Suriin"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Select one or more images to verify."
+msgstr "Pumili ng isa o higit pang image na susuriin."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "To begin verification, click <b>Next</b>."
+msgstr "Para simulan ang pagsusuri, i-click ang <b>Susunod</b>."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Verifying Image"
+msgstr "Sinusuri ang Image"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Verifying the selected image(s)."
+msgstr "Sinusuri ang (mga) napiling image."
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Verifying {image_name}"
+msgstr "Sinusuri ang {image_name}"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Summary of Verification"
+msgstr "Buod ng Pagsusuri"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Confirm the verification summary."
+msgstr "Tingnan ang buod ng pagsusuri."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Verification Summary"
+msgstr "Buod ng Pagsusuri"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "To verify another image, click <b>Back</b>."
+msgstr "Para magsuri ng iba pang image, i-click ang <b>Bumalik</b>."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "✔"
+msgstr "✔"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "❌"
+msgstr "❌"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "MBR backup appears correct."
+msgstr "Mukhang tama ang MBR backup."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "No partition table found."
+msgstr "Walang nakitang partition table."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Sfdisk partition table file is empty or missing."
+msgstr "Walang laman o wala ang Sfdisk partition table file."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Sfdisk partition table file is present."
+msgstr "Mayroong Sfdisk partition table file."
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "Unable to verify."
+msgstr "Hindi masuri."
+
+#, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "{partition}: filesystem image successfully verified."
+msgstr "{partition}: matagumpay na nasuri ang filesystem image."
