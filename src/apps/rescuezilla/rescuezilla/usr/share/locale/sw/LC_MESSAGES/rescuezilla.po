@@ -20,73 +20,122 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2027.1.0.dev0\n"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Welcome"
-msgstr ""
+msgstr "Karibu"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select an Option"
-msgstr ""
+msgstr "Chagua Chaguo"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Easily create a backup image of your computer, or completely restore from one.  Click an option to begin:"
-msgstr ""
+msgstr "Tengeneza kwa urahisi image ya nakala rudufu ya kompyuta yako, au irejeshe kikamilifu kutoka kwenye image.  Bofya chaguo ili kuanza:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backup"
-msgstr ""
+msgstr "Nakala Rudufu"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Restore"
-msgstr ""
+msgstr "Rejesha"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Verify Image"
-msgstr ""
+msgstr "Kagua Image"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Need help? Start by checking the Rescuezilla frequently asked questions, then proceed to the Rescuezilla forum."
-msgstr ""
+msgstr "Unahitaji msaada? Anza kwa kusoma maswali yanayoulizwa mara kwa mara ya Rescuezilla, kisha nenda kwenye jukwaa la Rescuezilla."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Consider contributing $1/month on the crowdfunding website Patreon so Rescuezilla can continue to be developed."
-msgstr ""
+msgstr "Fikiria kuchangia $1 kwa mwezi kwenye Patreon, tovuti ya ufadhili wa umma, ili Rescuezilla iendelee kutengenezwa."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
+msgid "✨ means the translation is an AI-generated draft. Please visit Weblate to review and correct translations"
+msgstr "✨ inamaanisha kuwa tafsiri hii ni rasimu iliyotengenezwa na AI. Tafadhali tembelea Weblate ili kukagua na kusahihisha tafsiri"
+
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Back"
-msgstr ""
+msgstr "Nyuma"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Next >"
-msgstr ""
+msgstr "Mbele >"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Please wait…"
-msgstr ""
+msgstr "Tafadhali subiri…"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Identifying disk drives…"
-msgstr ""
+msgstr "Inatambua viendeshi vya diski…"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unmounting: {path}"
-msgstr ""
+msgstr "Inatenganisha (unmount): {path}"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unable to unmount {path}"
-msgstr ""
+msgstr "Imeshindwa kutenganisha (unmount) {path}"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Running: {app}"
-msgstr ""
+msgstr "Inaendesha: {app}"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Running {app} on {device}"
-msgstr ""
+msgstr "Inaendesha {app} kwenye {device}"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Failed to run command: "
-msgstr ""
+msgstr "Imeshindwa kuendesha amri: "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Error querying drives: "
-msgstr ""
+msgstr "Hitilafu katika kupata taarifa za viendeshi: "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Clone"
-msgstr ""
+msgstr "Kloni (Clone)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 1: Understanding Cloning"
-msgstr ""
+msgstr "Hatua ya 1: Kuelewa Kukloni"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Please understand how \"cloning\" differs from \"imaging\"."
-msgstr ""
+msgstr "Tafadhali elewa tofauti kati ya \"kukloni\" na \"kutengeneza image\"."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "This mode is for \"disk cloning\". Cloning means copying one drive and directly overwriting another drive. This is a direct one-step operation with no temporary storage required.\n"
 "\n"
 "Cloning is different to \"disk imaging\". Imaging means copying everything from one drive into very large files stored inside a folder on an external drive. Multiple images can be saved on the same external drive. These images can be restored back to the original disk, or to additional disks. In other words, for \"imaging\" the backup operation copies your drive to <i>files</i> that need to be stored on a drive at least temporarily before it can be restored.\n"
@@ -94,354 +143,589 @@ msgid "This mode is for \"disk cloning\". Cloning means copying one drive and di
 ""
 "To use the \"imaging\" wizards, click <b>Back</b> and select <b>Backup</b> or <b>Restore</b>."
 msgstr ""
+"Hali hii ni ya \"kukloni diski\". Kukloni ni kunakili kiendeshi kimoja na kuandika moja kwa moja juu ya kiendeshi kingine, na hivyo kufuta data iliyopo kwenye kiendeshi hicho kingine. Kazi hii hufanyika moja kwa moja kwa hatua moja, bila kuhitaji hifadhi ya muda.\n"
+"\n"
+"Kukloni ni tofauti na \"kutengeneza image ya diski\". Kutengeneza image ni kunakili kila kitu kutoka kiendeshi kimoja hadi kwenye faili kubwa sana zinazohifadhiwa ndani ya folda kwenye kiendeshi cha nje. Image nyingi zinaweza kuhifadhiwa kwenye kiendeshi kimoja cha nje. Image hizi zinaweza kurejeshwa kwenye diski ya awali, au kwenye diski nyingine. Kwa maneno mengine, \"kutengeneza image\" hunakili kiendeshi chako kuwa <i>faili</i>, ambazo lazima zihifadhiwe kwenye kiendeshi fulani angalau kwa muda kabla ya kurejeshwa.\n"
+"\n"
+"Ili kutumia mchawi wa \"kutengeneza image\", bofya <b>Nyuma</b> kisha uchague <b>Nakala Rudufu</b> au <b>Rejesha</b>."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "To begin the \"cloning\" wizard, click <b>Next</b>"
-msgstr ""
+msgstr "Ili kuanza mchawi wa \"kukloni\", bofya <b>Mbele</b>"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 2: Select Source Drive"
-msgstr ""
+msgstr "Hatua ya 2: Chagua Kiendeshi Chanzo"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the <b>source drive</b> to clone."
-msgstr ""
+msgstr "Chagua <b>kiendeshi chanzo</b> cha kukloni."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the <b>destination drive</b> to overwrite."
-msgstr ""
+msgstr "Chagua <b>kiendeshi lengwa</b> ambacho data yake itafutwa na kuandikwa upya."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 4: Select Partitions to Clone"
-msgstr ""
+msgstr "Hatua ya 4: Chagua Partisheni za Kukloni"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select which partitions from the source drive to clone, and whether to overwrite the partition table. <b>Leave everything selected to completely clone the source drive to the destination drive.</b>"
-msgstr ""
+msgstr "Chagua partisheni za kiendeshi chanzo zitakazokloniwa, na kama jedwali la partisheni liandikwe upya au la. <b>Acha kila kitu kikiwa kimechaguliwa ili kukloni kiendeshi chanzo chote kwenye kiendeshi lengwa.</b>"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 5: Confirm Cloning Configuration"
-msgstr ""
+msgstr "Hatua ya 5: Thibitisha Mipangilio ya Kukloni"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Confirm the following cloning configuration."
-msgstr ""
+msgstr "Thibitisha mipangilio ifuatayo ya kukloni."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Cloning the following partitions"
-msgstr ""
+msgstr "Partisheni zifuatazo zitakloniwa"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "To start cloning, click <b>Next</b>."
-msgstr ""
+msgstr "Ili kuanza kukloni, bofya <b>Mbele</b>."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Are you sure you want to clone the drive to {destination_drive}? Doing so will permanently overwrite data on this drive!"
-msgstr ""
+msgstr "Je, una uhakika unataka kukloni (clone) kiendeshi kwenda {destination_drive}? Ukifanya hivyo, data yote iliyopo sasa kwenye kiendeshi hicho lengwa itafutwa kabisa na data mpya kuandikwa mahali pake!"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 6: Cloning Disk"
-msgstr ""
+msgstr "Hatua ya 6: Inakloni Diski"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Cloning the drive you selected.  This may take an hour or more depending on the speed of your computer and the amount of data."
-msgstr ""
+msgstr "Inakloni kiendeshi ulichochagua.  Hii inaweza kuchukua saa moja au zaidi kulingana na kasi ya kompyuta yako na kiasi cha data."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Summary of Clone"
-msgstr ""
+msgstr "Muhtasari wa Kukloni"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Clone Summary"
-msgstr ""
+msgstr "Muhtasari wa Kloni"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Confirm the clone summary."
-msgstr ""
+msgstr "Kagua muhtasari wa kukloni."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unable to shutdown Image Explorer"
-msgstr ""
+msgstr "Imeshindwa kufunga Image Explorer"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 1: Select Drive To Backup"
-msgstr ""
+msgstr "Hatua ya 1: Chagua Kiendeshi cha Kufanyia Nakala Rudufu"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the <b>source drive</b> that you would like to create a backup image from."
-msgstr ""
+msgstr "Chagua <b>kiendeshi chanzo</b> unachotaka kutengenezea image ya nakala rudufu."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Drive"
-msgstr ""
+msgstr "Kiendeshi"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Capacity"
-msgstr ""
+msgstr "Ukubwa"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Drive Model"
-msgstr ""
+msgstr "Modeli ya Kiendeshi"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Serial Number"
-msgstr ""
+msgstr "Nambari ya Utambulisho"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Partitions"
-msgstr ""
+msgstr "Partisheni"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Show hidden devices (for advanced users)"
-msgstr ""
+msgstr "Onyesha vifaa vilivyofichwa (kwa watumiaji wazoefu)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 2: Select Partitions to Save"
-msgstr ""
+msgstr "Hatua ya 2: Chagua Partisheni za Kuhifadhi"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select which partitions to create a backup of. <b>Leave all partitions selected if you are unsure.</b>"
-msgstr ""
+msgstr "Chagua partisheni za kufanyia nakala rudufu. <b>Acha partisheni zote zikiwa zimechaguliwa ikiwa huna uhakika.</b>"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Save"
-msgstr ""
+msgstr "Hifadhi"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "Maelezo"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Drive {drive_number}"
-msgstr ""
+msgstr "Kiendeshi {drive_number}"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Partition {partition_number}"
-msgstr ""
+msgstr "Partisheni {partition_number}"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 3: Select Destination Drive"
-msgstr ""
+msgstr "Hatua ya 3: Chagua Kiendeshi Lengwa"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Click on the box below to select the source drive that you would like to create a backup image from."
-msgstr ""
+msgstr "Bofya kisanduku kilicho hapa chini ili kuchagua kiendeshi chanzo unachotaka kutengenezea image ya nakala rudufu."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Connected directly to my computer"
-msgstr ""
+msgstr "Kimeunganishwa moja kwa moja kwenye kompyuta yangu"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Shared over a network"
-msgstr ""
+msgstr "Kinashirikiwa kupitia mtandao"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Where would you like to save the image?"
-msgstr ""
+msgstr "Ungependa kuhifadhi image wapi?"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Windows shared folder (SMB/CIFS, Samba)"
-msgstr ""
+msgstr "Folda inayoshirikiwa ya Windows (SMB/CIFS, Samba)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Search network"
-msgstr ""
+msgstr "Tafuta kwenye mtandao"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Server"
-msgstr ""
+msgstr "Seva"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Share location (UNC path)"
-msgstr ""
+msgstr "Anwani ya folda inayoshirikiwa (njia ya UNC)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Username"
-msgstr ""
+msgstr "Jina la mtumiaji"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Password"
-msgstr ""
+msgstr "Nenosiri"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Domain"
-msgstr ""
+msgstr "Domeni"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Version"
-msgstr ""
+msgstr "Toleo"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "default (Negotiate highest SMB2+ supported by client and server)"
-msgstr ""
+msgstr "chaguo-msingi (Toleo jipya zaidi la SMB2+ linalotumika pande zote mbili)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "1.0 (The classic CIFS/SMBv1 protocol)"
-msgstr ""
+msgstr "1.0 (Itifaki ya zamani ya CIFS/SMBv1)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "2.0 (Introduced in Vista SP1, Windows Server 2008)"
-msgstr ""
+msgstr "2.0 (Ilianza na Vista SP1, Windows Server 2008)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "2.1 (Introduced in Windows 7, Windows Server 2008R2)"
-msgstr ""
+msgstr "2.1 (Ilianza na Windows 7, Windows Server 2008R2)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "3 (The SMBv3.0 protocol version and above)"
-msgstr ""
+msgstr "3 (Toleo la SMBv3.0 la itifaki na mapya zaidi)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "3.0 (Introduced in Windows 8, Windows Server 2012)"
-msgstr ""
+msgstr "3.0 (Ilianza na Windows 8, Windows Server 2012)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "3.0.2 (Introduced in Windows 8.1, Windows Server 2012R2)"
-msgstr ""
+msgstr "3.0.2 (Ilianza na Windows 8.1, Windows Server 2012R2)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "3.1.1 (Introduced in Windows 10, Windows Server 2016)"
-msgstr ""
+msgstr "3.1.1 (Ilianza na Windows 10, Windows Server 2016)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unspecified (Tries NFS v4.2 first, then negotiates with server down until finds a supported version)"
-msgstr ""
+msgstr "Haijabainishwa (Hujaribu NFS v4.2 kwanza, kisha matoleo ya zamani zaidi hadi ipate linalotumika)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "NFSv3"
-msgstr ""
+msgstr "NFSv3"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "NFSv4"
-msgstr ""
+msgstr "NFSv4"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Remote path"
-msgstr ""
+msgstr "Njia ya mbali"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Exported path"
-msgstr ""
+msgstr "Njia iliyoshirikiwa (export)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Identity File"
-msgstr ""
+msgstr "Faili ya Utambulisho (ufunguo wa SSH)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Port"
-msgstr ""
+msgstr "Lango (port)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select network-shared storage location:"
-msgstr ""
+msgstr "Chagua hifadhi inayoshirikiwa kwenye mtandao:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the partition where the image files will be saved to"
-msgstr ""
+msgstr "Chagua partisheni ambako faili za image zitahifadhiwa"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Partition"
-msgstr ""
+msgstr "Partisheni"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Mounting…"
-msgstr ""
+msgstr "Inapachika (mount)…"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Close this popup to cancel the mount operation."
-msgstr ""
+msgstr "Funga dirisha hili ili kughairi upachikaji."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Please ensure the username, password and other fields provided are correct, and try again."
-msgstr ""
+msgstr "Tafadhali hakikisha jina la mtumiaji, nenosiri na taarifa nyingine ni sahihi, kisha ujaribu tena."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Must provide either password or SSH identity file."
-msgstr ""
+msgstr "Lazima uweke nenosiri au faili ya utambulisho ya SSH."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Scanning folder for backup images…"
-msgstr ""
+msgstr "Inatafuta image za nakala rudufu kwenye folda…"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "({timeout_seconds} second timeout)"
-msgstr ""
+msgstr "(muda wa mwisho: sekunde {timeout_seconds})"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Close this popup to cancel scanning the selected folder and subfolders."
-msgstr ""
+msgstr "Funga dirisha hili ili kughairi utafutaji kwenye folda uliyochagua na folda zilizo ndani yake."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Scanning: {filename}"
-msgstr ""
+msgstr "Inachanganua: {filename}"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Error processing the following images:"
-msgstr ""
+msgstr "Hitilafu katika kuchakata image zifuatazo:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unable to fully process the image associated with the following partitions:"
-msgstr ""
+msgstr "Imeshindwa kuchakata kikamilifu image inayohusiana na partisheni zifuatazo:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unable to fully process the following image:"
-msgstr ""
+msgstr "Imeshindwa kuchakata kikamilifu image ifuatayo:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Cannot find partition's associated partclone image"
-msgstr ""
+msgstr "Image ya partclone ya partisheni haikupatikana"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "This can happen when loading images which Clonezilla was unable to completely backup."
-msgstr ""
+msgstr "Hii inaweza kutokea unapopakia image ambazo Clonezilla ilishindwa kuzifanyia nakala rudufu kamili."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Note: This image format cannot distinguish between failed partclone backup and a user who chose not to backup a partition."
-msgstr ""
+msgstr "Kumbuka: Umbizo hili la image haliwezi kutofautisha kati ya nakala rudufu ya partclone iliyoshindwa na mtumiaji aliyeamua kutofanyia partisheni nakala rudufu."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Any other filesystems within the image should be restorable as normal."
-msgstr ""
+msgstr "Mifumo mingine ya faili iliyo ndani ya image inapaswa kurejesheka kama kawaida."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Needs decryption"
-msgstr ""
+msgstr "Inahitaji kusimbuliwa"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unknown filesystem"
-msgstr ""
+msgstr "Mfumo wa faili usiojulikana"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The backup's extended partition information is empty. If the backup contains an extended partition this will not restore correctly. All data is still fully recoverable but manual intervention is required to fully restore data within the extended partition. Please consult {url} for information and assistance."
-msgstr ""
+msgstr "Taarifa za partisheni ya ziada (extended) kwenye nakala rudufu ni tupu. Ikiwa nakala rudufu ina partisheni ya ziada, haitarejeshwa ipasavyo. Data yote bado inaweza kuokolewa kikamilifu, lakini utahitaji kufanya baadhi ya kazi mwenyewe ili kurejesha kikamilifu data iliyo ndani ya partisheni ya ziada. Tafadhali tembelea {url} kwa taarifa na msaada."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The backup's bootloader data is shorter than expected. If the backup contained certain bootloaders like GRUB, during a restore operation Rescuezilla will try and re-install the bootloader."
-msgstr ""
+msgstr "Data ya kipakiaji mfumo (bootloader) kwenye nakala rudufu ni fupi kuliko ilivyotarajiwa. Ikiwa nakala rudufu ilikuwa na vipakiaji mfumo kama GRUB, Rescuezilla itajaribu kusakinisha upya kipakiaji mfumo wakati wa kurejesha."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 4: Select Destination Folder"
-msgstr ""
+msgstr "Hatua ya 4: Chagua Folda Lengwa"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Click <b>Browse</b> to select the folder on the destination drive where your new backup image will be saved.\n"
 "\n"
 "The folder a backup is saved in is usually a description of the computer, e.g. <b>office1</b> or <b>zack-laptop</b>."
 msgstr ""
+"Bofya <b>Vinjari</b> ili kuchagua folda kwenye kiendeshi lengwa ambako image yako mpya ya nakala rudufu itahifadhiwa.\n"
+"\n"
+"Jina la folda ya nakala rudufu kwa kawaida huelezea kompyuta, kwa mfano <b>office1</b> au <b>zack-laptop</b>."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "You must select a folder inside {location}"
-msgstr ""
+msgstr "Lazima uchague folda iliyo ndani ya {location}"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Please select a different folder."
-msgstr ""
+msgstr "Tafadhali chagua folda nyingine."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The table below lists the backup images that are already in this folder (if any)."
-msgstr ""
+msgstr "Jedwali lililo hapa chini linaorodhesha image za nakala rudufu ambazo tayari zipo kwenye folda hii (kama zipo)."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Browse…"
-msgstr ""
+msgstr "Vinjari…"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Filename"
-msgstr ""
+msgstr "Jina la faili"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Size"
-msgstr ""
+msgstr "Ukubwa"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Last modified"
-msgstr ""
+msgstr "Ilibadilishwa mwisho"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "When you are happy with the destination folder, click <b>Next</b>."
-msgstr ""
+msgstr "Ukiridhika na folda lengwa, bofya <b>Mbele</b>."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 5: Name Your Backup"
-msgstr ""
+msgstr "Hatua ya 5: Ipe Jina Nakala Yako Rudufu"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Provide a unique name for this backup image, such as the date.  Today's date is automatically entered for you below.\n"
 "\n"
 "You may only use letters, numbers, and dashes in your backup name."
 msgstr ""
+"Ipe image hii ya nakala rudufu jina la kipekee, kwa mfano tarehe.  Tarehe ya leo imewekwa hapa chini kiotomatiki.\n"
+"\n"
+"Unaweza kutumia herufi, nambari na vistari (-) pekee kwenye jina la nakala rudufu."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Optional: Provide a short description."
-msgstr ""
+msgstr "Si lazima: Andika maelezo mafupi."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 6: Customize Compression Settings"
-msgstr ""
+msgstr "Hatua ya 6: Badilisha Mipangilio ya Ubanaji (Compression)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Customize image compression settings. <b>Don't make any changes if you are unsure.</b>"
-msgstr ""
+msgstr "Badilisha mipangilio ya ubanaji wa image. <b>Usibadilishe chochote ikiwa huna uhakika.</b>"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Compression format: "
-msgstr ""
+msgstr "Umbizo la ubanaji: "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "gzip"
-msgstr ""
+msgstr "gzip"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "default"
-msgstr ""
+msgstr "chaguo-msingi"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "zstandard"
-msgstr ""
+msgstr "zstandard"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Uncompressed (Suitable for use with Image Explorer)"
-msgstr ""
+msgstr "Bila ubanaji (Inafaa kutumiwa na Image Explorer)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Compression level: "
-msgstr ""
+msgstr "Kiwango cha ubanaji: "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Fastest"
-msgstr ""
+msgstr "Haraka zaidi"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Best"
-msgstr ""
+msgstr "Bora zaidi"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "When you are happy with the compression settings, click <b>Next</b>."
-msgstr ""
+msgstr "Ukiridhika na mipangilio ya ubanaji, bofya <b>Mbele</b>."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 7: Confirm Backup Configuration"
-msgstr ""
+msgstr "Hatua ya 7: Thibitisha Mipangilio ya Nakala Rudufu"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Source drive"
-msgstr ""
+msgstr "Kiendeshi chanzo"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backing up the following partition(s)"
-msgstr ""
+msgstr "Partisheni zifuatazo zitafanyiwa nakala rudufu"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The backup image will be written into folder {dest_dir} on {description}"
-msgstr ""
+msgstr "Image ya nakala rudufu itaandikwa kwenye folda {dest_dir} katika {description}"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Confirm the following backup configuration."
-msgstr ""
+msgstr "Thibitisha mipangilio ifuatayo ya nakala rudufu."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "On successful completion of the task, perform the following action: "
-msgstr ""
+msgstr "Kazi ikikamilika kwa mafanikio, fanya kitendo hiki: "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Do nothing"
-msgstr ""
+msgstr "Usifanye chochote"
 
 msgid "Shutdown"
 msgstr "Zima"
@@ -449,385 +733,636 @@ msgstr "Zima"
 msgid "Reboot"
 msgstr "Anzisha Upya"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Rescue: Ignore filesystem inconsistencies and bad sectors"
-msgstr ""
+msgstr "Uokoaji: Puuza kasoro za mfumo wa faili na sekta mbovu"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "<b>Enabling \"Rescue\" may suppress important errors. Use with caution.</b>"
-msgstr ""
+msgstr "<b>Kuwasha \"Uokoaji\" kunaweza kuficha hitilafu muhimu. Tumia kwa uangalifu.</b>"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "To start the backup, click <b>Next</b>."
-msgstr ""
+msgstr "Ili kuanza kutengeneza nakala rudufu, bofya <b>Mbele</b>."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 8: Creating Backup Image"
-msgstr ""
+msgstr "Hatua ya 8: Inatengeneza Image ya Nakala Rudufu"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backing up your system to the location you selected.  This may take an hour or more depending on the speed of your computer and the amount of data."
-msgstr ""
+msgstr "Inatengeneza nakala rudufu ya mfumo wako mahali ulipochagua.  Hii inaweza kuchukua saa moja au zaidi kulingana na kasi ya kompyuta yako na kiasi cha data."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Saving: {file}"
-msgstr ""
+msgstr "Inahifadhi: {file}"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backup {partition_name} containing filesystem {filesystem} to {destination}"
-msgstr ""
+msgstr "Inafanyia nakala rudufu partisheni {partition_name} yenye mfumo wa faili {filesystem} kwenye {destination}"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Summary of Backup"
-msgstr ""
+msgstr "Muhtasari wa Nakala Rudufu"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Confirm the backup summary."
-msgstr ""
+msgstr "Kagua muhtasari wa nakala rudufu."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backup Summary"
-msgstr ""
+msgstr "Muhtasari wa Nakala Rudufu"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "An operation is in progress. Do you wish to cancel?"
-msgstr ""
+msgstr "Kuna kazi inayoendelea. Je, ungependa kuighairi?"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Operation cancelled by user."
-msgstr ""
+msgstr "Kazi imeghairiwa na mtumiaji."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Rescue option is enabled."
-msgstr ""
+msgstr "Chaguo la uokoaji limewashwa."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Error creating backup: "
-msgstr ""
+msgstr "Hitilafu katika kutengeneza nakala rudufu: "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Failed to write destination file. Please confirm it is valid to create the provided file path, and try again."
-msgstr ""
+msgstr "Imeshindwa kuandika faili lengwa. Tafadhali hakikisha kuwa faili inaweza kutengenezwa kwenye njia iliyotolewa, kisha ujaribu tena."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successful backup of swap partition {partition_name}"
-msgstr ""
+msgstr "Nakala rudufu ya partisheni ya swap {partition_name} imefanikiwa"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "<b>Failed to backup partition</b> {partition_name}"
-msgstr ""
+msgstr "<b>Imeshindwa kufanyia partisheni nakala rudufu</b> {partition_name}"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successful backup of partition {partition_name}"
-msgstr ""
+msgstr "Nakala rudufu ya partisheni {partition_name} imefanikiwa"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backup saved successfully."
-msgstr ""
+msgstr "Nakala rudufu imehifadhiwa kwa mafanikio."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backup succeeded with some errors:"
-msgstr ""
+msgstr "Nakala rudufu imekamilika ikiwa na hitilafu kadhaa:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backup operation failed:"
-msgstr ""
+msgstr "Kutengeneza nakala rudufu kumeshindwa:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "User requested operation to stop."
-msgstr ""
+msgstr "Mtumiaji ameomba kazi isimamishwe."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Operation took {num_minutes} minutes."
-msgstr ""
+msgstr "Kazi ilichukua dakika {num_minutes}."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "To start a new session, click <b>Next</b>"
-msgstr ""
+msgstr "Ili kuanza kipindi kipya, bofya <b>Mbele</b>"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 1: Select Image Location"
-msgstr ""
+msgstr "Hatua ya 1: Chagua Mahali pa Image"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Where are the image files stored?"
-msgstr ""
+msgstr "Faili za image zimehifadhiwa wapi?"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the partition which contains the image files:"
-msgstr ""
+msgstr "Chagua partisheni yenye faili za image:"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 2: Select Backup Image"
-msgstr ""
+msgstr "Hatua ya 2: Chagua Image ya Nakala Rudufu"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Click <b>Browse</b> to select the folder containing image files."
-msgstr ""
+msgstr "Bofya <b>Vinjari</b> ili kuchagua folda yenye faili za image."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the image file to restore."
-msgstr ""
+msgstr "Chagua faili ya image ya kurejesha."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 3: Select Drive To Restore"
-msgstr ""
+msgstr "Hatua ya 3: Chagua Kiendeshi Kitakachorejeshewa Image"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the destination drive to restore with the selected image."
-msgstr ""
+msgstr "Chagua kiendeshi lengwa ambako image uliyochagua itarejeshwa."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 4: Select Partitions to Restore"
-msgstr ""
+msgstr "Hatua ya 4: Chagua Partisheni za Kurejesha"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select which partitions from the backup image to restore, and whether to overwrite the partition table. <b>Leave everything selected to completely restore the destination drive.</b>"
-msgstr ""
+msgstr "Chagua partisheni za image ya nakala rudufu zitakazorejeshwa, na kama jedwali la partisheni liandikwe upya au la. <b>Acha kila kitu kikiwa kimechaguliwa ili kurejesha kiendeshi lengwa kikamilifu.</b>"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Selected image"
-msgstr ""
+msgstr "Image iliyochaguliwa"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Destination partition"
-msgstr ""
+msgstr "Partisheni lengwa"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Overwrite partition table"
-msgstr ""
+msgstr "Andika upya jedwali la partisheni"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "You will be overwriting the partition table."
-msgstr ""
+msgstr "Utaandika upya jedwali la partisheni."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The \"destination partition\" column has been updated using the information stored within the backup image.\n\n<b>If partitions have been resized, new partitions added, or additional operating systems installed <i>since the backup image was created</i>, then the destination drive's partition table will not match the backup image, and overwriting the destination drive's partition table will render these resized and additional partitions permanently inaccessible.</b> If you have not modified the partition table in such a way since creating this backup then overwriting the partition table is completely safe and will have no negative effects."
 msgstr ""
+"Safu ya \"partisheni lengwa\" imesasishwa kwa taarifa zilizohifadhiwa ndani ya image ya nakala rudufu.\n"
+"\n"
+"<b>Ikiwa ukubwa wa partisheni umebadilishwa, partisheni mpya zimeongezwa, au mifumo mingine ya uendeshaji imesakinishwa <i>tangu image ya nakala rudufu ilipotengenezwa</i>, basi jedwali la partisheni la kiendeshi lengwa halitalingana na image ya nakala rudufu. Katika hali hiyo, kuandika upya jedwali la partisheni la kiendeshi lengwa kutafanya partisheni zilizobadilishwa ukubwa na zilizoongezwa zisipatikane tena kabisa.</b> Ikiwa hujafanya mabadiliko kama hayo kwenye jedwali la partisheni tangu utengeneze nakala rudufu hii, basi kuandika upya jedwali la partisheni ni salama kabisa na hakutakuwa na athari yoyote mbaya."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "You will <b>not</b> be overwriting the partition table."
-msgstr ""
+msgstr "<b>Hutaandika</b> upya jedwali la partisheni."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The source does not contain a partition table."
-msgstr ""
+msgstr "Chanzo hakina jedwali la partisheni."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The \"destination partition\" column has been updated with destination drive's existing partition table information.\n\n<b>The destination partition column can be modified as a dropdown menu. Incorrectly mapping the destination partitions may cause operating systems to no longer boot.</b> If you are unsure of the mapping, consider if it's more suitable to instead overwrite the partition table."
 msgstr ""
+"Safu ya \"partisheni lengwa\" imesasishwa kwa taarifa za jedwali la sasa la partisheni la kiendeshi lengwa.\n"
+"\n"
+"<b>Safu ya partisheni lengwa inaweza kubadilishwa kupitia menyu kunjuzi. Kuoanisha vibaya partisheni lengwa kunaweza kufanya mifumo ya uendeshaji isiwake tena.</b> Ikiwa huna uhakika kuhusu uoanishaji, fikiria kama inafaa zaidi kuandika upya jedwali la partisheni badala yake."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "No destination partition selected. Use the destination partition drop-down menu to select the destination"
-msgstr ""
+msgstr "Hakuna partisheni lengwa iliyochaguliwa. Tumia menyu kunjuzi ya partisheni lengwa kuchagua lengwa"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Not restoring this partition"
-msgstr ""
+msgstr "Partisheni hii haitarejeshwa"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "When you are ready to continue, click <b>Next</b>."
-msgstr ""
+msgstr "Ukiwa tayari kuendelea, bofya <b>Mbele</b>."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Scanning and unmounting any Logical Volume Manager (LVM) Logical Volumes…"
-msgstr ""
+msgstr "Inatafuta na kutenganisha (unmount) Logical Volumes zozote za Logical Volume Manager (LVM)…"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "The source partition table's final partition ({source}: {source_size} bytes) must refer to a region completely within the destination disk ({destination_size} bytes)."
-msgstr ""
+msgstr "Partisheni ya mwisho ya jedwali la partisheni la chanzo ({source}: baiti {source_size}) lazima iwe ndani ya diski lengwa kikamilifu (baiti {destination_size})."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Rescuezilla cannot yet automatically shrink partitions to restore from large disks to smaller disks. The final partition currently must always completely reside within the destination disk.\n"
 "\n"
 "Currently the only way to restore to disks smaller than original is to first use GParted Partition Editor to shrink the final partition of the original disk before making a new backup image. Please read the following instructions for more information:\n"
 "\n"
 "{url}"
 msgstr ""
+"Rescuezilla bado haiwezi kupunguza ukubwa wa partisheni kiotomatiki ili kurejesha kutoka diski kubwa hadi diski ndogo. Kwa sasa partisheni ya mwisho lazima iwe ndani ya diski lengwa kikamilifu kila wakati.\n"
+"\n"
+"Kwa sasa njia pekee ya kurejesha kwenye diski ndogo kuliko ya awali ni kutumia kwanza GParted Partition Editor kupunguza ukubwa wa partisheni ya mwisho ya diski ya awali kabla ya kutengeneza image mpya ya nakala rudufu. Tafadhali soma maelekezo yafuatayo kwa taarifa zaidi:\n"
+"\n"
+"{url}"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 5: Confirm Restore Configuration"
-msgstr ""
+msgstr "Hatua ya 5: Thibitisha Mipangilio ya Kurejesha"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Confirm the following restore configuration."
-msgstr ""
+msgstr "Thibitisha mipangilio ifuatayo ya kurejesha."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Are you sure you want to restore the backup to {destination_drive}? Doing so will permanently overwrite data on this drive!"
-msgstr ""
+msgstr "Je, una uhakika unataka kurejesha nakala rudufu kwenye {destination_drive}? Ukifanya hivyo, data yote iliyopo sasa kwenye kiendeshi hicho lengwa itafutwa kabisa na data mpya kuandikwa mahali pake!"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Source image"
-msgstr ""
+msgstr "Image chanzo"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Destination drive"
-msgstr ""
+msgstr "Kiendeshi lengwa"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Restoring the following partitions"
-msgstr ""
+msgstr "Partisheni zifuatazo zitarejeshwa"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "WILL BE OVERWRITING PARTITION TABLE"
-msgstr ""
+msgstr "ONYO: Jedwali la partisheni litaandikwa upya"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Will <b>NOT</b> be overwriting partition table"
-msgstr ""
+msgstr "Jedwali la partisheni <b>halitaandikwa</b> upya"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "To start the restore, click <b>Next</b>."
-msgstr ""
+msgstr "Ili kuanza kurejesha, bofya <b>Mbele</b>."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Restoring From Backup"
-msgstr ""
+msgstr "Inarejesha Kutoka Nakala Rudufu"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Restoring your system from the image you selected.  This may take an hour or more depending on the speed of your computer and the amount of data."
-msgstr ""
+msgstr "Inarejesha mfumo wako kutoka kwenye image uliyochagua.  Hii inaweza kuchukua saa moja au zaidi kulingana na kasi ya kompyuta yako na kiasi cha data."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Refreshing partition table"
-msgstr ""
+msgstr "Inaonyesha upya jedwali la partisheni"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Restoring {description} to {destination_partition} ({destination_description})"
-msgstr ""
+msgstr "Inarejesha {description} kwenye {destination_partition} ({destination_description})"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Synchronizing disks…"
-msgstr ""
+msgstr "Inasawazisha diski…"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Querying hard drive geometry of {device}"
-msgstr ""
+msgstr "Inapata taarifa za jiometri ya diski kuu ya {device}"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Probing {device} with {app}"
-msgstr ""
+msgstr "Inachunguza {device} kwa kutumia {app}"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Growing filesystem {partition} ({filesystem}). This may take a while…"
-msgstr ""
+msgstr "Inaongeza ukubwa wa mfumo wa faili {partition} ({filesystem}). Hii inaweza kuchukua muda…"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Resizing partition {partition} ({filesystem}) failed: {msg}"
-msgstr ""
+msgstr "Imeshindwa kubadilisha ukubwa wa partisheni {partition} ({filesystem}): {msg}"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successfully adjusted NTFS filesystem geometry of {ntfs_device} using values from {geometry_source}"
-msgstr ""
+msgstr "Jiometri ya mfumo wa faili wa NTFS ya {ntfs_device} imerekebishwa kwa mafanikio kwa kutumia thamani kutoka {geometry_source}"
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Failed to adjust NTFS filesystem geometry of {ntfs_device}"
-msgstr ""
+msgstr "Imeshindwa kurekebisha jiometri ya mfumo wa faili wa NTFS ya {ntfs_device}"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Removing udev MAC address records (if any)"
-msgstr ""
+msgstr "Inaondoa rekodi za anwani za MAC za udev (kama zipo)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Re-installing syslinux (if any)"
-msgstr ""
+msgstr "Inasakinisha upya syslinux (kama ipo)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successfully re-installed syslinux bootloader"
-msgstr ""
+msgstr "Kipakiaji mfumo cha syslinux kimesakinishwa upya kwa mafanikio"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Re-installing GRUB bootloader (if any)"
-msgstr ""
+msgstr "Inasakinisha upya kipakiaji mfumo cha GRUB (kama kipo)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successfully re-installed GRUB bootloader"
-msgstr ""
+msgstr "Kipakiaji mfumo cha GRUB kimesakinishwa upya kwa mafanikio"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Did not update GRUB bootloader (if any)"
-msgstr ""
+msgstr "Kipakiaji mfumo cha GRUB hakikusasishwa (kama kipo)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Updating initramfs (if any)"
-msgstr ""
+msgstr "Inasasisha initramfs (kama ipo)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successfully updated initramfs"
-msgstr ""
+msgstr "initramfs imesasishwa kwa mafanikio"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Updating EFI NVRAM…"
-msgstr ""
+msgstr "Inasasisha EFI NVRAM…"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successfully updated EFI NVRAM"
-msgstr ""
+msgstr "EFI NVRAM imesasishwa kwa mafanikio"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Error restoring image: "
-msgstr ""
+msgstr "Hitilafu katika kurejesha image: "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Could not restore sfdisk partition table as file has zero length: "
-msgstr ""
+msgstr "Imeshindwa kurejesha jedwali la partisheni la sfdisk kwa sababu faili ni tupu (urefu sifuri): "
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successfully restored partition table."
-msgstr ""
+msgstr "Jedwali la partisheni limerejeshwa kwa mafanikio."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Failed to refresh the devices' partition table. This can happen if another process is accessing the partition table."
-msgstr ""
+msgstr "Imeshindwa kuonyesha upya jedwali la partisheni la kifaa. Hii inaweza kutokea ikiwa mchakato mwingine unatumia jedwali la partisheni."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unable to restore partition {destination_partition} because there is no saved image associated with: {description}."
-msgstr ""
+msgstr "Imeshindwa kurejesha partisheni {destination_partition} kwa sababu hakuna image iliyohifadhiwa inayohusiana na: {description}."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "This may occur if Clonezilla was originally unable to backup this partition."
-msgstr ""
+msgstr "Hii inaweza kutokea ikiwa Clonezilla ilishindwa tangu mwanzo kufanyia partisheni hii nakala rudufu."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Error restoring partition {image_key} to {destination_partition}."
-msgstr ""
+msgstr "Hitilafu katika kurejesha partisheni {image_key} kwenye {destination_partition}."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Successfully restored image partition {image} to {destination_partition}"
-msgstr ""
+msgstr "Partisheni ya image {image} imerejeshwa kwa mafanikio kwenye {destination_partition}"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Summary of Restore"
-msgstr ""
+msgstr "Muhtasari wa Kurejesha"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Restore Summary"
-msgstr ""
+msgstr "Muhtasari wa Kurejesha"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Confirm the restore summary."
-msgstr ""
+msgstr "Kagua muhtasari wa kurejesha."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Backup restored successfully."
-msgstr ""
+msgstr "Nakala rudufu imerejeshwa kwa mafanikio."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Image Explorer\n"
 "      (beta)"
 msgstr ""
+"Image Explorer\n"
+"      (beta)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Image Explorer (beta)"
-msgstr ""
+msgstr "Image Explorer (beta)"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the image file to explore"
-msgstr ""
+msgstr "Chagua faili ya image unayotaka kutazama"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Step 3: Select Partition to Explore"
-msgstr ""
+msgstr "Hatua ya 3: Chagua Partisheni ya Kutazama"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select the partition to access files from."
-msgstr ""
+msgstr "Chagua partisheni yenye faili unazotaka."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Click <b>Mount</b> to mount the backup image (as read-only)."
-msgstr ""
+msgstr "Bofya <b>Pachika</b> ili kupachika image ya nakala rudufu (kwa kusoma tu)."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Mount"
-msgstr ""
+msgstr "Pachika"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Mounting as read-only…"
-msgstr ""
+msgstr "Inapachika kwa kusoma tu…"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unmount"
-msgstr ""
+msgstr "Tenganisha"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Once the partition has been mounted, click <b>Open in file manager</b> to access your files."
-msgstr ""
+msgstr "Partisheni ikishapachikwa, bofya <b>Fungua kwenye kidhibiti faili</b> ili kufikia faili zako."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Open in file manager"
-msgstr ""
+msgstr "Fungua kwenye kidhibiti faili"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Verify"
-msgstr ""
+msgstr "Kagua"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Select one or more images to verify."
-msgstr ""
+msgstr "Chagua image moja au zaidi za kukagua."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "To begin verification, click <b>Next</b>."
-msgstr ""
+msgstr "Ili kuanza ukaguzi, bofya <b>Mbele</b>."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Verifying Image"
-msgstr ""
+msgstr "Inakagua Image"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Verifying the selected image(s)."
-msgstr ""
+msgstr "Inakagua image ulizochagua."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Verifying {image_name}"
-msgstr ""
+msgstr "Inakagua {image_name}"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Summary of Verification"
-msgstr ""
+msgstr "Muhtasari wa Ukaguzi"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Confirm the verification summary."
-msgstr ""
+msgstr "Tazama muhtasari wa ukaguzi."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Verification Summary"
-msgstr ""
+msgstr "Muhtasari wa Ukaguzi"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "To verify another image, click <b>Back</b>."
-msgstr ""
+msgstr "Ili kukagua image nyingine, bofya <b>Nyuma</b>."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "✔"
-msgstr ""
+msgstr "✔"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "❌"
-msgstr ""
+msgstr "❌"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "MBR backup appears correct."
-msgstr ""
+msgstr "Nakala rudufu ya MBR inaonekana kuwa sahihi."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "No partition table found."
-msgstr ""
+msgstr "Hakuna jedwali la partisheni lililopatikana."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Sfdisk partition table file is empty or missing."
-msgstr ""
+msgstr "Faili ya jedwali la partisheni la Sfdisk ni tupu au haipo."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Sfdisk partition table file is present."
-msgstr ""
+msgstr "Faili ya jedwali la partisheni la Sfdisk ipo."
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Unable to verify."
-msgstr ""
+msgstr "Imeshindwa kukagua."
 
 #, python-brace-format
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "{partition}: filesystem image successfully verified."
-msgstr ""
+msgstr "{partition}: image ya mfumo wa faili imekaguliwa kwa mafanikio."

@@ -13,21 +13,33 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 4.7-dev\n"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Start Rescuezilla"
-msgstr ""
+msgstr "Anzisha Rescuezilla"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Graphical fallback mode"
-msgstr ""
+msgstr "Hali mbadala ya picha"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Load USB into RAM"
-msgstr ""
+msgstr "Pakia USB kwenye RAM"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Check USB for defects"
-msgstr ""
+msgstr "Kagua kasoro za USB"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Enter BIOS Setup"
-msgstr ""
+msgstr "Fungua mipangilio ya BIOS"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Memory test"
-msgstr ""
+msgstr "Jaribio la kumbukumbu"
 
