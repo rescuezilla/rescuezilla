@@ -830,7 +830,7 @@ msgstr "EFI NVRAM har uppdaterats"
 msgid "Error restoring image: "
 msgstr "Fel vid återställning av avbilden: "
 
-msgid "Could not restore disk partition table as file has zero length: "
+msgid "Could not restore sfdisk partition table as file has zero length: "
 msgstr ""
 "Det gick inte att återställa diskpartitionstabellen eftersom filen är tom: "
 
