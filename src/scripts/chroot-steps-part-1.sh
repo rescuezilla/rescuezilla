@@ -563,6 +563,8 @@ common_pkgs=("discover"
              "ecryptfs-utils"
              "partimage"
              "clonezilla"
+             # Needed by Clonezilla's ocs-get-dev-info (Clonezilla 5.15.6 and newer), but not a dependency of its package
+             "jq"
              "testdisk"
              "gddrescue"
              "usb-creator-gtk"
