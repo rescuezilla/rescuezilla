@@ -37,6 +37,8 @@ copy: clean
 	cp --archive ./debian ./$(APP_NAME) $(WORKING_DIR)/
 	# Copy this Makefile into the working directory
 	cp --archive ../common.app.mk $(WORKING_DIR)/$(APP_NAME)/Makefile
+	# Include the AI-drafted translations
+	../../scripts/manage-translations/include-ai-translations.sh "$(WORKING_DIR)/$(APP_NAME)"
 
 embed-version: copy
 	# Substitute version into file

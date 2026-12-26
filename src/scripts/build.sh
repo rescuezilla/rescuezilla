@@ -259,6 +259,13 @@ ln -s /usr/share/applications/rescuezilla.desktop "$BUILD_DIRECTORY/chroot/home/
 ln -s /usr/share/applications/org.xfce.mousepad.desktop "$BUILD_DIRECTORY/chroot/home/ubuntu/Desktop/mousepad.desktop"
 ln -s /usr/share/applications/gparted.desktop "$BUILD_DIRECTORY/chroot/home/ubuntu/Desktop/gparted.desktop"
 
+# Include the AI-drafted translations
+"$BASEDIR/src/scripts/manage-translations/include-ai-translations.sh" "$BUILD_DIRECTORY/image/boot/grub"
+if [[ $? -ne 0 ]]; then
+    echo "Error: Failed to include AI-drafted translations."
+    exit 1
+fi
+
 # Process GRUB locale files
 pushd "$BUILD_DIRECTORY/image/boot/grub/locale/"
 for grub_po_file in *.po; do
