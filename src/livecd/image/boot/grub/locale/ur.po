@@ -13,21 +13,33 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 4.7-dev\n"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Start Rescuezilla"
-msgstr ""
+msgstr "Rescuezilla شروع کریں"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Graphical fallback mode"
-msgstr ""
+msgstr "گرافیکل فال بیک موڈ"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Load USB into RAM"
-msgstr ""
+msgstr "USB کو RAM میں لوڈ کریں"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Check USB for defects"
-msgstr ""
+msgstr "USB میں خرابی کی جانچ کریں"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Enter BIOS Setup"
-msgstr ""
+msgstr "BIOS سیٹ اپ کھولیں"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Memory test"
-msgstr ""
+msgstr "میموری ٹیسٹ"
 

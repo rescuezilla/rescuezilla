@@ -11,17 +11,27 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 4.7-dev\n"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "End Session"
-msgstr ""
+msgstr "سیشن ختم کریں"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "منسوخ کریں"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Shutdown"
-msgstr ""
+msgstr "شٹ ڈاؤن کریں"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Reboot"
-msgstr ""
+msgstr "ری اسٹارٹ کریں"
 
+# AI draft, not reviewed by a person yet
+#, fuzzy
 msgid "Choose action."
-msgstr ""
+msgstr "کارروائی منتخب کریں۔"
