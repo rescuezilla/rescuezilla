@@ -133,8 +133,6 @@ if [ -d "$PKG_CACHE_DIRECTORY/$APT_INDEX_CACHE_DIRECTORY/" ] ; then
 fi
 
 cd "$BUILD_DIRECTORY"
-# Enter chroot, and launch next stage of script
-mount --bind /dev chroot/dev
 
 # Copy files related to network connectivity
 cp /etc/hosts chroot/etc/hosts
@@ -299,7 +297,6 @@ if [[ $? -ne 0 ]]; then
 fi
 rm -rf chroot/var.lib.apt.lists
 
-umount -lf chroot/dev/
 rm chroot/root/.bash_history
 rm chroot/chroot-steps-part-1.sh chroot/chroot-steps-part-2.sh
 
@@ -410,18 +407,13 @@ echo "Ubuntu Remix" > info
 echo "https://rescuezilla.com" > release_notes_url
 cd ../..
 
-# Never ship information about the machine that built the ISO image. The build host's /dev is bind-mounted into the
-# chroot during the build, so package scripts can see the build host's disks: lvm2's postinst writes metadata backups of
-# the build host's LVM volume groups (names, sizes, PV UUIDs) to /etc/lvm/backup/ and /etc/lvm/archive/, and mdadm's
-# mkconf can add the build host's RAID arrays to mdadm.conf. (chroot-steps-part-2.sh also removes the LVM metadata
-# before generating the initramfs, which copies /etc/lvm/.) The official release builds were unaffected only because
-# the GitHub-hosted runners have no LVM volume groups.
-rm -rf chroot/etc/lvm/backup/* chroot/etc/lvm/archive/*
-if [ -f chroot/etc/mdadm/mdadm.conf ]; then
-    sed --in-place '/^ARRAY /d' chroot/etc/mdadm/mdadm.conf
-fi
+# Check that nothing about the build host's disks is in the ISO image
 if [ -n "$(find chroot/etc/lvm/backup chroot/etc/lvm/archive -mindepth 1 2>/dev/null)" ]; then
-    echo "Error: The build host's LVM metadata is still in chroot/etc/lvm/."
+    echo "Error: The build host's LVM metadata is in chroot/etc/lvm/."
+    exit 1
+fi
+if grep "^ARRAY" chroot/etc/mdadm/mdadm.conf; then
+    echo "Error: The build host's RAID arrays are in chroot/etc/mdadm/mdadm.conf."
     exit 1
 fi
 for initrd in chroot/boot/initrd.img-*; do
@@ -435,9 +427,6 @@ for initrd in chroot/boot/initrd.img-*; do
         echo "Error: The build host's LVM metadata is in $initrd."
         exit 1
     fi
-    # The initramfs mdadm hook copies mdadm.conf, and if it has no ARRAY lines it runs mkconf to add every RAID array it
-    # can find, which within the chroot are the build host's arrays. Removing ARRAY lines from mdadm.conf can't prevent
-    # that, so check the initrd's copy instead (a build host with RAID arrays fails here rather than leaking them).
     INITRD_MDADM_CONF="$(chroot chroot /bin/bash -c 'EXTRACT_DIR=$(mktemp -d) && unmkinitramfs "$1" "$EXTRACT_DIR" && cat "$EXTRACT_DIR"/etc/mdadm/mdadm.conf "$EXTRACT_DIR"/main/etc/mdadm/mdadm.conf 2>/dev/null; rm -rf "$EXTRACT_DIR"' -- "/boot/$(basename "$initrd")")"
     if echo "$INITRD_MDADM_CONF" | grep "^ARRAY"; then
         echo "Error: The build host's RAID arrays are in the mdadm.conf of $initrd."

@@ -234,6 +234,7 @@ clean-build-dir:
 	for dir in "$(BASE_BUILD_DIRECTORY)"/*; do \
           umount $$dir/chroot/dev/pts || true ; \
           umount $$dir/chroot/dev/    || true ; \
+          umount $$dir/chroot/proc/partitions || true ; \
           umount $$dir/chroot/proc/   || true ; \
           umount $$dir/chroot/sys/    || true ; \
         done

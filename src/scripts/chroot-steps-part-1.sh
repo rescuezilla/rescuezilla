@@ -9,6 +9,8 @@ APT_SOURCES_CHECKSUM=$(mktemp --suffix .apt.sources.checksum)
 
 # Prepare the chroot environment
 mount none -t proc /proc
+# Hide the build host's disks, so that mdadm can't add its RAID arrays to the ISO image
+mount --bind /dev/null /proc/partitions
 mount none -t sysfs /sys
 mount none -t devpts /dev/pts
 
