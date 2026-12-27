@@ -1820,9 +1820,11 @@ class RestoreManager:
                 # Returns 0 on GRUB re-install success, but returns -1 even if GRUB not found
                 if process.returncode == 0:
                     message = _("Successfully re-installed GRUB bootloader")
-                    for line in process.stderr:
+                    for line in process.stderr.splitlines():
                         if "Installing for" in line:
-                            message += ": " + line.sub("Installing for ")
+                            message += (
+                                ": " + line.replace("Installing for ", "").strip()
+                            )
                     self.logger.write(message + "\n")
                     with self.summary_message_lock:
                         self.summary_message += message + "\n"
