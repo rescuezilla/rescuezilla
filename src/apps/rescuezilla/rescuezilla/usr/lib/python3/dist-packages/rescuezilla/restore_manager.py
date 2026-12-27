@@ -591,8 +591,10 @@ class RestoreManager:
                     )
                     if warning_message != "":
                         with self.summary_message_lock:
-                            self.summary_message += message + "\n"
-                        self.ui_manager.display_error_message(summary_message=message)
+                            self.summary_message += warning_message + "\n"
+                        self.ui_manager.display_error_message(
+                            summary_message=warning_message
+                        )
                     if sfdisk_cmd_list is None:
                         failed_message = "sfdisk_cmd_list is None"
                         return self.ui_manager.completed_operation(
