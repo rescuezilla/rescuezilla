@@ -1224,8 +1224,9 @@ class Utility:
                     if resize_process.returncode != 0:
                         # Return the resize failed message
                         return False, resize_failed_message
-                # Unmount even if the resize_command is empty (eg, the JFS case)
-                if len(mount_cmd_list) > 0:
+                # Unmount when there is no resize command (eg, the JFS case). Otherwise the block above has already
+                # unmounted.
+                elif len(mount_cmd_list) > 0:
                     process, flat_command_string, failed_message = Utility.run(
                         "Umount " + long_device_node,
                         ["umount", long_device_node],
