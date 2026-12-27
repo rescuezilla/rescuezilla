@@ -75,7 +75,7 @@ function bootloader_file() {
 function copy_bootloader_file() {
     local source_path
     source_path="$(bootloader_file "$1")"
-    if [ -z "$source_path" ] || [ ! -e "$source_path" ] || ! cp -r "$source_path" "$2"; then
+    if [ -z "$source_path" ] || [ ! -e "$source_path" ] || ! cp -rL "$source_path" "$2"; then
         echo "Error: Failed to copy boot loader file $1 (from '$source_path') to $2."
         exit 1
     fi
