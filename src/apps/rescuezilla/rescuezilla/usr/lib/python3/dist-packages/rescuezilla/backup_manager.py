@@ -1644,7 +1644,7 @@ class BackupManager:
         i += 1
         sleep(1.0)
 
-        """
+        r"""
             partclone_cmd_list = ["partclone", "--logfile", "/tmp/rescuezilla_logfile.txt", "--overwrite", "/dev/"]
 
               if [ "$fs_p" != "dd" ]; then
