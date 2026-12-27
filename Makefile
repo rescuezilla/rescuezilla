@@ -236,6 +236,7 @@ clean-build-dir:
           umount $$dir/chroot/dev/    || true ; \
           umount $$dir/chroot/proc/partitions || true ; \
           umount $$dir/chroot/proc/   || true ; \
+          umount $$dir/chroot/sys/firmware/efi/efivars || true ; \
           umount $$dir/chroot/sys/    || true ; \
         done
 	$(info * Deleting $(BASE_BUILD_DIRECTORY)/ directory)
