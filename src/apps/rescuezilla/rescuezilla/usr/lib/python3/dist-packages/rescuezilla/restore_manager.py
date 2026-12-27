@@ -1393,6 +1393,9 @@ class RestoreManager:
                         restore_command_list = [
                             restore_binary,
                             "--batch",
+                            # Without this, a damaged image opens a dialog, which waits forever for a key press
+                            "-B",
+                            "gui=no",
                             "--finish=3",
                             "--overwrite",
                             "--nodesc",

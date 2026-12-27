@@ -20,6 +20,7 @@
 * Shared folder addresses can now be entered as `smb://server/share` or `\\server\share` ([#566](https://github.com/rescuezilla/rescuezilla/issues/566))
 * Fixed backup failing when the disk geometry cannot be read ([#122](https://github.com/rescuezilla/rescuezilla/issues/122))
 * Fixed images not being found when a swap volume name contains a dot ([#291](https://github.com/rescuezilla/rescuezilla/issues/291))
+* Fixed restore hanging forever when a partition saved by Clonezilla using `partimage` is damaged
 * The screen is no longer turned off when idle ([#173](https://github.com/rescuezilla/rescuezilla/issues/173), [#369](https://github.com/rescuezilla/rescuezilla/issues/369), [#463](https://github.com/rescuezilla/rescuezilla/issues/463), [#524](https://github.com/rescuezilla/rescuezilla/issues/524), [#534](https://github.com/rescuezilla/rescuezilla/issues/534))
 * Removed low battery notifications, which kept appearing on desktop computers ([#302](https://github.com/rescuezilla/rescuezilla/issues/302), [#386](https://github.com/rescuezilla/rescuezilla/issues/386))
 * Fixed "Failed to start MokManager" error on some computers with Secure Boot ([#304](https://github.com/rescuezilla/rescuezilla/issues/304))
