@@ -122,13 +122,15 @@ class RedoRescueImage:
             base_device_node, partition_number = Utility.split_device_string(
                 short_device_node
             )
-            image_match_string = os.path.join(
-                glob.escape(dirname),
-                self.redo_dict["id"] + "_" + short_device_node + "_" + "*.img",
-            )
+            image_filename_start = self.redo_dict["id"] + "_" + short_device_node + "_"
+            image_match_string = os.path.join(dirname, image_filename_start + "*.img")
             print(image_match_string)
             # Get absolute path partition images. Eg, [/path/to/20200813_part3.000, /path/to/20200813_part3.001 etc]
-            abs_partclone_image_list = glob.glob(image_match_string)
+            abs_partclone_image_list = glob.glob(
+                os.path.join(
+                    glob.escape(dirname), glob.escape(image_filename_start) + "*.img"
+                )
+            )
             # Sort by alphabetical sort. Lexical sort not required here because fixed number of digits (so no risk
             # of "1, 10, 2, 3" issues)
             abs_partclone_image_list.sort()

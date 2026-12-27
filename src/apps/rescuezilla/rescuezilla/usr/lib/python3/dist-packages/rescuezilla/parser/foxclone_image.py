@@ -119,16 +119,18 @@ class FoxcloneImage:
             # Uncompressed, split: 20210307.sdj1.img.00
             # Compressed, no split: 20210307.sdj1.img
             # Compressed, split: 20210307.sdj1.img.00
-            image_match_string = prefix + "." + short_device_node + ".img"
+            image_filename = prefix + "." + short_device_node + ".img"
             if self.foxclone_dict["is_compressed"]:
                 # Foxclone only supports gzip compression
-                image_match_string += ".gz"
+                image_filename += ".gz"
+            wildcard = ""
             if self.foxclone_dict["is_split"]:
                 # The split filenames goes 88, 89, 9000, 9001 etc. It looks like partclone does this, perhaps to
                 # prevent any issue around lexical ordering. This is good, because lexical ordering is used here.
-                image_match_string += ".*"
+                wildcard = ".*"
+            image_match_string = image_filename + wildcard
             image_match_path_string = os.path.join(
-                glob.escape(dirname), image_match_string
+                glob.escape(dirname), glob.escape(image_filename) + wildcard
             )
             print(image_match_path_string)
             # Get absolute path partition images. Eg, [/path/to/20200813_part3.000, /path/to/20200813_part3.001 etc]

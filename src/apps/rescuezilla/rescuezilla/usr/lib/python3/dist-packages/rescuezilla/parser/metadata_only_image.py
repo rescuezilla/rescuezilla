@@ -146,7 +146,7 @@ class MetadataOnlyImage:
         # blkid is called in DriveQuery and without arguments it prints information about all *partitions* in the system
         # (eg, /dev/sda1, /dev/sda2), but not th base device. But with an argument, it only prints out the base device.
         # But globbing using an wildcard match prints out the base device *and* the partitions. Not ideal, but it works.
-        partition_device_glob_list = glob.glob(self.long_device_node + "*")
+        partition_device_glob_list = glob.glob(glob.escape(self.long_device_node) + "*")
         blkid_cmd_list = ["blkid"] + partition_device_glob_list
         process, flat_command_string, fail_description = Utility.run(
             "blkid", blkid_cmd_list, use_c_locale=True

@@ -196,8 +196,8 @@ class RedoBackupLegacyImage:
             )
             if self.image_format == "REDOBACKUP_0.9.2_FORMAT":
                 # Redo Backup v0.9.2 are *not* split
-                image_match_string = os.path.join(
-                    dirname, prefix + "_part" + str(partition_number)
+                image_match_string = glob.escape(
+                    os.path.join(dirname, prefix + "_part" + str(partition_number))
                 )
                 # ... and not compressed
                 compression = "uncompressed"
@@ -208,7 +208,7 @@ class RedoBackupLegacyImage:
                 # the underscore from matching.
                 image_match_string = os.path.join(
                     glob.escape(dirname),
-                    prefix + "_part" + str(partition_number) + ".*",
+                    glob.escape(prefix + "_part" + str(partition_number)) + ".*",
                 )
             # Get absolute path partition images. Eg, [/path/to/20200813_part3.000, /path/to/20200813_part3.001 etc]
             abs_partclone_image_list = glob.glob(image_match_string)

@@ -345,7 +345,7 @@ class ClonezillaImage:
         # listed in 'parts' list.
         self._mbr_absolute_path = None
         mbr_glob_list = glob.glob(
-            os.path.join(glob.escape(dir), short_disk_device_node) + "-mbr"
+            glob.escape(os.path.join(dir, short_disk_device_node)) + "-mbr"
         )
         for absolute_mbr_filepath in mbr_glob_list:
             self._mbr_absolute_path = absolute_mbr_filepath
@@ -353,7 +353,7 @@ class ClonezillaImage:
         # There is a maximum of 1 post-MBR gap per drive (there can be many drives). The post MBR gap is never
         # listed in 'parts' list. Note the asterisk wildcard in the glob, to get the notes.txt file (see below)
         post_mbr_gap_glob_list = glob.glob(
-            os.path.join(glob.escape(dir), short_disk_device_node)
+            glob.escape(os.path.join(dir, short_disk_device_node))
             + "-hidden-data-after-mbr*"
         )
         for absolute_post_mbr_gap_filepath in post_mbr_gap_glob_list:
@@ -375,7 +375,7 @@ class ClonezillaImage:
         # listed in 'parts' list. The asterisk is needed here because unlike the MBR case, the ebr file is eg,
         # sda4-ebr. In otherwords the EBR is associated with a partition not the base device node.
         ebr_glob_list = glob.glob(
-            os.path.join(glob.escape(dir), short_disk_device_node) + "*-ebr"
+            glob.escape(os.path.join(dir, short_disk_device_node)) + "*-ebr"
         )
         for absolute_ebr_filepath in ebr_glob_list:
             short_ebr_device_node = basename(absolute_ebr_filepath).split("-ebr")[0]
@@ -605,12 +605,15 @@ class ClonezillaImage:
     def scan_backup_image(dir, prefix, is_needs_decryption):
         image_format_dict = {}
         dd_image_abs_path_glob_list = ClonezillaImage._get_glob_list_of_split_images(
-            os.path.join(glob.escape(dir), prefix + "[.]dd-img[.][a-zA-Z][a-zA-Z]")
+            os.path.join(
+                glob.escape(dir), glob.escape(prefix) + "[.]dd-img[.][a-zA-Z][a-zA-Z]"
+            )
         )
         ntfsclone_image_abs_path_glob_list = (
             ClonezillaImage._get_glob_list_of_split_images(
                 os.path.join(
-                    glob.escape(dir), prefix + "[.]ntfs-img[.][a-zA-Z][a-zA-Z]"
+                    glob.escape(dir),
+                    glob.escape(prefix) + "[.]ntfs-img[.][a-zA-Z][a-zA-Z]",
                 )
             )
         )
@@ -618,17 +621,20 @@ class ClonezillaImage:
             ClonezillaImage._get_glob_list_of_split_images(
                 os.path.join(
                     glob.escape(dir),
-                    prefix + "[.]*-ptcl-img[.][a-zA-Z]*[.][a-zA-Z][a-zA-Z]",
+                    glob.escape(prefix)
+                    + "[.]*-ptcl-img[.][a-zA-Z]*[.][a-zA-Z][a-zA-Z]",
                 )
             )
         )
         partimage_image_abs_path_glob_list = (
             ClonezillaImage._get_glob_list_of_split_images(
-                os.path.join(glob.escape(dir), prefix + "[.][a-zA-Z][a-zA-Z]")
+                os.path.join(
+                    glob.escape(dir), glob.escape(prefix) + "[.][a-zA-Z][a-zA-Z]"
+                )
             )
         )
         swap_partition_info_glob_list = glob.glob(
-            os.path.join(glob.escape(dir), "swappt-" + prefix + ".info")
+            os.path.join(glob.escape(dir), glob.escape("swappt-" + prefix + ".info"))
         )
 
         # Images saved without splitting (Clonezilla's "-i 0", VOL_LIMIT_DEFAULT="0" in current Clonezilla releases)

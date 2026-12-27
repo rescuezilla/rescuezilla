@@ -17,12 +17,16 @@
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 # ----------------------------------------------------------------------
 import glob
+import gzip
 import os
 import shutil
 import tempfile
 import unittest
+from unittest import mock
 
 from parser.clonezilla_image import ClonezillaImage
+from parser.foxclone_image import FoxcloneImage
+from parser.redobackup_legacy_image import RedoBackupLegacyImage
 
 
 class BracketsInImagePathTest(unittest.TestCase):
@@ -56,6 +60,73 @@ class BracketsInImagePathTest(unittest.TestCase):
         self.assertEqual(2, len(glob.glob(target_prefix + "*")))
         self.assertEqual([], glob.glob(glob.escape(target_prefix) + "*"))
         self.assertTrue(os.path.isdir(other))
+
+
+class GlobCharactersInImageFilenameTest(unittest.TestCase):
+    """Image file names can also contain glob characters, because the user names the image. The prefix taken from
+    the file name must be escaped as well as the folder."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def _write(self, name, content=""):
+        path = os.path.join(self.tmp, name)
+        with open(path, "w") as f:
+            f.write(content)
+        return path
+
+    def test_foxclone_finds_partition_image_when_name_has_brackets(self):
+        backup_path = self._write(
+            "my [old].backup",
+            "07 Mar 2021, 09:49\nCompression:YES\nSplit files:NO\nModel:ATA VBOX HARDDISK\nSerial:1\n"
+            "Mount point:sdi\nPartition:sdi1 : ext4 : primary : 1MB : 50% used\nBlocks:sdi1,256\nEnd\n",
+        )
+        self._write(
+            "my [old].sfdisk",
+            "label: dos\ndevice: /dev/sdi\nunit: sectors\n\n/dev/sdi1 : start=2048, size=2048, type=83\n",
+        )
+        self._write("my [old].grub")
+        image_path = os.path.join(self.tmp, "my [old].sdi1.img.gz")
+        with gzip.open(image_path, "wb") as f:
+            f.write(b"partclone")
+        image = FoxcloneImage(backup_path, "my [old].backup", "my [old].backup")
+        self.assertEqual(
+            [image_path],
+            image.image_format_dict_dict["sdi1"]["absolute_filename_glob_list"],
+        )
+
+    def test_redo_0_9_2_finds_partition_image_in_a_folder_with_brackets(self):
+        folder = os.path.join(self.tmp, "backup [2024]")
+        os.makedirs(folder)
+        redo_path = os.path.join(folder, "20200101.redo")
+        for name, content in [
+            ("20200101.redo", "sda1\n"),
+            ("20200101.size", "1048576"),
+            ("20200101.mbr", "x" * 32256),
+        ]:
+            with open(os.path.join(folder, name), "w") as f:
+                f.write(content)
+        image_path = os.path.join(folder, "20200101_part1")
+        open(image_path, "w").close()
+        with (
+            mock.patch(
+                "parser.redobackup_legacy_image.Partclone.get_partclone_info_dict",
+                return_value={"filesystem": "ext4"},
+            ),
+            mock.patch.object(
+                RedoBackupLegacyImage,
+                "_compute_partition_size_byte_estimate",
+                return_value=0,
+            ),
+        ):
+            image = RedoBackupLegacyImage(redo_path, "20200101.redo", "20200101.redo")
+        self.assertEqual(
+            [image_path],
+            image.image_format_dict_dict["sda1"]["absolute_filename_glob_list"],
+        )
 
 
 if __name__ == "__main__":
