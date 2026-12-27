@@ -185,7 +185,7 @@ class CloneManager:
 
         if not is_success:
             # During a clone operation, the user will only care about Backup Manager if it failed.
-            with self.summary_message_lock and self.backup_manager.summary_message_lock:
+            with self.summary_message_lock, self.backup_manager.summary_message_lock:
                 self.summary_message += self.backup_manager.summary_message + "\n"
             self.ui_manager.display_error_message(summary_message=message)
             return self.ui_manager.completed_operation(
@@ -205,7 +205,7 @@ class CloneManager:
             completed_callback=CloneManager._ignore_suboperation_callback,
             on_separate_thread=False,
         )
-        with self.summary_message_lock and self.restore_manager.summary_message_lock:
+        with self.summary_message_lock, self.restore_manager.summary_message_lock:
             self.summary_message += self.restore_manager.summary_message + "\n"
         if not is_success:
             self.ui_manager.display_error_message(summary_message=message)
